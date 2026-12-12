@@ -1,0 +1,44 @@
+import type { Part } from "./types"
+
+export function trimNumber(value: number): string {
+  if (!Number.isFinite(value)) return "0"
+  const rounded = Math.round((value + Number.EPSILON) * 100) / 100
+  return rounded.toFixed(2).replace(/\.?0+$/, "")
+}
+
+export function formatOz(value: number): string {
+  return trimNumber(value)
+}
+
+export function formatWeightPair(totalOz: number): string {
+  const safe = Number.isFinite(totalOz) ? Math.max(0, totalOz) : 0
+  const pounds = Math.floor(safe / 16)
+  const ounces = safe - pounds * 16
+  const unit = pounds === 1 ? "lb" : "lbs"
+  return `${pounds} ${unit} ${trimNumber(ounces)} oz`
+}
+
+export function formatMoney(value: number): string {
+  const safe = Number.isFinite(value) ? value : 0
+  return safe.toLocaleString("en-US", { style: "currency", currency: "USD" })
+}
+
+export function formatJournal(value: number): string {
+  return `.${value.toFixed(3).split(".")[1]}`
+}
+
+export function inlineSpecs(part: Part): string[] {
+  const specs: string[] = []
+  if (part.barrel_length_in != null) specs.push(`${trimNumber(part.barrel_length_in)} in`)
+  if (part.handguard_length_in != null) specs.push(`${trimNumber(part.handguard_length_in)} in rail`)
+  if (part.gas_length) specs.push(part.gas_length)
+  if (part.gas_journal_in != null) specs.push(`${formatJournal(part.gas_journal_in)} journal`)
+  if (part.thread_pitch) specs.push(part.thread_pitch)
+  if (part.buffer_system) specs.push(part.buffer_system)
+  if (part.receiver_spec) specs.push(part.receiver_spec)
+  return specs
+}
+
+export function partWeightOz(part: Part): number {
+  return part.weight_oz ?? 0
+}

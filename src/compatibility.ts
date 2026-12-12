@@ -1,0 +1,407 @@
+import { CAT, COMPLETE_LOWER_SLOTS } from "./categories"
+import { partWeightOz } from "./format"
+import type { Evaluation, Issue, Loadout, Part, Status } from "./types"
+
+/** Rail length that usually covers a low-profile gas block for each gas system. */
+export const GAS_BLOCK_COVER_IN: Record<string, number> = {
+  pistol: 7,
+  carbine: 9.5,
+  "mid-length": 11.75,
+  rifle: 15,
+}
+
+type Eco = "socom" | "keymo" | "huxwrx" | "planb" | "yhm"
+
+const ECO_LABEL: Record<Eco, string> = {
+  socom: "SOCOM",
+  keymo: "KeyMo",
+  huxwrx: "HUXWRX QD",
+  planb: "Plan-B / Cherry Bomb",
+  yhm: "YHM QD",
+}
+
+const STATUS_RANK: Record<Status, number> = {
+  compatible: 0,
+  warning: 1,
+  incompatible: 2,
+}
+
+function pick(loadout: Loadout, category: string): Part | null {
+  return loadout[category]?.part ?? null
+}
+
+function token(value: string | null | undefined): string {
+  return (value ?? "").trim().toLowerCase()
+}
+
+function fractionThread(value: string | null | undefined): string | null {
+  const match = (value ?? "").match(/(\d\/\d+)\s*x\s*(\d+)/i)
+  if (!match) return null
+  return `${match[1].toLowerCase()}x${match[2].toLowerCase()}`
+}
+
+function ecosystem(part: Part): Eco | null {
+  const pitch = part.thread_pitch ?? ""
+  const fromPitch = matchEco(pitch)
+  if (fromPitch) return fromPitch
+  return matchEco(`${part.model} ${part.notes ?? ""}`)
+}
+
+function matchEco(text: string): Eco | null {
+  if (/socom/i.test(text)) return "socom"
+  if (/keymo/i.test(text)) return "keymo"
+  if (/huxwrx/i.test(text)) return "huxwrx"
+  if (/plan-b|cherry bomb|cherry-bomb/i.test(text)) return "planb"
+  if (/\byhm\b|phantom/i.test(text)) return "yhm"
+  return null
+}
+
+function isHubSuppressor(part: Part): boolean {
+  return part.category === CAT.suppressor && /hub/i.test(part.thread_pitch ?? "")
+}
+
+function directThread(part: Part): string | null {
+  if (part.category !== CAT.suppressorMount) return null
+  const pitch = part.thread_pitch ?? ""
+  // QD adapters name an ecosystem in thread_pitch (Plan-B, KeyMo, YHM).
+  // Direct-thread caps name a barrel thread such as 1/2x28, which itself contains a slash.
+  if (matchEco(pitch)) return null
+  const threads = [...pitch.matchAll(/(\d\/\d+)\s*x\s*(\d+)/gi)].map(
+    (match) => `${match[1].toLowerCase()}x${match[2].toLowerCase()}`,
+  )
+  return threads.at(-1) ?? null
+}
+
+function shipsWithDevice(part: Part): boolean {
+  return /includes/i.test(`${part.model} ${part.notes ?? ""}`)
+}
+
+function isBrace(part: Part): boolean {
+  return /brace|pistol stabil/i.test(`${part.model} ${part.notes ?? ""}`)
+}
+
+function is30mmScope(part: Part): boolean {
+  return /30\s*mm tube/i.test(`${part.model} ${part.notes ?? ""}`)
+}
+
+function stockFitsTube(stock: Part, tube: Part): boolean {
+  const stockSystem = token(stock.buffer_system)
+  const tubeSystem = token(tube.buffer_system)
+  if (!stockSystem || !tubeSystem) return true
+  if (tubeSystem === "a5") return stockSystem === "carbine" || stockSystem === "a5"
+  return stockSystem === tubeSystem
+}
+
+function statusOf(issues: Issue[]): Status {
+  let status: Status = "compatible"
+  for (const issue of issues) {
+    const next: Status =
+      issue.severity === "error" ? "incompatible" : issue.severity === "warning" ? "warning" : "compatible"
+    if (STATUS_RANK[next] > STATUS_RANK[status]) status = next
+  }
+  return status
+}
+
+export function evaluate(loadout: Loadout): Evaluation {
+  const issues: Issue[] = []
+  const barrel = pick(loadout, CAT.barrel)
+  const gasTube = pick(loadout, CAT.gasTube)
+  const gasBlock = pick(loadout, CAT.gasBlock)
+  const handguard = pick(loadout, CAT.handguard)
+  const muzzle = pick(loadout, CAT.muzzle)
+  const suppressor = pick(loadout, CAT.suppressor)
+  const mount = pick(loadout, CAT.suppressorMount)
+  const optic = pick(loadout, CAT.optic)
+  const opticMount = pick(loadout, CAT.opticMount)
+  const bufferTube = pick(loadout, CAT.bufferTube)
+  const buffer = pick(loadout, CAT.buffer)
+  const stock = pick(loadout, CAT.stock)
+  const lower = pick(loadout, CAT.lower)
+
+  if (barrel?.gas_length && gasTube?.gas_length && token(barrel.gas_length) !== token(gasTube.gas_length)) {
+    issues.push({
+      id: "gas-length",
+      severity: "error",
+      title: "Gas system mismatch",
+      detail: `The barrel is ${barrel.gas_length} gas and the gas tube is ${gasTube.gas_length}. Those lengths have to match.`,
+      slots: [CAT.barrel, CAT.gasTube],
+    })
+  }
+
+  if (
+    barrel?.gas_journal_in != null &&
+    gasBlock?.gas_journal_in != null &&
+    Math.abs(barrel.gas_journal_in - gasBlock.gas_journal_in) >= 0.005
+  ) {
+    issues.push({
+      id: "gas-journal",
+      severity: "error",
+      title: "Gas block journal mismatch",
+      detail: `The barrel journal is ${barrel.gas_journal_in.toFixed(3)} in and the gas block is ${gasBlock.gas_journal_in.toFixed(3)} in.`,
+      slots: [CAT.barrel, CAT.gasBlock],
+    })
+  }
+
+  if (barrel?.barrel_length_in != null && handguard?.handguard_length_in != null) {
+    if (handguard.handguard_length_in >= barrel.barrel_length_in && !suppressor) {
+      issues.push({
+        id: "handguard-length",
+        severity: "warning",
+        title: "Handguard reaches the muzzle",
+        detail: `The ${handguard.handguard_length_in} in rail is as long as or longer than the ${barrel.barrel_length_in} in barrel. It will pass the muzzle unless it is tucked under a suppressor.`,
+        slots: [CAT.handguard, CAT.barrel],
+      })
+    }
+
+    const cover = GAS_BLOCK_COVER_IN[token(barrel.gas_length)]
+    if (cover != null && handguard.handguard_length_in < cover) {
+      issues.push({
+        id: "gas-block-exposed",
+        severity: "warning",
+        title: "Gas block likely exposed",
+        detail: `A ${barrel.gas_length} gas system usually needs about ${cover} in of rail to cover a low-profile block. This rail is ${handguard.handguard_length_in} in.`,
+        slots: [CAT.handguard, CAT.barrel],
+      })
+    }
+  }
+
+  const barrelThread = fractionThread(barrel?.thread_pitch)
+  const muzzleThread = fractionThread(muzzle?.thread_pitch)
+  if (barrel && muzzle && barrelThread && muzzleThread && barrelThread !== muzzleThread) {
+    issues.push({
+      id: "muzzle-thread",
+      severity: "error",
+      title: "Muzzle thread mismatch",
+      detail: `The barrel is threaded ${barrelThread} and the muzzle device is ${muzzleThread}.`,
+      slots: [CAT.barrel, CAT.muzzle],
+    })
+  }
+
+  if (suppressor && isHubSuppressor(suppressor)) {
+    checkHub(issues, suppressor, mount, muzzle, barrelThread)
+  } else if (suppressor) {
+    checkProprietaryCan(issues, suppressor, muzzle)
+  } else if (mount) {
+    issues.push({
+      id: "mount-without-can",
+      severity: "warning",
+      title: "Suppressor mount needs a suppressor",
+      detail: "This adapter has nothing to thread into yet. Add a HUB suppressor or remove the mount.",
+      slots: [CAT.suppressorMount],
+    })
+  }
+
+  if (optic && is30mmScope(optic) && !opticMount) {
+    issues.push({
+      id: "optic-mount",
+      severity: "warning",
+      title: "30mm scope needs a mount",
+      detail: "This optic uses a 30mm tube. Add a 30mm optic mount before you treat the build as ready to assemble.",
+      slots: [CAT.optic, CAT.opticMount],
+    })
+  }
+
+  if (
+    bufferTube?.buffer_system &&
+    buffer?.buffer_system &&
+    token(bufferTube.buffer_system) !== token(buffer.buffer_system)
+  ) {
+    issues.push({
+      id: "buffer-system",
+      severity: "error",
+      title: "Buffer system mismatch",
+      detail: `The buffer tube is ${bufferTube.buffer_system} and the buffer & spring is ${buffer.buffer_system}. Carbine, A5, and rifle systems are not interchangeable.`,
+      slots: [CAT.bufferTube, CAT.buffer],
+    })
+  }
+
+  if (bufferTube && stock && !stockFitsTube(stock, bufferTube)) {
+    issues.push({
+      id: "stock-tube",
+      severity: "error",
+      title: "Stock does not fit this buffer tube",
+      detail: `The stock is a ${stock.buffer_system} pattern and the tube is ${bufferTube.buffer_system}. A5 tubes accept Mil-Spec carbine stocks; rifle stocks need a rifle tube.`,
+      slots: [CAT.stock, CAT.bufferTube],
+    })
+  }
+
+  if (stock && isBrace(stock) && bufferTube && /tube/i.test(`${stock.model} ${stock.notes ?? ""}`) && shipsWithDevice(stock)) {
+    issues.push({
+      id: "brace-tube",
+      severity: "info",
+      title: "Brace includes a buffer tube",
+      detail: "This brace ships with a Mil-Spec tube. The separate buffer tube is only needed if you leave the included tube off.",
+      slots: [CAT.stock, CAT.bufferTube],
+    })
+  }
+
+  if (lower && /carbine/i.test(lower.buffer_system ?? "")) {
+    issues.push({
+      id: "complete-lower",
+      severity: "info",
+      title: "Complete lower already includes these parts",
+      detail: `${lower.brand} ${lower.model} is a complete carbine lower. The lower parts kit, trigger, pistol grip, buffer tube, and stock are already included unless you are upgrading them.`,
+      slots: [...COMPLETE_LOWER_SLOTS],
+    })
+  }
+
+  if (barrel?.barrel_length_in != null && barrel.barrel_length_in < 16 && stock && !isBrace(stock)) {
+    const pinned = /pin-and-weld|pinned/i.test(barrel.notes ?? "")
+    issues.push({
+      id: "nfa-sbr",
+      severity: "info",
+      title: "Short-barreled rifle notice",
+      detail: `A ${barrel.barrel_length_in} in barrel on a rifle stock is an SBR under the National Firearms Act unless a muzzle device is permanently pinned and welded to at least 16 in.${pinned ? " This barrel's notes mention a pin-and-weld path to 16 in." : ""} Confirm the current rules before you build.`,
+      slots: [CAT.barrel, CAT.stock],
+      badge: "SBR",
+    })
+  }
+
+  if (suppressor) {
+    issues.push({
+      id: "nfa-can",
+      severity: "info",
+      title: "Suppressor notice",
+      detail: "A suppressor is an NFA item. A Form 4 transfer (or another lawful path) has to be approved before possession.",
+      slots: [CAT.suppressor],
+      badge: "NFA",
+    })
+  }
+
+  let weightOz = 0
+  let price = 0
+  let ownedCount = 0
+  for (const selection of Object.values(loadout)) {
+    if (!selection) continue
+    weightOz += partWeightOz(selection.part)
+    if (selection.owned) ownedCount += 1
+    else price += selection.part.lowest_price ?? 0
+  }
+
+  return { issues, status: statusOf(issues), weightOz, price, ownedCount }
+}
+
+function checkProprietaryCan(issues: Issue[], suppressor: Part, muzzle: Part | null) {
+  const eco = ecosystem(suppressor)
+  if (!eco) return
+  const label = ECO_LABEL[eco]
+  if (!muzzle) {
+    issues.push({
+      id: shipsWithDevice(suppressor) ? "suppressor-included" : "suppressor-missing-muzzle",
+      severity: shipsWithDevice(suppressor) ? "info" : "warning",
+      title: shipsWithDevice(suppressor) ? `${label} device is included` : `${label} muzzle device required`,
+      detail: shipsWithDevice(suppressor)
+        ? `${suppressor.brand} ${suppressor.model} includes its ${label} muzzle device. A different muzzle device will not mount.`
+        : `${suppressor.brand} ${suppressor.model} needs a ${label} muzzle device in the build.`,
+      slots: [CAT.suppressor, CAT.muzzle],
+    })
+    return
+  }
+  if (ecosystem(muzzle) !== eco) {
+    issues.push({
+      id: "suppressor-mismatch",
+      severity: "error",
+      title: `${label} suppressor mount mismatch`,
+      detail: `${suppressor.brand} ${suppressor.model} mounts on a ${label} muzzle device. ${muzzle.brand} ${muzzle.model} is not that ecosystem.`,
+      slots: [CAT.suppressor, CAT.muzzle],
+    })
+  }
+}
+
+function checkHub(
+  issues: Issue[],
+  suppressor: Part,
+  mount: Part | null,
+  muzzle: Part | null,
+  barrelThread: string | null,
+) {
+  if (!mount) {
+    issues.push({
+      id: "hub-missing-mount",
+      severity: "warning",
+      title: "HUB suppressor needs a mount",
+      detail: `${suppressor.brand} ${suppressor.model} uses 1.375x24 HUB threads. Add a direct-thread mount, or a QD adapter that matches the muzzle device.`,
+      slots: [CAT.suppressor, CAT.suppressorMount],
+    })
+    return
+  }
+
+  const direct = directThread(mount)
+  if (direct) {
+    if (muzzle) {
+      issues.push({
+        id: "hub-direct-with-muzzle",
+        severity: "error",
+        title: "Direct-thread mount leaves no room for a muzzle device",
+        detail: "A 1/2x28 or 5/8x24 direct-thread suppressor mount threads onto the barrel. Remove the muzzle device, or switch to a QD adapter.",
+        slots: [CAT.suppressorMount, CAT.muzzle, CAT.suppressor],
+      })
+    }
+    if (barrelThread && barrelThread !== direct) {
+      issues.push({
+        id: "mount-thread",
+        severity: "error",
+        title: "Direct-thread mount does not match the barrel",
+        detail: `The mount is ${direct} and the barrel is ${barrelThread}.`,
+        slots: [CAT.suppressorMount, CAT.barrel],
+      })
+    }
+    return
+  }
+
+  const mountEco = ecosystem(mount)
+  if (!mountEco) {
+    issues.push({
+      id: "hub-adapter-unknown",
+      severity: "warning",
+      title: "Suppressor mount interface is unrecognized",
+      detail: "This HUB adapter does not list a Plan-B, KeyMo, YHM, or direct-thread interface, so fitment cannot be confirmed.",
+      slots: [CAT.suppressorMount, CAT.suppressor],
+    })
+    return
+  }
+
+  const label = ECO_LABEL[mountEco]
+  if (!muzzle) {
+    issues.push({
+      id: "hub-adapter-missing-muzzle",
+      severity: "warning",
+      title: `${label} adapter needs a matching muzzle device`,
+      detail: `The selected HUB adapter locks onto a ${label} muzzle device. Add that muzzle device, or switch to a direct-thread mount and remove any muzzle device.`,
+      slots: [CAT.suppressorMount, CAT.muzzle, CAT.suppressor],
+    })
+    return
+  }
+
+  if (ecosystem(muzzle) !== mountEco) {
+    issues.push({
+      id: "hub-adapter-mismatch",
+      severity: "error",
+      title: "Suppressor adapter does not match the muzzle device",
+      detail: `The mount is a ${label} HUB adapter. ${muzzle.brand} ${muzzle.model} is not a ${label} muzzle device.`,
+      slots: [CAT.suppressorMount, CAT.muzzle, CAT.suppressor],
+    })
+  }
+}
+
+export function selectionConflict(candidate: Part, loadout: Loadout): string | null {
+  const next: Loadout = {
+    ...loadout,
+    [candidate.category]: { part: candidate, owned: loadout[candidate.category]?.owned ?? false },
+  }
+  const hit = evaluate(next).issues.find(
+    (issue) => issue.severity === "error" && issue.slots.includes(candidate.category),
+  )
+  return hit?.title ?? null
+}
+
+export function toLoadout(build: Partial<Record<string, { partId: string; owned: boolean }>>, byId: Map<string, Part>): Loadout {
+  const loadout: Loadout = {}
+  for (const [category, slot] of Object.entries(build)) {
+    if (!slot) continue
+    const part = byId.get(slot.partId)
+    if (!part) continue
+    loadout[category] = { part, owned: slot.owned }
+  }
+  return loadout
+}

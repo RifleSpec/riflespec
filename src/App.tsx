@@ -1,0 +1,309 @@
+import { useEffect, useMemo, useRef, useState } from "react"
+import { BuildSheet } from "./components/BuildSheet"
+import { BuyDrawer } from "./components/BuyDrawer"
+import { PartDrawer } from "./components/PartDrawer"
+import { SummaryBar } from "./components/SummaryBar"
+import { ALL_CATEGORIES } from "./categories"
+import { evaluate, toLoadout } from "./compatibility"
+import { applySelections, decodeBuild, encodeBuild, formatBuildList } from "./share"
+import { fetchParts } from "./supabase"
+import type { Build, Evaluation, Part } from "./types"
+
+const STORAGE_KEY = "riflespec-build"
+
+const EMPTY: Evaluation = {
+  issues: [],
+  status: "compatible",
+  weightOz: 0,
+  price: 0,
+  ownedCount: 0,
+}
+
+function readStorage(): string | null {
+  try {
+    return localStorage.getItem(STORAGE_KEY)
+  } catch {
+    return null
+  }
+}
+
+function stripShareParam() {
+  const url = new URL(window.location.href)
+  if (!url.searchParams.has("b")) return
+  url.searchParams.delete("b")
+  window.history.replaceState(null, "", `${url.pathname}${url.search}${url.hash}`)
+}
+
+async function copyText(value: string): Promise<boolean> {
+  try {
+    await navigator.clipboard.writeText(value)
+    return true
+  } catch {
+    window.prompt("Copy this RifleSpec build:", value)
+    return false
+  }
+}
+
+export default function App() {
+  const [parts, setParts] = useState<Part[] | null>(null)
+  const [error, setError] = useState<string | null>(null)
+  const [build, setBuild] = useState<Build>({})
+  const [hydrated, setHydrated] = useState(false)
+  const [active, setActive] = useState<string | null>(null)
+  const [buyOpen, setBuyOpen] = useState(false)
+  const [toast, setToast] = useState<string | null>(null)
+
+  useEffect(() => {
+    let cancel = false
+    fetchParts()
+      .then((rows) => {
+        if (!cancel) setParts(rows)
+      })
+      .catch((reason: unknown) => {
+        if (!cancel) setError(reason instanceof Error ? reason.message : "Could not load parts")
+      })
+    return () => {
+      cancel = true
+    }
+  }, [])
+
+  useEffect(() => {
+    if (!parts) return
+    const params = new URLSearchParams(window.location.search)
+    const source = params.has("b") ? params.get("b") : readStorage()
+    const { build: next, missing } = applySelections(
+      new Map(parts.map((part) => [part.part_id, part])),
+      decodeBuild(source),
+    )
+    setBuild(next)
+    setHydrated(true)
+    if (missing.length) {
+      setToast(
+        missing.length === 1
+          ? "1 linked part is no longer in the catalog"
+          : `${missing.length} linked parts are no longer in the catalog`,
+      )
+    }
+  }, [parts])
+
+  useEffect(() => {
+    if (!hydrated) return
+    try {
+      localStorage.setItem(STORAGE_KEY, encodeBuild(build))
+    } catch {
+      // Storage can be blocked in private windows. The in-memory build still works.
+    }
+  }, [build, hydrated])
+
+  useEffect(() => {
+    if (!toast) return
+    const timer = window.setTimeout(() => setToast(null), 2800)
+    return () => window.clearTimeout(timer)
+  }, [toast])
+
+  const byId = useMemo(() => new Map((parts ?? []).map((part) => [part.part_id, part])), [parts])
+  const loadout = useMemo(() => toLoadout(build, byId), [build, byId])
+  const evaluation = useMemo(() => (hydrated ? evaluate(loadout) : EMPTY), [hydrated, loadout])
+  const selectedCount = Object.values(build).filter(Boolean).length
+  const selectedItems = useMemo(() => {
+    const order = new Map(ALL_CATEGORIES.map((category, index) => [category, index]))
+    return Object.entries(loadout)
+      .flatMap(([category, slot]) => (slot ? [{ category, part: slot.part, owned: slot.owned }] : []))
+      .sort(
+        (a, b) =>
+          (order.get(a.category) ?? 999) - (order.get(b.category) ?? 999) || a.category.localeCompare(b.category),
+      )
+  }, [loadout])
+  const toBuy = selectedItems.filter((item) => !item.owned)
+  const ownedItems = selectedItems.filter((item) => item.owned)
+
+  const publishShare = useRef(false)
+
+  function commit(recipe: (current: Build) => Build, publish = false) {
+    if (publish) publishShare.current = true
+    setBuild((current) => recipe(current))
+  }
+
+  useEffect(() => {
+    if (!hydrated) return
+    const url = new URL(window.location.href)
+    const shouldWrite = publishShare.current || url.searchParams.has("b")
+    publishShare.current = false
+    if (!shouldWrite) return
+    const token = encodeBuild(build)
+    if (token) url.searchParams.set("b", token)
+    else url.searchParams.delete("b")
+    const next = `${url.pathname}${url.search}${url.hash}`
+    const current = `${window.location.pathname}${window.location.search}${window.location.hash}`
+    if (next !== current) window.history.replaceState(null, "", next)
+  }, [build, hydrated])
+
+  function setOwned(category: string, owned: boolean, publish = false) {
+    commit((current) => {
+      const slot = current[category]
+      if (!slot || slot.owned === owned) return current
+      return { ...current, [category]: { ...slot, owned } }
+    }, publish)
+  }
+
+  async function share() {
+    const token = encodeBuild(build)
+    const url = new URL(window.location.href)
+    if (token) url.searchParams.set("b", token)
+    else url.searchParams.delete("b")
+    const href = url.toString()
+    window.history.replaceState(null, "", href)
+    const copied = await copyText(href)
+    setToast(copied ? "Build link copied" : "Build link is ready to copy")
+  }
+
+  async function copyList() {
+    const copied = await copyText(formatBuildList(loadout, evaluation))
+    setToast(copied ? "Build list copied" : "Build list is ready to copy")
+  }
+
+  function clear() {
+    if (!selectedCount) return
+    if (!window.confirm("Clear every part from this build?")) return
+    setBuild({})
+    stripShareParam()
+    setToast("Build cleared")
+  }
+
+  return (
+    <div className="min-h-screen">
+      <SummaryBar
+        evaluation={evaluation}
+        buyCount={toBuy.length}
+        disabled={!hydrated}
+        onBuy={() => setBuyOpen(true)}
+        onShare={() => void share()}
+        onCopy={() => void copyList()}
+        onClear={clear}
+      />
+      <main className="mx-auto max-w-6xl px-4 py-6">
+        <div className="mb-5 max-w-3xl">
+          <p className="text-sm leading-relaxed text-slate-300">
+            Pick your parts below to track live weight, cost, and fitment. Toggle{" "}
+            <strong className="font-semibold text-white">Owned</strong> on parts you already have to exclude their
+            price, then hit <strong className="font-semibold text-white">Share Build</strong> to copy a link.
+          </p>
+          <div className="my-3 border-t border-slate-800" />
+          <p className="flex flex-wrap items-center gap-2 text-xs text-slate-400">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-2.5 py-0.5 font-medium text-cyan-300">
+              Work in Progress
+            </span>
+            <span>
+              Send any feedback or part requests to{" "}
+              <a
+                href="mailto:help@riflespec.com"
+                className="font-semibold text-amber-400 underline-offset-2 hover:text-amber-300 hover:underline"
+              >
+                help@riflespec.com
+              </a>.
+            </span>
+          </p>
+        </div>
+
+        {error && (
+          <div className="rounded-lg border border-bad/40 bg-bad/10 px-4 py-4 text-sm text-white">
+            <p className="font-medium">The Parts catalog did not load.</p>
+            <p className="mt-1 text-steel">{error}</p>
+            <button
+              type="button"
+              className="mt-3 rounded-md bg-cyan px-3 py-2 text-sm font-semibold text-bg hover:bg-flare"
+              onClick={() => {
+                setError(null)
+                setParts(null)
+                void fetchParts()
+                  .then(setParts)
+                  .catch((reason: unknown) => setError(reason instanceof Error ? reason.message : "Could not load parts"))
+              }}
+            >
+              Try again
+            </button>
+          </div>
+        )}
+
+        {!error && !hydrated && (
+          <div className="space-y-3">
+            {Array.from({ length: 4 }, (_, index) => (
+              <div key={index} className="h-16 animate-pulse rounded-lg border border-line bg-card" />
+            ))}
+          </div>
+        )}
+
+        {parts && hydrated && (
+          <BuildSheet
+            parts={parts}
+            build={build}
+            loadout={loadout}
+            issues={evaluation.issues}
+            onChoose={setActive}
+            onBuy={(category) => setOwned(category, true, true)}
+            onToggleOwned={(category) =>
+              commit((current) => {
+                const slot = current[category]
+                if (!slot) return current
+                return { ...current, [category]: { ...slot, owned: !slot.owned } }
+              })
+            }
+            onRemove={(category) =>
+              commit((current) => {
+                const next = { ...current }
+                delete next[category]
+                return next
+              })
+            }
+          />
+        )}
+
+        <p className="mt-8 max-w-3xl text-xs leading-relaxed text-mute">
+          Fitment checks compare the specs stored on each part. Confirm thread pitch, gas length, and NFA status
+          before you buy or assemble.
+        </p>
+      </main>
+
+      {active && parts && (
+        <PartDrawer
+          key={active}
+          category={active}
+          parts={parts}
+          loadout={loadout}
+          selectedId={build[active]?.partId}
+          onClose={() => setActive(null)}
+          onAdd={(part) => {
+            commit((current) => {
+              const previous = current[part.category]
+              return {
+                ...current,
+                [part.category]: {
+                  partId: part.part_id,
+                  owned: previous?.partId === part.part_id ? previous.owned : false,
+                },
+              }
+            })
+            setActive(null)
+          }}
+        />
+      )}
+
+      {buyOpen && (
+        <BuyDrawer
+          toBuy={toBuy}
+          owned={ownedItems}
+          total={evaluation.price}
+          onBuy={(item) => setOwned(item.category, true, true)}
+          onUndo={(item) => setOwned(item.category, false)}
+          onClose={() => setBuyOpen(false)}
+        />
+      )}
+
+      {toast && (
+        <div className="fixed bottom-4 left-1/2 z-[70] -translate-x-1/2 rounded-full border border-line bg-card px-4 py-2 text-sm text-white shadow-lg">
+          {toast}
+        </div>
+      )}
+    </div>
+  )
+}

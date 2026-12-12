@@ -1,0 +1,288 @@
+import { describe, expect, it } from "vitest"
+import { CAT } from "./categories"
+import { evaluate, selectionConflict } from "./compatibility"
+import { formatMoney, formatWeightPair } from "./format"
+import { decodeBuild, encodeBuild, formatBuildList } from "./share"
+import type { Loadout, Part } from "./types"
+
+function part(overrides: Partial<Part> & Pick<Part, "part_id" | "category">): Part {
+  return {
+    brand: "Test",
+    model: overrides.part_id,
+    platform: "AR-15",
+    receiver_spec: null,
+    barrel_length_in: null,
+    gas_length: null,
+    gas_journal_in: null,
+    handguard_length_in: null,
+    thread_pitch: null,
+    buffer_system: null,
+    weight_oz: 0,
+    lowest_price: 0,
+    retailer_name: null,
+    retailer_url: null,
+    price_updated_at: null,
+    rating: null,
+    review_count: null,
+    image_url: null,
+    notes: null,
+    ...overrides,
+  }
+}
+
+function loadout(items: Part[], owned = new Set<string>()): Loadout {
+  const value: Loadout = {}
+  for (const item of items) value[item.category] = { part: item, owned: owned.has(item.part_id) }
+  return value
+}
+
+function ids(items: Part[]): string[] {
+  return evaluate(loadout(items)).issues.map((issue) => issue.id)
+}
+
+const barrel16 = part({
+  part_id: "barrel",
+  category: CAT.barrel,
+  barrel_length_in: 16,
+  gas_length: "Mid-Length",
+  gas_journal_in: 0.75,
+  thread_pitch: "1/2x28",
+  weight_oz: 28,
+  lowest_price: 129.95,
+})
+
+const barrel145 = part({
+  ...barrel16,
+  part_id: "barrel-145",
+  model: '14.5" barrel',
+  barrel_length_in: 14.5,
+  notes: "requires pin-and-weld muzzle device or SBR",
+})
+
+const barrel300 = part({
+  part_id: "barrel-300",
+  category: CAT.barrel,
+  barrel_length_in: 10.5,
+  gas_length: "Pistol",
+  gas_journal_in: 0.75,
+  thread_pitch: "5/8x24",
+  weight_oz: null,
+  lowest_price: 100,
+})
+
+describe("fitment", () => {
+  it("matches gas length and journal, and flags mismatches", () => {
+    const tube = part({ part_id: "tube", category: CAT.gasTube, gas_length: "Mid-Length" })
+    const block = part({ part_id: "block", category: CAT.gasBlock, gas_journal_in: 0.75 })
+    expect(ids([barrel16, tube, block])).not.toContain("gas-length")
+    expect(ids([barrel16, tube, block])).not.toContain("gas-journal")
+    expect(ids([barrel16, part({ ...tube, gas_length: "Carbine" })])).toContain("gas-length")
+    expect(ids([barrel16, part({ ...block, gas_journal_in: 0.625 })])).toContain("gas-journal")
+  })
+
+  it("warns when the rail passes the muzzle unless a suppressor is tucked over it", () => {
+    const rail = part({ part_id: "rail", category: CAT.handguard, handguard_length_in: 15 })
+    const can = part({ part_id: "can", category: CAT.suppressor, thread_pitch: "SOCOM", notes: "requires SureFire SOCOM muzzle device" })
+    expect(ids([barrel145, rail])).toContain("handguard-length")
+    expect(ids([barrel145, rail, can])).not.toContain("handguard-length")
+  })
+
+  it("warns when a short rail leaves the gas block exposed", () => {
+    const short = part({ part_id: "short", category: CAT.handguard, handguard_length_in: 9.25 })
+    const covered = part({ part_id: "covered", category: CAT.handguard, handguard_length_in: 13.5 })
+    expect(ids([barrel16, short])).toContain("gas-block-exposed")
+    expect(ids([barrel16, covered])).not.toContain("gas-block-exposed")
+  })
+
+  it("matches muzzle threads and suppressor ecosystems", () => {
+    const nox = part({
+      part_id: "nox",
+      category: CAT.muzzle,
+      thread_pitch: "1/2x28",
+      model: "KeyMo NOX",
+      notes: "KeyMo suppressor mount",
+    })
+    const socom = part({
+      part_id: "socom-md",
+      category: CAT.muzzle,
+      thread_pitch: "1/2x28",
+      model: "SureFire 3-Prong",
+      notes: "SOCOM suppressor mount",
+    })
+    const sandman = part({
+      part_id: "sandman",
+      category: CAT.suppressor,
+      thread_pitch: "KeyMo",
+      notes: "requires Dead Air KeyMo muzzle device",
+    })
+    const rc2 = part({
+      part_id: "rc2",
+      category: CAT.suppressor,
+      thread_pitch: "SOCOM",
+      notes: "requires SureFire SOCOM muzzle device",
+    })
+    const hux = part({
+      part_id: "hux",
+      category: CAT.suppressor,
+      thread_pitch: "HUXWRX QD",
+      notes: "includes 1/2x28 Flash Hider-QD",
+    })
+
+    expect(ids([barrel16, nox])).not.toContain("muzzle-thread")
+    expect(ids([barrel300, nox])).toContain("muzzle-thread")
+    expect(ids([sandman, nox])).not.toContain("suppressor-mismatch")
+    expect(ids([sandman, socom])).toContain("suppressor-mismatch")
+    expect(ids([sandman])).toContain("suppressor-missing-muzzle")
+    expect(ids([hux])).toContain("suppressor-included")
+    expect(ids([rc2, socom])).not.toContain("suppressor-mismatch")
+    expect(evaluate(loadout([hux])).status).toBe("compatible")
+    expect(evaluate(loadout([sandman])).status).toBe("warning")
+    expect(evaluate(loadout([sandman, socom])).status).toBe("incompatible")
+  })
+
+  it("checks HUB mounts against the muzzle device or a direct-thread cap", () => {
+    const hub = part({
+      part_id: "hub",
+      category: CAT.suppressor,
+      thread_pitch: "HUB (1.375x24)",
+      notes: "includes 1/2x28 direct-thread mount",
+    })
+    const planbMount = part({
+      part_id: "atlas",
+      category: CAT.suppressorMount,
+      thread_pitch: "HUB (1.375x24) / Plan-B",
+    })
+    const keymoMount = part({
+      part_id: "keymo-adapter",
+      category: CAT.suppressorMount,
+      thread_pitch: "HUB (1.375x24) / KeyMo",
+    })
+    const direct = part({
+      part_id: "dt",
+      category: CAT.suppressorMount,
+      brand: "Rearden",
+      thread_pitch: "HUB (1.375x24) / 1/2x28",
+      notes: "direct-thread adapter onto 1/2x28 barrels",
+    })
+    const planbMuzzle = part({
+      part_id: "r2s",
+      category: CAT.muzzle,
+      thread_pitch: "1/2x28",
+      notes: "Plan-B / Atlas suppressor mount",
+    })
+    const keymoMuzzle = part({
+      part_id: "nox",
+      category: CAT.muzzle,
+      thread_pitch: "1/2x28",
+      notes: "KeyMo suppressor mount",
+    })
+
+    expect(ids([hub])).toContain("hub-missing-mount")
+    expect(ids([hub, planbMount, planbMuzzle, barrel16])).not.toEqual(
+      expect.arrayContaining(["hub-adapter-mismatch", "muzzle-thread", "mount-thread"]),
+    )
+    expect(ids([hub, keymoMount, planbMuzzle])).toContain("hub-adapter-mismatch")
+    expect(ids([hub, direct, barrel16])).not.toContain("mount-thread")
+    expect(ids([hub, direct, planbMuzzle, barrel16])).toContain("hub-direct-with-muzzle")
+    expect(ids([hub, direct, barrel300])).toContain("mount-thread")
+    expect(ids([hub, planbMount])).toContain("hub-adapter-missing-muzzle")
+  })
+
+  it("reminds you to mount a 30mm scope and matches buffer systems", () => {
+    const scope = part({ part_id: "scope", category: CAT.optic, notes: "30mm tube, First Focal Plane" })
+    const dot = part({ part_id: "dot", category: CAT.optic, notes: "includes a Picatinny mount" })
+    const mount = part({ part_id: "mount", category: CAT.opticMount })
+    const carbineTube = part({ part_id: "ct", category: CAT.bufferTube, buffer_system: "Carbine" })
+    const a5Tube = part({ part_id: "a5t", category: CAT.bufferTube, buffer_system: "A5" })
+    const carbineBuffer = part({ part_id: "cb", category: CAT.buffer, buffer_system: "Carbine" })
+    const a5Buffer = part({ part_id: "a5b", category: CAT.buffer, buffer_system: "A5" })
+    const carbineStock = part({ part_id: "stock", category: CAT.stock, buffer_system: "Carbine" })
+    const rifleStock = part({ part_id: "rifle-stock", category: CAT.stock, buffer_system: "Rifle", model: "MOE Rifle Stock" })
+
+    expect(ids([scope])).toContain("optic-mount")
+    expect(ids([scope, mount])).not.toContain("optic-mount")
+    expect(ids([dot])).not.toContain("optic-mount")
+    expect(ids([carbineTube, a5Buffer])).toContain("buffer-system")
+    expect(ids([a5Tube, a5Buffer, carbineStock])).not.toContain("buffer-system")
+    expect(ids([a5Tube, a5Buffer, carbineStock])).not.toContain("stock-tube")
+    expect(ids([carbineTube, carbineBuffer, rifleStock])).toContain("stock-tube")
+  })
+
+  it("notes complete lowers, SBRs, and suppressors without failing the build", () => {
+    const complete = part({
+      part_id: "lower",
+      category: CAT.lower,
+      buffer_system: "Carbine",
+      model: "Complete lower",
+    })
+    const brace = part({
+      part_id: "brace",
+      category: CAT.stock,
+      buffer_system: "Carbine",
+      model: "SBA3 Brace (Includes Mil-Spec Tube)",
+    })
+    const rifleStock = part({ part_id: "stock", category: CAT.stock, buffer_system: "Carbine", model: "CTR Stock" })
+    const can = part({ part_id: "can", category: CAT.suppressor, thread_pitch: "SOCOM", notes: "requires SOCOM" })
+
+    const lowerEval = evaluate(loadout([complete]))
+    expect(lowerEval.issues.map((issue) => issue.id)).toContain("complete-lower")
+    expect(lowerEval.status).toBe("compatible")
+    expect(ids([barrel145, rifleStock])).toContain("nfa-sbr")
+    expect(ids([barrel145, brace])).not.toContain("nfa-sbr")
+    expect(ids([barrel16, rifleStock])).not.toContain("nfa-sbr")
+    expect(ids([can])).toContain("nfa-can")
+    expect(evaluate(loadout([barrel145, brace, part({ part_id: "tube", category: CAT.bufferTube, buffer_system: "Carbine" })])).issues.map((issue) => issue.id)).toContain("brace-tube")
+  })
+
+  it("keeps owned weight and drops owned price, treating blank weight as zero", () => {
+    const grip = part({ part_id: "grip", category: CAT.grip, weight_oz: 2.5, lowest_price: 25 })
+    const owned = evaluate(loadout([barrel300, grip], new Set(["grip"])))
+    expect(owned.weightOz).toBe(2.5)
+    expect(owned.price).toBe(100)
+    expect(owned.ownedCount).toBe(1)
+    expect(formatWeightPair(110.2)).toBe("6 lbs 14.2 oz")
+    expect(formatWeightPair(28)).toBe("1 lb 12 oz")
+    expect(formatMoney(129.95)).toBe("$129.95")
+  })
+
+  it("hides only hard conflicts for the slot being chosen", () => {
+    const carbineTube = part({ part_id: "ct", category: CAT.gasTube, gas_length: "Carbine" })
+    const midTube = part({ part_id: "mt", category: CAT.gasTube, gas_length: "Mid-Length" })
+    expect(selectionConflict(carbineTube, loadout([barrel16]))).toBeTruthy()
+    expect(selectionConflict(midTube, loadout([barrel16]))).toBeNull()
+    const rail = part({ part_id: "rail", category: CAT.handguard, handguard_length_in: 9 })
+    expect(selectionConflict(rail, loadout([barrel16]))).toBeNull()
+  })
+})
+
+describe("share links", () => {
+  it("round-trips part ids and owned flags in category order", () => {
+    const encoded = encodeBuild({
+      [CAT.optic]: { partId: "opt-1", owned: true },
+      [CAT.barrel]: { partId: "brl-1", owned: false },
+    })
+    expect(encoded).toBe("brl-1,opt-1*")
+    expect(decodeBuild(encoded)).toEqual([
+      { partId: "brl-1", owned: false },
+      { partId: "opt-1", owned: true },
+    ])
+  })
+
+  it("writes a markdown list that marks owned parts", () => {
+    const grip = part({
+      part_id: "grip",
+      category: CAT.grip,
+      brand: "Magpul",
+      model: "MOE Grip",
+      weight_oz: 2.5,
+      lowest_price: 21.95,
+      retailer_name: "Primary Arms",
+      retailer_url: "https://example.com/grip",
+    })
+    const text = formatBuildList(loadout([grip], new Set(["grip"])), evaluate(loadout([grip], new Set(["grip"]))))
+    expect(text).toContain("**Pistol Grip:** Magpul MOE Grip")
+    expect(text).toContain("Owned")
+    expect(text).toContain("[Primary Arms](https://example.com/grip)")
+    expect(text).toContain("Status: Compatible")
+  })
+})
