@@ -74,7 +74,24 @@ export const SECTIONS: BuildSection[] = [
 
 export const ALL_CATEGORIES: string[] = SECTIONS.flatMap((section) => section.categories)
 
-export const COMPLETE_LOWER_SLOTS = [CAT.lpk, CAT.trigger, CAT.grip, CAT.bufferTube, CAT.stock]
+export const COMPLETE_LOWER_SLOTS = [CAT.lpk, CAT.trigger, CAT.grip, CAT.bufferTube, CAT.buffer, CAT.stock]
+
+export const COMPLETE_UPPER_SLOTS = [CAT.barrel, CAT.gasBlock, CAT.gasTube, CAT.handguard, CAT.muzzle]
+
+export interface CoreGroup {
+  id: string
+  title: string
+  categories: string[]
+}
+
+export const CORE_GROUPS: CoreGroup[] = [
+  { id: "receivers", title: "Receivers", categories: [CAT.lower, CAT.upper] },
+  { id: "barrel-gas", title: "Barrel & Gas System", categories: [CAT.barrel, CAT.gasBlock, CAT.gasTube] },
+  { id: "handguard-muzzle", title: "Handguard & Muzzle", categories: [CAT.handguard, CAT.muzzle] },
+  { id: "bcg", title: "BCG & Charging Handle", categories: [CAT.bcg, CAT.charging] },
+  { id: "controls", title: "Lower Controls & Trigger", categories: [CAT.lpk, CAT.trigger, CAT.grip] },
+  { id: "buffer", title: "Buffer & Stock", categories: [CAT.bufferTube, CAT.buffer, CAT.stock] },
+]
 
 export function extraCategories(categories: Iterable<string>): string[] {
   const known = new Set<string>(ALL_CATEGORIES)

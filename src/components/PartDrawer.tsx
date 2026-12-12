@@ -4,7 +4,13 @@ import { cx } from "../cx"
 import { formatMoney, formatOz, inlineSpecs, partWeightOz } from "../format"
 import type { Loadout, Part } from "../types"
 
-type SortKey = "price-asc" | "price-desc" | "weight-asc" | "weight-desc" | "rating-desc"
+type SortKey = "price-asc" | "price-desc" | "weight-asc" | "weight-desc" | "rating-desc" | "brand-asc"
+
+const QUICK_SORTS: { id: SortKey; label: string }[] = [
+  { id: "price-asc", label: "Lowest Price" },
+  { id: "weight-asc", label: "Lightest Weight" },
+  { id: "brand-asc", label: "Brand A–Z" },
+]
 
 function compareParts(sort: SortKey, a: Part, b: Part): number {
   const price = (left: Part, right: Part, direction: number) => compareNumber(left.lowest_price, right.lowest_price, direction)
@@ -13,7 +19,18 @@ function compareParts(sort: SortKey, a: Part, b: Part): number {
   if (sort === "price-desc") return price(a, b, -1) || a.brand.localeCompare(b.brand)
   if (sort === "weight-asc") return weight(a, b, 1) || a.brand.localeCompare(b.brand)
   if (sort === "weight-desc") return weight(a, b, -1) || a.brand.localeCompare(b.brand)
+  if (sort === "brand-asc") return a.brand.localeCompare(b.brand) || a.model.localeCompare(b.model)
   return compareNumber(a.rating, b.rating, -1) || a.brand.localeCompare(b.brand)
+}
+
+function winnerIds(
+  items: { part: Part; fit: { errors: unknown[] } }[],
+  field: "lowest_price" | "weight_oz",
+): Set<string> {
+  const pool = items.filter((item) => item.fit.errors.length === 0 && item.part[field] != null)
+  if (pool.length < 2) return new Set()
+  const best = Math.min(...pool.map((item) => item.part[field] as number))
+  return new Set(pool.filter((item) => item.part[field] === best).map((item) => item.part.part_id))
 }
 
 function compareNumber(a: number | null, b: number | null, direction: number): number {
@@ -85,6 +102,8 @@ export function PartDrawer({
   const visible = annotated.filter(
     (item) => !hideIncompatible || item.fit.errors.length === 0 || item.part.part_id === selectedId,
   )
+  const bestPrice = winnerIds(visible, "lowest_price")
+  const lightest = winnerIds(visible, "weight_oz")
 
   return (
     <div className="fixed inset-0 z-50 flex justify-end bg-[#02060f]/70" onClick={onClose}>
@@ -125,7 +144,7 @@ export function PartDrawer({
               aria-label="Brand"
               value={brand}
               onChange={(event) => setBrand(event.target.value)}
-              className="h-10 rounded-md border border-line bg-bg px-3 text-sm text-steel outline-none focus:border-cyan"
+              className="h-10 rounded-md border border-line bg-bg px-3 text-sm text-steel outline-none focus:border-cyan sm:col-span-2"
             >
               <option value="all">All brands</option>
               {brands.map((name) => (
@@ -134,18 +153,24 @@ export function PartDrawer({
                 </option>
               ))}
             </select>
-            <select
-              aria-label="Sort"
-              value={sort}
-              onChange={(event) => setSort(event.target.value as SortKey)}
-              className="h-10 rounded-md border border-line bg-bg px-3 text-sm text-steel outline-none focus:border-cyan"
-            >
-              <option value="price-asc">Price: low to high</option>
-              <option value="price-desc">Price: high to low</option>
-              <option value="weight-asc">Weight: low to high</option>
-              <option value="weight-desc">Weight: high to low</option>
-              <option value="rating-desc">Rating</option>
-            </select>
+          </div>
+          <div className="mt-3 flex flex-wrap gap-1.5" role="group" aria-label="Sort">
+            {QUICK_SORTS.map((option) => (
+              <button
+                key={option.id}
+                type="button"
+                aria-pressed={sort === option.id}
+                onClick={() => setSort(option.id)}
+                className={cx(
+                  "rounded-full border px-3 py-1 text-xs font-semibold transition",
+                  sort === option.id
+                    ? "border-cyan-400 bg-cyan-950/40 text-cyan-200"
+                    : "border-slate-700 bg-slate-950/40 text-slate-400 hover:border-slate-500 hover:text-slate-200",
+                )}
+              >
+                {option.label}
+              </button>
+            ))}
           </div>
           <div className="mt-3 flex items-center justify-between gap-3">
             <button
@@ -189,7 +214,10 @@ export function PartDrawer({
             return (
               <article
                 key={part.part_id}
-                className={cx("rounded-lg border bg-bg p-4", incompatible ? "border-red-400/50" : "border-line")}
+                className={cx(
+                  "rounded-xl border bg-bg p-4 transition duration-150 hover:-translate-y-0.5 hover:shadow-[0_10px_24px_rgba(0,0,0,0.35)]",
+                  incompatible ? "border-red-400/50" : "border-line hover:border-slate-600",
+                )}
               >
                 <div className="flex items-start gap-3">
                   {part.image_url && (
@@ -207,6 +235,20 @@ export function PartDrawer({
                       <div>
                         <p className="text-[11px] uppercase tracking-[0.14em] text-mute">{part.brand}</p>
                         <h3 className="text-sm font-medium text-white">{part.model}</h3>
+                        {(bestPrice.has(part.part_id) || lightest.has(part.part_id)) && (
+                          <div className="mt-1.5 flex flex-wrap gap-1">
+                            {bestPrice.has(part.part_id) && (
+                              <span className="rounded-full bg-cyan-500/15 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-cyan-300">
+                                Best Price
+                              </span>
+                            )}
+                            {lightest.has(part.part_id) && (
+                              <span className="rounded-full bg-emerald-500/15 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-emerald-300">
+                                Lightest
+                              </span>
+                            )}
+                          </div>
+                        )}
                       </div>
                       <div className="text-right">
                         <p className="nums font-mono text-base text-white">
@@ -217,7 +259,10 @@ export function PartDrawer({
                     </div>
                     <div className="mt-2 flex flex-wrap gap-1.5">
                       {inlineSpecs(part).map((spec) => (
-                        <span key={spec} className="rounded border border-line bg-card px-1.5 py-0.5 font-mono text-[11px] text-steel">
+                        <span
+                          key={spec}
+                          className="rounded-full border border-slate-700/80 bg-slate-900/90 px-2.5 py-0.5 text-xs text-slate-300"
+                        >
                           {spec}
                         </span>
                       ))}

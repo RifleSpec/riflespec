@@ -50,3 +50,36 @@ select {
 .nums {
   font-variant-numeric: tabular-nums;
 }
+
+@property --progress-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.progress-border {
+  background: conic-gradient(
+    from 270deg at 50% 50%,
+    var(--progress-color, #10b981) var(--progress-angle),
+    #1e293b var(--progress-angle)
+  );
+  transition: --progress-angle 500ms ease-out;
+}
+
+@keyframes zone-flash {
+  0%,
+  45% {
+    box-shadow:
+      0 0 0 2px #38bdf8,
+      0 0 20px rgba(56, 189, 248, 0.35);
+  }
+  100% {
+    box-shadow:
+      0 0 0 2px rgb(56 189 248 / 0),
+      0 0 20px rgba(56, 189, 248, 0);
+  }
+}
+
+.zone-flash {
+  animation: zone-flash 2s ease-out;
+}

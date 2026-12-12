@@ -1,4 +1,4 @@
-import { CAT, COMPLETE_LOWER_SLOTS } from "./categories"
+import { CAT, COMPLETE_LOWER_SLOTS, COMPLETE_UPPER_SLOTS } from "./categories"
 import { partWeightOz } from "./format"
 import type { Evaluation, Issue, Loadout, Part, Status } from "./types"
 
@@ -240,7 +240,7 @@ export function evaluate(loadout: Loadout): Evaluation {
       id: "complete-lower",
       severity: "info",
       title: "Complete lower already includes these parts",
-      detail: `${lower.brand} ${lower.model} is a complete carbine lower. The lower parts kit, trigger, pistol grip, buffer tube, and stock are already included unless you are upgrading them.`,
+      detail: `${lower.brand} ${lower.model} is a complete carbine lower. The lower parts kit, trigger, pistol grip, buffer tube, buffer and spring, and stock are already included unless you are upgrading them.`,
       slots: [...COMPLETE_LOWER_SLOTS],
     })
   }
@@ -414,6 +414,58 @@ export function checkCompatibility(candidate: Part, loadout: Loadout): FitmentDe
 
 export function selectionConflict(candidate: Part, loadout: Loadout): string | null {
   return checkCompatibility(candidate, loadout).errors[0]?.title ?? null
+}
+
+function specText(part: Part): string {
+  return `${part.model} ${part.notes ?? ""} ${part.receiver_spec ?? ""}`
+}
+
+export function isCompleteLower(part: Part): boolean {
+  if (part.category !== CAT.lower) return false
+  if (/complete\s+lower|lower\s+receiver\s+group/i.test(specText(part))) return true
+  return /carbine/i.test(part.buffer_system ?? "")
+}
+
+export function isCompleteUpper(part: Part): boolean {
+  if (part.category !== CAT.upper) return false
+  return /complete\s+upper|upper\s+receiver\s+group/i.test(specText(part))
+}
+
+function mentionsIncluded(part: Part, noun: string): boolean {
+  const pattern = new RegExp(
+    `includ\\w*[^.]{0,60}${noun}|${noun}[^.]{0,40}includ|comes with[^.]{0,40}${noun}|ships with[^.]{0,40}${noun}|\\bwith\\b[^.]{0,30}${noun}`,
+    "i",
+  )
+  return pattern.test(specText(part))
+}
+
+function isPistonSystem(part: Part): boolean {
+  return /piston\s+(?:upper|driven|system|kit|conversion)|piston\s+conversion/i.test(specText(part))
+}
+
+/** Empty slots a complete assembly or piston system already covers. Populated slots stay visible. */
+export function hiddenCategories(loadout: Loadout): Set<string> {
+  const hidden = new Set<string>()
+  const conceal = (categories: readonly string[]) => {
+    for (const category of categories) {
+      if (!loadout[category]) hidden.add(category)
+    }
+  }
+
+  const lower = pick(loadout, CAT.lower)
+  if (lower && isCompleteLower(lower)) conceal(COMPLETE_LOWER_SLOTS)
+
+  const upper = pick(loadout, CAT.upper)
+  if (upper && isCompleteUpper(upper)) {
+    conceal(COMPLETE_UPPER_SLOTS)
+    if (mentionsIncluded(upper, "(?:\\bbcg\\b|bolt carrier(?: group)?)")) conceal([CAT.bcg])
+    if (mentionsIncluded(upper, "charging handle")) conceal([CAT.charging])
+  }
+
+  const piston = Object.values(loadout).some((slot) => slot && isPistonSystem(slot.part))
+  if (piston) conceal([CAT.gasTube])
+
+  return hidden
 }
 
 export function toLoadout(build: Partial<Record<string, { partId: string; owned: boolean }>>, byId: Map<string, Part>): Loadout {

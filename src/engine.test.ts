@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 import { CAT } from "./categories"
-import { evaluate, selectionConflict } from "./compatibility"
+import { evaluate, hiddenCategories, selectionConflict } from "./compatibility"
 import { formatMoney, formatWeightPair } from "./format"
 import { decodeBuild, encodeBuild, formatBuildList } from "./share"
 import type { Loadout, Part } from "./types"
@@ -253,6 +253,44 @@ describe("fitment", () => {
     expect(selectionConflict(midTube, loadout([barrel16]))).toBeNull()
     const rail = part({ part_id: "rail", category: CAT.handguard, handguard_length_in: 9 })
     expect(selectionConflict(rail, loadout([barrel16]))).toBeNull()
+  })
+
+  it("hides assembly slots that a complete or piston part already covers", () => {
+    const lower = part({ part_id: "cl", category: CAT.lower, model: "Complete lower", buffer_system: "Carbine" })
+    const trigger = part({ part_id: "trg", category: CAT.trigger })
+    const hiddenLower = hiddenCategories(loadout([lower, trigger]))
+    expect(hiddenLower.has(CAT.lpk)).toBe(true)
+    expect(hiddenLower.has(CAT.grip)).toBe(true)
+    expect(hiddenLower.has(CAT.bufferTube)).toBe(true)
+    expect(hiddenLower.has(CAT.buffer)).toBe(true)
+    expect(hiddenLower.has(CAT.stock)).toBe(true)
+    expect(hiddenLower.has(CAT.trigger)).toBe(false)
+
+    const assembled = part({ part_id: "au", category: CAT.upper, model: "AR-15 Assembled Upper Receiver" })
+    expect(hiddenCategories(loadout([assembled])).size).toBe(0)
+
+    const upper = part({
+      part_id: "cu",
+      category: CAT.upper,
+      model: "Complete Upper",
+      notes: "Includes BCG and charging handle",
+    })
+    const hiddenUpper = hiddenCategories(loadout([upper]))
+    expect(hiddenUpper.has(CAT.barrel)).toBe(true)
+    expect(hiddenUpper.has(CAT.gasBlock)).toBe(true)
+    expect(hiddenUpper.has(CAT.gasTube)).toBe(true)
+    expect(hiddenUpper.has(CAT.handguard)).toBe(true)
+    expect(hiddenUpper.has(CAT.muzzle)).toBe(true)
+    expect(hiddenUpper.has(CAT.bcg)).toBe(true)
+    expect(hiddenUpper.has(CAT.charging)).toBe(true)
+
+    const piston = part({ part_id: "pu", category: CAT.upper, model: "Piston Upper" })
+    const hiddenPiston = hiddenCategories(loadout([piston]))
+    expect(hiddenPiston.has(CAT.gasTube)).toBe(true)
+    expect(hiddenPiston.has(CAT.barrel)).toBe(false)
+
+    const kit = part({ part_id: "pk", category: CAT.gasBlock, model: "Piston Conversion Kit" })
+    expect(hiddenCategories(loadout([kit])).has(CAT.gasTube)).toBe(true)
   })
 })
 
