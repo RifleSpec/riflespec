@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react"
 import { BuildSheet } from "./components/BuildSheet"
+import { CompatibilityBar } from "./components/CompatibilityBar"
 import { BuyDrawer } from "./components/BuyDrawer"
 import { PartDrawer } from "./components/PartDrawer"
 import { SummaryBar } from "./components/SummaryBar"
@@ -181,7 +182,7 @@ export default function App() {
         onCopy={() => void copyList()}
         onClear={clear}
       />
-      <main className="mx-auto max-w-6xl px-4 py-6">
+      <main className="mx-auto max-w-6xl px-4 pt-6 pb-16">
         <div className="mb-5 max-w-3xl">
           <p className="text-sm leading-relaxed text-slate-300">
             Pick your parts below to track live weight, cost, and fitment. Toggle{" "}
@@ -298,6 +299,8 @@ export default function App() {
           onClose={() => setBuyOpen(false)}
         />
       )}
+
+      <CompatibilityBar evaluation={evaluation} selectedCount={selectedCount} />
 
       {toast && (
         <div className="fixed bottom-4 left-1/2 z-[70] -translate-x-1/2 rounded-full border border-line bg-card px-4 py-2 text-sm text-white shadow-lg">

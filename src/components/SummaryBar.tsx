@@ -1,20 +1,6 @@
 import { ShoppingCart } from "lucide-react"
-import { useState } from "react"
-import { cx } from "../cx"
 import { formatMoney, formatOz, formatWeightPair } from "../format"
-import type { Evaluation, Status } from "../types"
-
-const STATUS_STYLE: Record<Status, string> = {
-  compatible: "border-ok/40 bg-ok/10 text-ok",
-  warning: "border-warn/40 bg-warn/10 text-warn",
-  incompatible: "border-bad/40 bg-bad/10 text-bad",
-}
-
-const STATUS_LABEL: Record<Status, string> = {
-  compatible: "Compatible",
-  warning: "Warnings",
-  incompatible: "Incompatible",
-}
+import type { Evaluation } from "../types"
 
 export function SummaryBar({
   evaluation,
@@ -33,14 +19,6 @@ export function SummaryBar({
   onCopy: () => void
   onClear: () => void
 }) {
-  const [open, setOpen] = useState(false)
-  const badges = evaluation.issues.filter((issue) => issue.badge)
-  const groups = [
-    { id: "error", label: "Conflicts", items: evaluation.issues.filter((issue) => issue.severity === "error") },
-    { id: "warning", label: "Warnings", items: evaluation.issues.filter((issue) => issue.severity === "warning") },
-    { id: "info", label: "Notices", items: evaluation.issues.filter((issue) => issue.severity === "info") },
-  ].filter((group) => group.items.length > 0)
-
   return (
     <header className="sticky top-0 z-30 border-b border-line bg-card/95 backdrop-blur">
       <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-3 lg:flex-row lg:items-center lg:justify-between">
@@ -69,29 +47,6 @@ export function SummaryBar({
         </dl>
 
         <div className="flex flex-wrap items-center gap-2">
-          <button
-            type="button"
-            className={cx(
-              "inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-sm font-medium",
-              STATUS_STYLE[evaluation.status],
-            )}
-            aria-expanded={open}
-            onClick={() => setOpen((value) => !value)}
-          >
-            <span className="h-1.5 w-1.5 rounded-full bg-current" />
-            {STATUS_LABEL[evaluation.status]}
-            <span className="nums font-mono text-xs opacity-80">{evaluation.issues.length}</span>
-          </button>
-          {badges.map((issue) => (
-            <button
-              key={issue.id}
-              type="button"
-              className="rounded-full border border-flare/40 px-2.5 py-1 text-[11px] font-semibold tracking-[0.14em] text-flare"
-              onClick={() => setOpen(true)}
-            >
-              {issue.badge}
-            </button>
-          ))}
           <button
             type="button"
             disabled={disabled || buyCount === 0}
@@ -127,36 +82,6 @@ export function SummaryBar({
           </button>
         </div>
       </div>
-
-      {open && (
-        <div className="border-t border-line">
-          <div className="mx-auto max-h-72 max-w-6xl space-y-4 overflow-y-auto px-4 py-3">
-            {groups.length === 0 && (
-              <p className="text-sm text-steel">No fitment issues on the parts selected.</p>
-            )}
-            {groups.map((group) => (
-              <section key={group.id}>
-                <h2
-                  className={cx(
-                    "text-[10px] font-semibold uppercase tracking-[0.18em]",
-                    group.id === "error" ? "text-bad" : group.id === "warning" ? "text-warn" : "text-mute",
-                  )}
-                >
-                  {group.label}
-                </h2>
-                <ul className="mt-2 space-y-2">
-                  {group.items.map((issue) => (
-                    <li key={issue.id} className="text-sm">
-                      <p className="font-medium text-white">{issue.title}</p>
-                      <p className="text-steel">{issue.detail}</p>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            ))}
-          </div>
-        </div>
-      )}
     </header>
   )
 }
