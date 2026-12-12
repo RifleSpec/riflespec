@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest"
 import { CAT } from "./categories"
-import { evaluate, hiddenCategories, selectionConflict } from "./compatibility"
+import { evaluate, hiddenCategories, muzzleFitsSuppressor, selectionConflict, suppressorFitsMuzzle } from "./compatibility"
+import { MOUNT, applyMountMetadata } from "./data/parts"
 import { formatMoney, formatWeightPair } from "./format"
 import { decodeBuild, encodeBuild, formatBuildList } from "./share"
 import type { Loadout, Part } from "./types"
@@ -138,6 +139,9 @@ describe("fitment", () => {
     expect(evaluate(loadout([hux])).status).toBe("compatible")
     expect(evaluate(loadout([sandman])).status).toBe("warning")
     expect(evaluate(loadout([sandman, socom])).status).toBe("incompatible")
+    expect(evaluate(loadout([sandman, socom])).issues.find((issue) => issue.id === "suppressor-mismatch")?.title).toBe(
+      "Muzzle device mount does not match selected suppressor",
+    )
   })
 
   it("checks HUB mounts against the muzzle device or a direct-thread cap", () => {
@@ -291,6 +295,79 @@ describe("fitment", () => {
 
     const kit = part({ part_id: "pk", category: CAT.gasBlock, model: "Piston Conversion Kit" })
     expect(hiddenCategories(loadout([kit])).has(CAT.gasTube)).toBe(true)
+  })
+})
+
+describe("mount metadata", () => {
+  it("labels suppressor and muzzle ecosystems and keeps HUB cans adapter-friendly", () => {
+    const sandman = applyMountMetadata(
+      part({ part_id: "sandman", category: CAT.suppressor, brand: "Dead Air", model: "Sandman-S", thread_pitch: "KeyMo" }),
+    )
+    const rc2 = applyMountMetadata(
+      part({ part_id: "rc2", category: CAT.suppressor, brand: "SureFire", model: "SOCOM556-RC2", thread_pitch: "SOCOM" }),
+    )
+    const hub = applyMountMetadata(
+      part({
+        part_id: "polo",
+        category: CAT.suppressor,
+        brand: "Otter Creek Labs",
+        model: "Polonium",
+        thread_pitch: "HUB (1.375x24)",
+        notes: "includes 1/2x28 direct-thread mount",
+      }),
+    )
+    const nox = applyMountMetadata(
+      part({ part_id: "nox", category: CAT.muzzle, model: "KeyMo NOX", thread_pitch: "1/2x28", notes: "KeyMo suppressor mount" }),
+    )
+    const warcomp = applyMountMetadata(
+      part({ part_id: "warcomp", category: CAT.muzzle, brand: "SureFire", model: "WARCOMP", thread_pitch: "1/2x28", notes: "SOCOM suppressor mount" }),
+    )
+    const birdcage = applyMountMetadata(
+      part({ part_id: "a2", category: CAT.muzzle, model: "A2 Birdcage", thread_pitch: "1/2x28" }),
+    )
+    const direct = applyMountMetadata(
+      part({
+        part_id: "dt",
+        category: CAT.suppressorMount,
+        brand: "Rearden Manufacturing",
+        model: "HUB Direct Thread Mount - 1/2x28",
+        thread_pitch: "HUB (1.375x24) / 1/2x28",
+      }),
+    )
+
+    expect(sandman.mountSystem).toBe(MOUNT.keymo)
+    expect(rc2.mountSystem).toBe(MOUNT.socom)
+    expect(hub.hubCompatible).toBe(true)
+    expect(hub.mountSystem).toBe(MOUNT.hub)
+    expect(rc2.hubCompatible).toBe(false)
+    expect(sandman.hubCompatible).toBe(false)
+    expect(nox.mountSystem).toBe(MOUNT.keymo)
+    expect(warcomp.mountSystem).toBe(MOUNT.socom)
+    expect(birdcage.mountSystem).toBe(MOUNT.plain)
+    expect(direct.mountSystem).toBe(MOUNT.direct)
+    expect(muzzleFitsSuppressor(nox, sandman, null)).toBe(true)
+    expect(muzzleFitsSuppressor(warcomp, sandman, null)).toBe(false)
+    expect(suppressorFitsMuzzle(hub, nox)).toBe(true)
+    expect(suppressorFitsMuzzle(rc2, nox)).toBe(false)
+    expect(suppressorFitsMuzzle(rc2, warcomp)).toBe(true)
+    expect(muzzleFitsSuppressor(nox, hub, direct)).toBe(false)
+
+    const proprietary = applyMountMetadata(
+      part({ part_id: "rc2b", category: CAT.suppressor, brand: "SureFire", model: "RC2", thread_pitch: "SOCOM" }),
+    )
+    const adapter = part({ part_id: "atlas", category: CAT.suppressorMount, thread_pitch: "HUB (1.375x24) / Plan-B" })
+    expect(ids([proprietary, adapter])).toContain("mount-on-non-hub")
+    expect(hiddenCategories(loadout([proprietary, adapter])).has(CAT.suppressorMount)).toBe(true)
+
+    const directCan = applyMountMetadata(
+      part({ part_id: "dt-can", category: CAT.suppressor, model: "Direct Thread Can", thread_pitch: "1/2x28" }),
+    )
+    const bird = part({ part_id: "bird", category: CAT.muzzle, model: "A2 Birdcage", thread_pitch: "1/2x28" })
+    const directIssue = evaluate(loadout([directCan, bird])).issues.find((issue) => issue.id === "direct-thread-with-muzzle")
+    expect(directIssue?.title).toBe("Remove muzzle device when using a direct-thread suppressor/mount")
+    expect(evaluate(loadout([hub, direct, bird])).issues.find((issue) => issue.id === "hub-direct-with-muzzle")?.title).toBe(
+      "Remove muzzle device when using a direct-thread suppressor/mount",
+    )
   })
 })
 

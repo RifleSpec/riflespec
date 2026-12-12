@@ -42,6 +42,7 @@ export function SummaryBar({
             <dd className="nums font-mono text-lg text-flare">{formatMoney(evaluation.price)}</dd>
             <dd className="text-xs text-mute">
               {evaluation.ownedCount ? "Owned parts excluded" : "Lowest listed prices"}
+              {evaluation.msrp > 0 ? ` · MSRP ${formatMoney(evaluation.msrp)}` : ""}
             </dd>
           </div>
         </dl>
@@ -51,7 +52,7 @@ export function SummaryBar({
             type="button"
             disabled={disabled || buyCount === 0}
             onClick={onBuy}
-            className="inline-flex items-center gap-1.5 rounded-md border border-cyan-500/40 bg-cyan-500/10 px-3 py-2 text-sm font-semibold text-cyan-300 transition hover:bg-cyan-500/20 hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
+            className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-slate-700/80 bg-slate-900/90 px-3 text-sm font-medium text-slate-200 transition hover:border-sky-400/60 hover:bg-slate-800/90 disabled:cursor-not-allowed disabled:opacity-40"
           >
             <ShoppingCart className="h-4 w-4" aria-hidden="true" />
             Buy Build ({buyCount})
@@ -60,7 +61,7 @@ export function SummaryBar({
             type="button"
             disabled={disabled}
             onClick={onShare}
-            className="rounded-md bg-cyan px-3 py-2 text-sm font-semibold text-bg hover:bg-flare disabled:opacity-40"
+            className="inline-flex h-9 items-center rounded-lg bg-cyan-400/90 px-3 text-sm font-semibold text-slate-950 shadow-[0_0_16px_rgba(34,211,238,0.22)] transition hover:bg-cyan-300 disabled:opacity-40"
           >
             Share Build
           </button>
@@ -68,7 +69,7 @@ export function SummaryBar({
             type="button"
             disabled={disabled}
             onClick={onCopy}
-            className="rounded-md border border-line px-3 py-2 text-sm text-steel hover:border-cyan hover:text-white disabled:opacity-40"
+            className="inline-flex h-9 items-center rounded-lg border border-slate-700/80 bg-slate-900/90 px-3 text-sm font-medium text-slate-200 transition hover:border-sky-400/60 hover:bg-slate-800/90 disabled:opacity-40"
           >
             Copy Build List
           </button>
@@ -76,7 +77,7 @@ export function SummaryBar({
             type="button"
             disabled={disabled}
             onClick={onClear}
-            className="rounded-md px-3 py-2 text-sm text-mute hover:text-bad disabled:opacity-40"
+            className="inline-flex h-9 items-center rounded-lg border border-slate-800 px-3 text-sm text-slate-400 transition hover:border-rose-500/40 hover:bg-rose-950/30 hover:text-rose-300 disabled:opacity-40"
           >
             Clear Build
           </button>

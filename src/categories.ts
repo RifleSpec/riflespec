@@ -25,6 +25,7 @@ export const CAT = {
   bipod: "Bipod",
   magazine: "Magazine",
   rail: "Rail Accessory",
+  foregrip: "Foregrip",
   cleaning: "Cleaning",
 } as const
 
@@ -67,8 +68,14 @@ export const SECTIONS: BuildSection[] = [
   {
     id: "gear",
     index: "03",
-    title: "Accessories & Gear",
-    categories: [CAT.light, CAT.sling, CAT.slingHw, CAT.bipod, CAT.magazine, CAT.rail, CAT.cleaning],
+    title: "Accessories",
+    categories: [CAT.light, CAT.bipod, CAT.magazine, CAT.rail, CAT.foregrip],
+  },
+  {
+    id: "gear-cleaning",
+    index: "04",
+    title: "Gear & Cleaning",
+    categories: [CAT.sling, CAT.slingHw, CAT.cleaning],
   },
 ]
 

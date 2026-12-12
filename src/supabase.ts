@@ -1,4 +1,5 @@
 import { createClient } from "@supabase/supabase-js"
+import { CATALOG_PARTS, applyMountMetadata } from "./data/parts"
 import type { Part } from "./types"
 
 const SUPABASE_URL = "https://wqaeedcaryihtnlyeezg.supabase.co"
@@ -63,7 +64,7 @@ export function normalizePart(row: Record<string, unknown>): Part | null {
   for (const field of NUMERIC_FIELDS) {
     part[field] = asNumber(row[field])
   }
-  return part
+  return applyMountMetadata(part)
 }
 
 const PART_COLUMNS = [
@@ -93,8 +94,11 @@ const PART_COLUMNS = [
 export async function fetchParts(): Promise<Part[]> {
   const { data, error } = await supabase.from("Parts").select(PART_COLUMNS)
   if (error) throw new Error(error.message)
-  return (data ?? [])
+  const remote = (data ?? [])
     .map((row) => normalizePart(row as unknown as Record<string, unknown>))
     .filter((part): part is Part => part != null)
-    .sort((a, b) => a.category.localeCompare(b.category) || a.brand.localeCompare(b.brand) || a.model.localeCompare(b.model))
+  const seen = new Set(remote.map((part) => part.part_id))
+  return [...remote, ...CATALOG_PARTS.filter((part) => !seen.has(part.part_id))].sort(
+    (a, b) => a.category.localeCompare(b.category) || a.brand.localeCompare(b.brand) || a.model.localeCompare(b.model),
+  )
 }

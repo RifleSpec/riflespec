@@ -58,6 +58,7 @@ export function formatBuildList(loadout: Loadout, evaluation: Evaluation): strin
     "",
     `Weight: ${formatWeightPair(evaluation.weightOz)} (${formatOz(evaluation.weightOz)} oz)`,
     `Price: ${formatMoney(evaluation.price)}${evaluation.ownedCount ? " (owned parts excluded)" : ""}`,
+    `MSRP: ${formatMoney(evaluation.msrp)}`,
     `Status: ${STATUS_LABEL[evaluation.status]}`,
     "",
   ]
@@ -66,7 +67,7 @@ export function formatBuildList(loadout: Loadout, evaluation: Evaluation): strin
     ...SECTIONS,
     {
       id: "other",
-      index: "04",
+      index: "05",
       title: "Other",
       categories: Object.keys(loadout).filter((category) => !ALL_CATEGORIES.includes(category)),
     },

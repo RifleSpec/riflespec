@@ -4,7 +4,7 @@ import { CompatibilityBar } from "./components/CompatibilityBar"
 import { BuyDrawer } from "./components/BuyDrawer"
 import { PartDrawer } from "./components/PartDrawer"
 import { SummaryBar } from "./components/SummaryBar"
-import { ALL_CATEGORIES } from "./categories"
+import { ALL_CATEGORIES, CAT } from "./categories"
 import { evaluate, toLoadout } from "./compatibility"
 import { applySelections, decodeBuild, encodeBuild, formatBuildList } from "./share"
 import { fetchParts } from "./supabase"
@@ -17,6 +17,7 @@ const EMPTY: Evaluation = {
   status: "compatible",
   weightOz: 0,
   price: 0,
+  msrp: 0,
   ownedCount: 0,
 }
 
@@ -103,6 +104,21 @@ export default function App() {
   }, [toast])
 
   const byId = useMemo(() => new Map((parts ?? []).map((part) => [part.part_id, part])), [parts])
+
+  useEffect(() => {
+    if (!hydrated) return
+    const canId = build[CAT.suppressor]?.partId
+    const can = canId ? byId.get(canId) : undefined
+    if (!can || can.hubCompatible !== false || !build[CAT.suppressorMount]) return
+    setBuild((current) => {
+      const slot = current[CAT.suppressor]
+      const currentCan = slot ? byId.get(slot.partId) : undefined
+      if (!currentCan || currentCan.hubCompatible !== false || !current[CAT.suppressorMount]) return current
+      const next = { ...current }
+      delete next[CAT.suppressorMount]
+      return next
+    })
+  }, [hydrated, build, byId])
   const loadout = useMemo(() => toLoadout(build, byId), [build, byId])
   const evaluation = useMemo(() => (hydrated ? evaluate(loadout) : EMPTY), [hydrated, loadout])
   const selectedCount = Object.values(build).filter(Boolean).length
@@ -276,13 +292,15 @@ export default function App() {
           onAdd={(part) => {
             commit((current) => {
               const previous = current[part.category]
-              return {
+              const next = {
                 ...current,
                 [part.category]: {
                   partId: part.part_id,
                   owned: previous?.partId === part.part_id ? previous.owned : false,
                 },
               }
+              if (part.category === CAT.suppressor && part.hubCompatible === false) delete next[CAT.suppressorMount]
+              return next
             })
             setActive(null)
           }}

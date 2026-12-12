@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react"
-import { checkCompatibility } from "../compatibility"
+import { CAT } from "../categories"
+import { checkCompatibility, isDirectThreadSuppressor, mountRelation, type MountRelation } from "../compatibility"
 import { cx } from "../cx"
 import { formatMoney, formatOz, inlineSpecs, partWeightOz } from "../format"
 import type { Loadout, Part } from "../types"
@@ -82,20 +83,24 @@ export function PartDrawer({
     [inCategory],
   )
 
+  const suppressor = loadout[CAT.suppressor]?.part ?? null
+  const directThreadCan = category === CAT.muzzle && !!suppressor && isDirectThreadSuppressor(suppressor)
+
   const annotated = useMemo(() => {
     const needle = query.trim().toLowerCase()
+    const rank: Record<MountRelation, number> = { match: 0, neutral: 1, mismatch: 2 }
     return inCategory
       .filter((part) => brand === "all" || part.brand === brand)
       .filter((part) => {
         if (!needle) return true
-        const haystack = [part.brand, part.model, part.notes, part.part_id, part.thread_pitch, part.gas_length, part.buffer_system]
+        const haystack = [part.brand, part.model, part.notes, part.part_id, part.thread_pitch, part.mountSystem, part.gas_length, part.buffer_system]
           .filter(Boolean)
           .join(" ")
           .toLowerCase()
         return haystack.includes(needle)
       })
-      .map((part) => ({ part, fit: checkCompatibility(part, loadout) }))
-      .sort((a, b) => compareParts(sort, a.part, b.part))
+      .map((part) => ({ part, fit: checkCompatibility(part, loadout), mount: mountRelation(part, loadout) }))
+      .sort((a, b) => rank[a.mount.relation] - rank[b.mount.relation] || compareParts(sort, a.part, b.part))
   }, [inCategory, brand, query, loadout, sort])
 
   const hidden = annotated.filter((item) => item.fit.errors.length > 0 && item.part.part_id !== selectedId).length
@@ -203,20 +208,33 @@ export function PartDrawer({
         </div>
 
         <div className="flex-1 space-y-3 overflow-y-auto px-4 py-4">
+          {directThreadCan && suppressor && (
+            <p className="rounded-lg border border-sky-400/40 bg-sky-500/10 px-3 py-2 text-sm text-sky-100">
+              {suppressor.brand} {suppressor.model} threads directly onto the barrel. A separate muzzle device is not used with this suppressor.
+            </p>
+          )}
           {visible.length === 0 && (
             <p className="rounded-md border border-dashed border-line px-4 py-8 text-center text-sm text-mute">
               Nothing in this category matches. Clear the search or turn off Hide incompatible.
             </p>
           )}
-          {visible.map(({ part, fit }) => {
+          {visible.map(({ part, fit, mount: mountFit }) => {
             const selected = part.part_id === selectedId
             const incompatible = fit.errors.length > 0
+            const matched = mountFit.relation === "match"
+            const mismatched = mountFit.relation === "mismatch"
             return (
               <article
                 key={part.part_id}
                 className={cx(
                   "rounded-xl border bg-bg p-4 transition duration-150 hover:-translate-y-0.5 hover:shadow-[0_10px_24px_rgba(0,0,0,0.35)]",
-                  incompatible ? "border-red-400/50" : "border-line hover:border-slate-600",
+                  incompatible
+                    ? "border-red-400/50"
+                    : matched
+                      ? "border-emerald-400/80 bg-emerald-500/10"
+                      : mismatched
+                        ? "border-red-400/35"
+                        : "border-line hover:border-slate-600",
                 )}
               >
                 <div className="flex items-start gap-3">
@@ -235,8 +253,18 @@ export function PartDrawer({
                       <div>
                         <p className="text-[11px] uppercase tracking-[0.14em] text-mute">{part.brand}</p>
                         <h3 className="text-sm font-medium text-white">{part.model}</h3>
-                        {(bestPrice.has(part.part_id) || lightest.has(part.part_id)) && (
+                        {(matched || mismatched || bestPrice.has(part.part_id) || lightest.has(part.part_id)) && (
                           <div className="mt-1.5 flex flex-wrap gap-1">
+                            {matched && mountFit.partner && (
+                              <span className="rounded-full bg-emerald-500/15 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-emerald-300">
+                                Matches your {mountFit.partner}
+                              </span>
+                            )}
+                            {mismatched && (
+                              <span className="rounded-full bg-red-500/15 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-red-300">
+                                Incompatible mount
+                              </span>
+                            )}
                             {bestPrice.has(part.part_id) && (
                               <span className="rounded-full bg-cyan-500/15 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-cyan-300">
                                 Best Price
@@ -254,6 +282,9 @@ export function PartDrawer({
                         <p className="nums font-mono text-base text-white">
                           {part.lowest_price == null ? "—" : formatMoney(part.lowest_price)}
                         </p>
+                        {part.msrp != null && (
+                          <p className="nums font-mono text-[11px] text-mute">MSRP {formatMoney(part.msrp)}</p>
+                        )}
                         <p className="nums font-mono text-xs text-steel">{formatOz(partWeightOz(part))} oz</p>
                       </div>
                     </div>

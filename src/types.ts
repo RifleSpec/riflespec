@@ -10,9 +10,15 @@ export interface Part {
   gas_journal_in: number | null
   handguard_length_in: number | null
   thread_pitch: string | null
+  /** QD or thread family, such as SureFire SOCOM or Direct Thread 1/2x28. */
+  mountSystem?: string | null
+  /** 1.375x24 HUB rear thread. A matching adapter or direct-thread cap mounts the can. */
+  hubCompatible?: boolean
   buffer_system: string | null
   weight_oz: number | null
   lowest_price: number | null
+  /** Manufacturer list price. Street price stays on lowest_price. */
+  msrp?: number | null
   retailer_name: string | null
   retailer_url: string | null
   price_updated_at: string | null
@@ -54,5 +60,6 @@ export interface Evaluation {
   status: Status
   weightOz: number
   price: number
+  msrp: number
   ownedCount: number
 }

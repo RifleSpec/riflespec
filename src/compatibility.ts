@@ -1,4 +1,5 @@
 import { CAT, COMPLETE_LOWER_SLOTS, COMPLETE_UPPER_SLOTS } from "./categories"
+import { MOUNT, isQdMountSystem } from "./data/parts"
 import { partWeightOz } from "./format"
 import type { Evaluation, Issue, Loadout, Part, Status } from "./types"
 
@@ -10,14 +11,24 @@ export const GAS_BLOCK_COVER_IN: Record<string, number> = {
   rifle: 15,
 }
 
-type Eco = "socom" | "keymo" | "huxwrx" | "planb" | "yhm"
+type Eco = "socom" | "keymo" | "huxwrx" | "planb" | "yhm" | "asr"
 
 const ECO_LABEL: Record<Eco, string> = {
-  socom: "SOCOM",
-  keymo: "KeyMo",
-  huxwrx: "HUXWRX QD",
-  planb: "Plan-B / Cherry Bomb",
-  yhm: "YHM QD",
+  socom: MOUNT.socom,
+  keymo: MOUNT.keymo,
+  huxwrx: MOUNT.huxwrx,
+  planb: MOUNT.planb,
+  yhm: MOUNT.yhm,
+  asr: MOUNT.asr,
+}
+
+const SYSTEM_ECO: Record<string, Eco> = {
+  [MOUNT.socom]: "socom",
+  [MOUNT.keymo]: "keymo",
+  [MOUNT.huxwrx]: "huxwrx",
+  [MOUNT.planb]: "planb",
+  [MOUNT.yhm]: "yhm",
+  [MOUNT.asr]: "asr",
 }
 
 const STATUS_RANK: Record<Status, number> = {
@@ -41,6 +52,7 @@ function fractionThread(value: string | null | undefined): string | null {
 }
 
 function ecosystem(part: Part): Eco | null {
+  if (part.mountSystem) return part.mountSystem in SYSTEM_ECO ? SYSTEM_ECO[part.mountSystem] : null
   const pitch = part.thread_pitch ?? ""
   const fromPitch = matchEco(pitch)
   if (fromPitch) return fromPitch
@@ -50,14 +62,114 @@ function ecosystem(part: Part): Eco | null {
 function matchEco(text: string): Eco | null {
   if (/socom/i.test(text)) return "socom"
   if (/keymo/i.test(text)) return "keymo"
+  if (/silencerco|\basr\b/i.test(text)) return "asr"
   if (/huxwrx/i.test(text)) return "huxwrx"
-  if (/plan-b|cherry bomb|cherry-bomb/i.test(text)) return "planb"
-  if (/\byhm\b|phantom/i.test(text)) return "yhm"
+  if (/plan-b|cherry bomb|cherry-bomb|rearden/i.test(text)) return "planb"
+  if (/\byhm\b|phantom|\bsrx\b/i.test(text)) return "yhm"
   return null
 }
 
 function isHubSuppressor(part: Part): boolean {
-  return part.category === CAT.suppressor && /hub/i.test(part.thread_pitch ?? "")
+  return part.hubCompatible === true || (part.category === CAT.suppressor && /hub/i.test(part.thread_pitch ?? ""))
+}
+
+export function isDirectThreadSuppressor(part: Part): boolean {
+  return part.category === CAT.suppressor && !!part.mountSystem?.startsWith("Direct Thread")
+}
+
+const HUB_ADAPTERS = new Set<Eco>(["keymo", "planb", "yhm"])
+
+/** Muzzle device locks onto this suppressor, including HUB cans once an adapter ecosystem is known. */
+export function muzzleFitsSuppressor(muzzle: Part, suppressor: Part, mount: Part | null): boolean {
+  if (isDirectThreadSuppressor(suppressor)) return false
+  if (isHubSuppressor(suppressor)) {
+    if (mount?.mountSystem?.startsWith("Direct Thread")) return false
+    const adapter = mount ? ecosystem(mount) : null
+    if (adapter) return ecosystem(muzzle) === adapter
+    const muzzleEco = ecosystem(muzzle)
+    return !!muzzleEco && HUB_ADAPTERS.has(muzzleEco)
+  }
+  const eco = ecosystem(suppressor)
+  return !!eco && ecosystem(muzzle) === eco
+}
+
+export type MountRelation = "match" | "mismatch" | "neutral"
+
+function partLabel(part: Part | null): string | null {
+  return part ? `${part.brand} ${part.model}` : null
+}
+
+function sameSystem(left: string | null | undefined, right: string | null | undefined): boolean {
+  return !!left && !!right && left === right
+}
+
+/** Exact ecosystem match for the suppressor, HUB adapter, and muzzle device chain. */
+export function mountRelation(candidate: Part, loadout: Loadout): { relation: MountRelation; partner: string | null } {
+  const suppressor = pick(loadout, CAT.suppressor)
+  const mount = pick(loadout, CAT.suppressorMount)
+  const muzzle = pick(loadout, CAT.muzzle)
+  const neutral = { relation: "neutral" as const, partner: null }
+
+  if (candidate.category === CAT.muzzle) {
+    if (suppressor && isDirectThreadSuppressor(suppressor)) return { relation: "mismatch", partner: partLabel(suppressor) }
+    if (mount?.mountSystem?.startsWith("Direct Thread")) return { relation: "mismatch", partner: partLabel(mount) }
+    if (suppressor && isHubSuppressor(suppressor)) {
+      if (!mount?.mountSystem || mount.mountSystem === MOUNT.hub) return neutral
+      if (sameSystem(candidate.mountSystem, mount.mountSystem)) return { relation: "match", partner: partLabel(mount) }
+      return { relation: "mismatch", partner: partLabel(mount) }
+    }
+    if (suppressor?.mountSystem && suppressor.mountSystem !== MOUNT.hub) {
+      if (sameSystem(candidate.mountSystem, suppressor.mountSystem)) return { relation: "match", partner: partLabel(suppressor) }
+      return { relation: "mismatch", partner: partLabel(suppressor) }
+    }
+    return neutral
+  }
+
+  if (candidate.category === CAT.suppressorMount) {
+    if (suppressor && !isHubSuppressor(suppressor)) return { relation: "mismatch", partner: partLabel(suppressor) }
+    const direct = candidate.mountSystem?.startsWith("Direct Thread")
+    if (direct && muzzle) return { relation: "mismatch", partner: partLabel(muzzle) }
+    if (muzzle?.mountSystem && isQdMountSystem(muzzle.mountSystem)) {
+      if (!direct && sameSystem(candidate.mountSystem, muzzle.mountSystem)) return { relation: "match", partner: partLabel(muzzle) }
+      if (!direct) return { relation: "mismatch", partner: partLabel(muzzle) }
+    }
+    if (suppressor && isHubSuppressor(suppressor)) return { relation: "match", partner: partLabel(suppressor) }
+    return neutral
+  }
+
+  if (candidate.category === CAT.suppressor) {
+    if (candidate.hubCompatible === false && mount) return { relation: "mismatch", partner: partLabel(mount) }
+    if (isDirectThreadSuppressor(candidate)) {
+      if (muzzle) return { relation: "mismatch", partner: partLabel(muzzle) }
+      return neutral
+    }
+    if (isHubSuppressor(candidate)) {
+      if (mount?.mountSystem?.startsWith("Direct Thread")) {
+        return muzzle ? { relation: "mismatch", partner: partLabel(muzzle) } : { relation: "match", partner: partLabel(mount) }
+      }
+      if (mount && muzzle?.mountSystem && isQdMountSystem(muzzle.mountSystem)) {
+        if (sameSystem(mount.mountSystem, muzzle.mountSystem)) return { relation: "match", partner: partLabel(mount) }
+        return { relation: "mismatch", partner: partLabel(mount) }
+      }
+      if (mount) return { relation: "match", partner: partLabel(mount) }
+      return neutral
+    }
+    if (muzzle?.mountSystem) {
+      if (sameSystem(candidate.mountSystem, muzzle.mountSystem)) return { relation: "match", partner: partLabel(muzzle) }
+      return { relation: "mismatch", partner: partLabel(muzzle) }
+    }
+    return neutral
+  }
+
+  return neutral
+}
+
+/** Suppressor, including a HUB can, can mount on this QD muzzle device. */
+export function suppressorFitsMuzzle(suppressor: Part, muzzle: Part): boolean {
+  const muzzleEco = ecosystem(muzzle)
+  if (!muzzleEco || !isQdMountSystem(muzzle.mountSystem ?? ECO_LABEL[muzzleEco])) return false
+  if (isHubSuppressor(suppressor)) return HUB_ADAPTERS.has(muzzleEco)
+  return ecosystem(suppressor) === muzzleEco
 }
 
 function directThread(part: Part): string | null {
@@ -177,6 +289,26 @@ export function evaluate(loadout: Loadout): Evaluation {
     })
   }
 
+  if (suppressor && mount && !isHubSuppressor(suppressor)) {
+    issues.push({
+      id: "mount-on-non-hub",
+      severity: "error",
+      title: "Suppressor mount only fits a HUB suppressor",
+      detail: `${suppressor.brand} ${suppressor.model} uses a ${suppressor.mountSystem ?? "proprietary"} attachment and does not take a separate HUB adapter.`,
+      slots: [CAT.suppressor, CAT.suppressorMount],
+    })
+  }
+
+  if (suppressor && isDirectThreadSuppressor(suppressor) && muzzle) {
+    issues.push({
+      id: "direct-thread-with-muzzle",
+      severity: "error",
+      title: "Remove muzzle device when using a direct-thread suppressor/mount",
+      detail: `${suppressor.brand} ${suppressor.model} threads onto the barrel, so the muzzle device has to come off.`,
+      slots: [CAT.suppressor, CAT.muzzle],
+    })
+  }
+
   if (suppressor && isHubSuppressor(suppressor)) {
     checkHub(issues, suppressor, mount, muzzle, barrelThread)
   } else if (suppressor) {
@@ -270,15 +402,19 @@ export function evaluate(loadout: Loadout): Evaluation {
 
   let weightOz = 0
   let price = 0
+  let msrp = 0
   let ownedCount = 0
   for (const selection of Object.values(loadout)) {
     if (!selection) continue
     weightOz += partWeightOz(selection.part)
     if (selection.owned) ownedCount += 1
-    else price += selection.part.lowest_price ?? 0
+    else {
+      price += selection.part.lowest_price ?? 0
+      msrp += selection.part.msrp ?? selection.part.lowest_price ?? 0
+    }
   }
 
-  return { issues, status: statusOf(issues), weightOz, price, ownedCount }
+  return { issues, status: statusOf(issues), weightOz, price, msrp, ownedCount }
 }
 
 function checkProprietaryCan(issues: Issue[], suppressor: Part, muzzle: Part | null) {
@@ -301,7 +437,7 @@ function checkProprietaryCan(issues: Issue[], suppressor: Part, muzzle: Part | n
     issues.push({
       id: "suppressor-mismatch",
       severity: "error",
-      title: `${label} suppressor mount mismatch`,
+      title: "Muzzle device mount does not match selected suppressor",
       detail: `${suppressor.brand} ${suppressor.model} mounts on a ${label} muzzle device. ${muzzle.brand} ${muzzle.model} is not that ecosystem.`,
       slots: [CAT.suppressor, CAT.muzzle],
     })
@@ -332,8 +468,8 @@ function checkHub(
       issues.push({
         id: "hub-direct-with-muzzle",
         severity: "error",
-        title: "Direct-thread mount leaves no room for a muzzle device",
-        detail: "A 1/2x28 or 5/8x24 direct-thread suppressor mount threads onto the barrel. Remove the muzzle device, or switch to a QD adapter.",
+        title: "Remove muzzle device when using a direct-thread suppressor/mount",
+        detail: "A direct-thread HUB mount threads onto the barrel. Remove the muzzle device, or switch to a QD adapter.",
         slots: [CAT.suppressorMount, CAT.muzzle, CAT.suppressor],
       })
     }
@@ -464,6 +600,9 @@ export function hiddenCategories(loadout: Loadout): Set<string> {
 
   const piston = Object.values(loadout).some((slot) => slot && isPistonSystem(slot.part))
   if (piston) conceal([CAT.gasTube])
+
+  const suppressor = pick(loadout, CAT.suppressor)
+  if (suppressor?.hubCompatible === false) hidden.add(CAT.suppressorMount)
 
   return hidden
 }

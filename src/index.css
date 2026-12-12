@@ -51,6 +51,23 @@ select {
   font-variant-numeric: tabular-nums;
 }
 
+@property --border-progress {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.progress-border {
+  background: conic-gradient(
+    from 270deg at 50% 50%,
+    var(--progress-color, #10b981) var(--border-progress, 0deg),
+    #1e293b 0
+  );
+  transition:
+    --border-progress 650ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 400ms ease;
+}
+
 @keyframes zone-flash {
   0%,
   45% {
