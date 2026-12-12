@@ -208,7 +208,7 @@ export default function App() {
         onBudget={budget}
         onClear={clear}
       />
-      <main className="mx-auto max-w-6xl px-4 pt-6 pb-16">
+      <main className="mx-auto max-w-6xl px-4 pt-6 pb-10">
         <div className="mb-5 max-w-3xl">
           <p className="text-sm leading-relaxed text-slate-300">
             Pick your parts below to track live weight, cost, and fitment. Toggle{" "}
@@ -290,6 +290,15 @@ export default function App() {
           before you buy or assemble.
         </p>
       </main>
+
+      <footer className="border-t border-slate-800/80 px-4 py-8 pb-24 text-xs text-slate-400">
+        <p className="mx-auto max-w-3xl leading-relaxed">
+          RifleSpec is a build configurator and price-comparison directory and does not sell firearms, receivers, or
+          parts directly. You must be at least 18 years old (21+ for stripped lower receivers, pistol builds, and NFA
+          items such as suppressors) and legally eligible under all applicable federal, state, and local laws to
+          purchase any listed items from third-party retailers.
+        </p>
+      </footer>
 
       {active && parts && (
         <PartDrawer

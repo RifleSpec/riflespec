@@ -65,6 +65,9 @@ export function BuyDrawer({
         <div className="flex-1 space-y-6 overflow-y-auto px-4 py-4">
           <section className="space-y-3">
             <h3 className="text-[10px] font-semibold uppercase tracking-[0.18em] text-mute">To Buy ({toBuy.length})</h3>
+            <p className="text-xs leading-relaxed text-slate-400">
+              Retailer age verification (18+ / 21+ as applicable) and local compliance rules apply at checkout.
+            </p>
             {toBuy.length === 0 && (
               <p className="rounded-md border border-dashed border-line px-4 py-6 text-center text-sm text-mute">
                 Nothing left to buy.
