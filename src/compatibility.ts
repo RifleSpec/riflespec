@@ -384,15 +384,36 @@ function checkHub(
   }
 }
 
-export function selectionConflict(candidate: Part, loadout: Loadout): string | null {
-  const next: Loadout = {
+export interface FitmentDelta {
+  errors: Issue[]
+  warnings: Issue[]
+}
+
+/** Issues this candidate would add, ignoring problems the current build already has. */
+export function checkCompatibility(candidate: Part, loadout: Loadout): FitmentDelta {
+  const baselineIds = new Set(
+    evaluate(loadout)
+      .issues.filter((issue) => issue.severity === "error" || issue.severity === "warning")
+      .map((issue) => issue.id),
+  )
+  const next = evaluate({
     ...loadout,
     [candidate.category]: { part: candidate, owned: loadout[candidate.category]?.owned ?? false },
-  }
-  const hit = evaluate(next).issues.find(
-    (issue) => issue.severity === "error" && issue.slots.includes(candidate.category),
+  })
+  const introduced = next.issues.filter(
+    (issue) =>
+      (issue.severity === "error" || issue.severity === "warning") &&
+      issue.slots.includes(candidate.category) &&
+      !baselineIds.has(issue.id),
   )
-  return hit?.title ?? null
+  return {
+    errors: introduced.filter((issue) => issue.severity === "error"),
+    warnings: introduced.filter((issue) => issue.severity === "warning"),
+  }
+}
+
+export function selectionConflict(candidate: Part, loadout: Loadout): string | null {
+  return checkCompatibility(candidate, loadout).errors[0]?.title ?? null
 }
 
 export function toLoadout(build: Partial<Record<string, { partId: string; owned: boolean }>>, byId: Map<string, Part>): Loadout {

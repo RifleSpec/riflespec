@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react"
-import { selectionConflict } from "../compatibility"
+import { checkCompatibility } from "../compatibility"
 import { cx } from "../cx"
 import { formatMoney, formatOz, inlineSpecs, partWeightOz } from "../format"
 import type { Loadout, Part } from "../types"
@@ -41,7 +41,7 @@ export function PartDrawer({
   const [query, setQuery] = useState("")
   const [brand, setBrand] = useState("all")
   const [sort, setSort] = useState<SortKey>("price-asc")
-  const [compatibleOnly, setCompatibleOnly] = useState(true)
+  const [hideIncompatible, setHideIncompatible] = useState(false)
   const searchRef = useRef<HTMLInputElement>(null)
 
   useEffect(() => {
@@ -77,12 +77,14 @@ export function PartDrawer({
           .toLowerCase()
         return haystack.includes(needle)
       })
-      .map((part) => ({ part, conflict: selectionConflict(part, loadout) }))
+      .map((part) => ({ part, fit: checkCompatibility(part, loadout) }))
       .sort((a, b) => compareParts(sort, a.part, b.part))
   }, [inCategory, brand, query, loadout, sort])
 
-  const hidden = annotated.filter((item) => item.conflict && item.part.part_id !== selectedId).length
-  const visible = annotated.filter((item) => !compatibleOnly || !item.conflict || item.part.part_id === selectedId)
+  const hidden = annotated.filter((item) => item.fit.errors.length > 0 && item.part.part_id !== selectedId).length
+  const visible = annotated.filter(
+    (item) => !hideIncompatible || item.fit.errors.length === 0 || item.part.part_id === selectedId,
+  )
 
   return (
     <div className="fixed inset-0 z-50 flex justify-end bg-[#02060f]/70" onClick={onClose}>
@@ -145,31 +147,50 @@ export function PartDrawer({
               <option value="rating-desc">Rating</option>
             </select>
           </div>
-          <label className="mt-3 flex items-center gap-2 text-sm text-steel">
-            <input
-              type="checkbox"
-              className="accent-cyan"
-              checked={compatibleOnly}
-              onChange={(event) => setCompatibleOnly(event.target.checked)}
-            />
-            Compatible only
-          </label>
-          <p className="mt-2 text-xs text-mute">
-            {visible.length} shown
-            {compatibleOnly && hidden > 0 ? ` · ${hidden} hidden by hard conflicts` : ""}
-          </p>
+          <div className="mt-3 flex items-center justify-between gap-3">
+            <button
+              type="button"
+              role="switch"
+              aria-checked={hideIncompatible}
+              onClick={() => setHideIncompatible((value) => !value)}
+              className="inline-flex items-center gap-2 text-xs font-medium text-steel"
+            >
+              <span
+                className={cx(
+                  "relative h-5 w-9 rounded-full border transition",
+                  hideIncompatible ? "border-cyan bg-cyan/30" : "border-slate-600 bg-slate-900",
+                )}
+              >
+                <span
+                  className={cx(
+                    "absolute top-0.5 h-3.5 w-3.5 rounded-full transition",
+                    hideIncompatible ? "left-4 bg-cyan" : "left-0.5 bg-slate-400",
+                  )}
+                />
+              </span>
+              Hide incompatible
+            </button>
+            <p className="text-xs text-mute">
+              {visible.length} shown
+              {hideIncompatible && hidden > 0 ? ` · ${hidden} hidden` : ""}
+            </p>
+          </div>
         </div>
 
         <div className="flex-1 space-y-3 overflow-y-auto px-4 py-4">
           {visible.length === 0 && (
             <p className="rounded-md border border-dashed border-line px-4 py-8 text-center text-sm text-mute">
-              Nothing in this category matches. Clear the search or turn off Compatible only.
+              Nothing in this category matches. Clear the search or turn off Hide incompatible.
             </p>
           )}
-          {visible.map(({ part, conflict }) => {
+          {visible.map(({ part, fit }) => {
             const selected = part.part_id === selectedId
+            const incompatible = fit.errors.length > 0
             return (
-              <article key={part.part_id} className="rounded-lg border border-line bg-bg p-4">
+              <article
+                key={part.part_id}
+                className={cx("rounded-lg border bg-bg p-4", incompatible ? "border-red-400/50" : "border-line")}
+              >
                 <div className="flex items-start gap-3">
                   {part.image_url && (
                     <img
@@ -230,7 +251,22 @@ export function PartDrawer({
                         {selected ? "In build" : "Add to Build"}
                       </button>
                     </div>
-                    {conflict && <p className="mt-2 text-xs text-bad">{conflict}</p>}
+                    {fit.errors.map((issue) => (
+                      <p
+                        key={issue.id}
+                        className="mt-2 rounded-md border border-red-400/50 bg-red-950 px-2.5 py-1.5 text-xs font-semibold text-red-100"
+                      >
+                        ✕ Incompatible: {issue.title}
+                      </p>
+                    ))}
+                    {fit.warnings.map((issue) => (
+                      <p
+                        key={issue.id}
+                        className="mt-2 rounded-md border border-amber-400/50 bg-amber-950 px-2.5 py-1.5 text-xs font-semibold text-amber-100"
+                      >
+                        ▲ Potential Issue: {issue.title}
+                      </p>
+                    ))}
                   </div>
                 </div>
               </article>

@@ -1,3 +1,4 @@
+import { ChevronDown, ChevronUp } from "lucide-react"
 import { useState } from "react"
 import { cx } from "../cx"
 import type { Evaluation, Issue } from "../types"
@@ -31,10 +32,25 @@ export function CompatibilityBar({
     { id: "info", label: "Notices", items: notices },
   ].filter((group) => group.items.length > 0)
 
+  const surface =
+    tone === "error"
+      ? "border-red-400 bg-red-950"
+      : tone === "warning"
+        ? "border-amber-400 bg-amber-950"
+        : "border-emerald-400 bg-emerald-950"
+  const dot =
+    tone === "error" ? "bg-red-400" : tone === "warning" ? "bg-amber-400" : "bg-emerald-400"
+  const detailButton =
+    tone === "error"
+      ? "border-red-400 bg-red-400/15 text-red-100 hover:bg-red-400/25"
+      : tone === "warning"
+        ? "border-amber-400 bg-amber-400/15 text-amber-100 hover:bg-amber-400/25"
+        : "border-emerald-400 bg-emerald-400/15 text-emerald-100 hover:bg-emerald-400/25"
+
   return (
     <div className="fixed inset-x-0 bottom-0 z-40">
       {open && (
-        <div className="max-h-72 overflow-y-auto border-t border-line bg-[#111B2E] px-4 py-3 shadow-[0_-12px_40px_rgba(0,0,0,0.35)]">
+        <div className="max-h-72 overflow-y-auto border-t border-line bg-[#111B2E] px-4 py-3 shadow-[0_-12px_40px_rgba(0,0,0,0.45)] sm:px-6">
           <div className="mx-auto max-w-6xl space-y-4">
             {groups.length === 0 && <p className="text-sm text-steel">No fitment issues on the parts selected.</p>}
             {groups.map((group) => (
@@ -57,26 +73,33 @@ export function CompatibilityBar({
           </div>
         </div>
       )}
-      <button
-        type="button"
-        aria-expanded={open}
-        onClick={() => setOpen((value) => !value)}
+      <div
         className={cx(
-          "flex w-full items-center gap-3 border-t px-4 py-3 text-left",
-          tone === "error" && "border-bad/50 bg-bad/10 text-bad",
-          tone === "warning" && "border-warn/50 bg-warn/10 text-warn",
-          tone === "ok" && "border-ok/50 bg-ok/10 text-ok",
+          "grid min-h-[52px] grid-cols-[1fr_auto_1fr] items-center border-t-2 px-4 shadow-[0_-8px_24px_rgba(0,0,0,0.65)] sm:px-6",
+          surface,
         )}
       >
-        <span className="mx-auto flex w-full max-w-6xl items-center gap-3">
-          <span className="h-2 w-2 shrink-0 rounded-full bg-current" />
-          <span className="text-sm font-semibold">{headline}</span>
-          <span className="min-w-0 flex-1 truncate text-xs text-steel">{summary}</span>
-          <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-mute">
+        <span />
+        <div className="flex max-w-[70vw] items-center justify-center gap-2 px-2 text-center text-white">
+          <span className={cx("h-2 w-2 shrink-0 rounded-full", dot)} />
+          <span className="text-sm font-semibold text-white">{headline}</span>
+          <span className="hidden min-w-0 truncate text-xs text-white/80 sm:inline">{summary}</span>
+        </div>
+        <div className="flex justify-end">
+          <button
+            type="button"
+            aria-expanded={open}
+            onClick={() => setOpen((value) => !value)}
+            className={cx(
+              "inline-flex items-center gap-1.5 rounded-md border px-3 py-1.5 text-xs font-semibold tracking-wide",
+              detailButton,
+            )}
+          >
             {open ? "Hide" : "Details"}
-          </span>
-        </span>
-      </button>
+            {open ? <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" /> : <ChevronUp className="h-3.5 w-3.5" aria-hidden="true" />}
+          </button>
+        </div>
+      </div>
     </div>
   )
 }
