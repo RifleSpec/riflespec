@@ -92,7 +92,9 @@ function SlotRow({
                 <button
                   type="button"
                   onClick={() => {
-                    window.open(selection.part.retailer_url, "_blank", "noopener,noreferrer")
+                    const url = selection.part.retailer_url
+                    if (!url) return
+                    window.open(url, "_blank", "noopener,noreferrer")
                     onBuy(category)
                   }}
                   className="inline-flex items-center gap-1 rounded-md border border-cyan-500/40 bg-cyan-500/10 px-2.5 py-1 text-xs font-semibold text-cyan-300 transition hover:bg-cyan-500/20 hover:text-white"

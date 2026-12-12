@@ -94,7 +94,7 @@ export async function fetchParts(): Promise<Part[]> {
   const { data, error } = await supabase.from("Parts").select(PART_COLUMNS)
   if (error) throw new Error(error.message)
   return (data ?? [])
-    .map((row) => normalizePart(row as Record<string, unknown>))
+    .map((row) => normalizePart(row as unknown as Record<string, unknown>))
     .filter((part): part is Part => part != null)
     .sort((a, b) => a.category.localeCompare(b.category) || a.brand.localeCompare(b.brand) || a.model.localeCompare(b.model))
 }

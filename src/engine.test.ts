@@ -182,6 +182,7 @@ describe("fitment", () => {
       expect.arrayContaining(["hub-adapter-mismatch", "muzzle-thread", "mount-thread"]),
     )
     expect(ids([hub, keymoMount, planbMuzzle])).toContain("hub-adapter-mismatch")
+    expect(ids([hub, keymoMount, keymoMuzzle, barrel16])).not.toContain("hub-adapter-mismatch")
     expect(ids([hub, direct, barrel16])).not.toContain("mount-thread")
     expect(ids([hub, direct, planbMuzzle, barrel16])).toContain("hub-direct-with-muzzle")
     expect(ids([hub, direct, barrel300])).toContain("mount-thread")
