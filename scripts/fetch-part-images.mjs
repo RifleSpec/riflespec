@@ -1,101 +1,281 @@
 /**
- * Download a studio product photo for each catalog part and point image at the local file.
+ * Save a local product photo for every catalog part and record it in src/data/parts.ts.
  *
  *   npm run fetch-images
  *   node scripts/fetch-part-images.mjs
- *   node scripts/fetch-part-images.mjs --category Foregrip
+ *   node scripts/fetch-part-images.mjs --force
+ *   node scripts/fetch-part-images.mjs --category Barrel
  *
- * Reads listedPart() rows in src/data/parts.ts. Skips a part when public/parts/<id>.<ext> is already a real image.
- * Opens the retailer product page when it can, then uses og:image, twitter:image, or JSON-LD. Primary Arms search
- * pages are empty shells, so the script resolves the product through their catalog API and uses that photo when
- * the page has no usable image tag. Only the image argument on each listedPart() call is rewritten.
+ * Reads the Parts table (sections 01–04) and the local listedPart() catalog.
+ * Skips a part that already has a valid file over 3 KB in public/parts/, unless --force is set.
+ * Tier 1 reads og:image, twitter:image, or JSON-LD on a direct product page.
+ * Tier 2 searches DuckDuckGo, then Bing, for "<brand> <model> product white background".
  */
-import { mkdir, readFile, readdir, stat, writeFile, unlink } from "node:fs/promises"
+import { mkdir, readFile, readdir, stat, unlink, writeFile } from "node:fs/promises"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
 const partsFile = path.join(root, "src", "data", "parts.ts")
+const categoriesFile = path.join(root, "src", "categories.ts")
 const partsDir = path.join(root, "public", "parts")
+const force = process.argv.includes("--force")
 const categoryFlag = process.argv.indexOf("--category")
 const categoryFilter = categoryFlag >= 0 ? (process.argv[categoryFlag + 1] ?? "").toLowerCase() : ""
+const MIN_BYTES = 3000
 
-const STOP_WORDS = new Set([
-  "the", "and", "for", "with", "kit", "black", "rifle", "grip", "vertical", "angled", "rail",
-  "cleaning", "fore", "technology", "development", "company", "manufacturing", "industries",
-])
+const SUPABASE_URL = "https://wqaeedcaryihtnlyeezg.supabase.co"
+const SUPABASE_KEY = "sb_publishable_8A6dTVmKxDAU65Xi5wbN1A_nFLHO02f"
 
 const headers = {
   "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36",
-  Accept: "text/html,application/json;q=0.9,image/*;q=0.8",
+  Accept: "text/html,application/xhtml+xml,application/json;q=0.9,image/avif,image/webp,image/*,*/*;q=0.8",
+  "Accept-Language": "en-US,en;q=0.9",
 }
 
-const callPattern =
-  /listedPart\(\s*"([^"]+)"\s*,\s*CAT\.(\w+)\s*,\s*"((?:\\.|[^"\\])*)"\s*,\s*"((?:\\.|[^"\\])*)"\s*,\s*[\d.]+\s*,\s*[\d.]+\s*,\s*[\d.]+\s*,\s*"((?:\\.|[^"\\])*)"\s*,\s*"((?:\\.|[^"\\])*)"(?:\s*,\s*"(\/parts\/[^"]+)")?\s*\)/g
+const BLOCKED = /pinterest|pinimg|facebook|fbcdn|instagram|tiktok|gravatar|doubleclick|gstatic|favicon|sprite|placeholder|badge|\blogo\b|icon-|banner/i
 
 await mkdir(partsDir, { recursive: true })
-let source = await readFile(partsFile, "utf8")
-const catSource = await readFile(path.join(root, "src", "categories.ts"), "utf8")
-const catNames = new Map()
-for (const row of catSource.matchAll(/(\w+):\s*"([^"]+)"/g)) catNames.set(row[1], row[2])
+const parts = await loadParts()
+const saved = new Map()
+const failed = []
+const counts = new Map()
 
-const parts = [...source.matchAll(callPattern)].map((match) => ({
-  id: match[1],
-  category: catNames.get(match[2]) ?? match[2],
-  brand: unescape(match[3]),
-  model: unescape(match[4]),
-  query: unescape(match[6]),
-  image: match[7] ?? "",
-}))
+await mapPool(
+  parts.filter((part) => !categoryFilter || part.category.toLowerCase().includes(categoryFilter)),
+  2,
+  async (part) => {
+    const bucket = counts.get(part.category) ?? { total: 0, ok: 0 }
+    bucket.total += 1
+    counts.set(part.category, bucket)
+    const existing = force ? "" : await localImage(part.id)
+    if (existing) {
+      saved.set(part.id, existing)
+      bucket.ok += 1
+      console.log(`skip ${part.category}  ${part.id}`)
+      return
+    }
+    let found = null
+    try {
+      found = await findPhoto(part)
+    } catch (error) {
+      console.log(`miss ${part.category}  ${part.id}  ${error instanceof Error ? error.message : "lookup failed"}`)
+      failed.push(part)
+      return
+    }
+    if (!found) {
+      failed.push(part)
+      console.log(`miss ${part.category}  ${part.id}  ${part.brand} ${part.model}`)
+      return
+    }
+    let file = ""
+    try {
+      file = await download(part.id, found.url)
+    } catch (error) {
+      console.log(`miss ${part.category}  ${part.id}  ${error instanceof Error ? error.message : "download failed"}`)
+      failed.push(part)
+      return
+    }
+    if (!file) {
+      failed.push(part)
+      console.log(`miss ${part.category}  ${part.id}  download failed`)
+      return
+    }
+    saved.set(part.id, file)
+    bucket.ok += 1
+    console.log(`save ${part.category}  ${part.id}  ${file}  ${found.label}`)
+  },
+)
 
-let saved = 0
-let skipped = 0
-let missed = 0
+await writeCatalogImages(saved)
+printReport(counts, failed)
 
-for (const part of parts) {
-  if (categoryFilter && !part.category.toLowerCase().includes(categoryFilter)) continue
-  const existing = await localImage(part.id)
-  if (existing && part.image === existing) {
-    skipped += 1
-    console.log(`skip ${part.id}  ${existing}`)
-    continue
-  }
-  if (existing) {
-    source = upsertImage(source, part.id, existing)
-    skipped += 1
-    console.log(`link ${part.id}  ${existing}`)
-    continue
-  }
-
-  const found = await findPhoto(part)
-  if (!found) {
-    missed += 1
-    console.log(`miss ${part.id}  ${part.brand} ${part.model}`)
-    continue
-  }
-  const file = await download(part.id, found.url)
-  if (!file) {
-    missed += 1
-    console.log(`miss ${part.id}  download failed`)
-    continue
-  }
-  source = upsertImage(source, part.id, file.publicPath)
-  saved += 1
-  console.log(`save ${part.id}  ${file.publicPath}  ${found.label}`)
-  await pause(250)
-}
-
-if (saved > 0 || source !== (await readFile(partsFile, "utf8"))) {
-  await writeFile(partsFile, source)
-}
-console.log(`saved ${saved}, skipped ${skipped}, missed ${missed}`)
-
-function upsertImage(text, partId, publicPath) {
-  const pattern = new RegExp(`listedPart\\("${partId}",[^\\n]*\\)`)
-  return text.replace(pattern, (call) => {
-    const stripped = call.replace(/,\s*"\/parts\/[^"]+"\)$/, ")")
-    return stripped.replace(/\)$/, `, "${publicPath}")`)
+async function loadParts() {
+  const response = await fetch(`${SUPABASE_URL}/rest/v1/Parts?select=part_id,category,brand,model,retailer_url`, {
+    headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}` },
   })
+  if (!response.ok) throw new Error(`Parts table ${response.status}`)
+  const remote = await response.json()
+  const byId = new Map()
+  for (const row of remote) {
+    byId.set(row.part_id, {
+      id: row.part_id,
+      category: row.category,
+      brand: row.brand,
+      model: row.model,
+      url: row.retailer_url ?? "",
+    })
+  }
+  const source = await readFile(partsFile, "utf8")
+  const catSource = await readFile(categoriesFile, "utf8")
+  const catNames = new Map()
+  for (const row of catSource.matchAll(/(\w+):\s*"([^"]+)"/g)) catNames.set(row[1], row[2])
+  const callPattern =
+    /listedPart\(\s*"([^"]+)"\s*,\s*CAT\.(\w+)\s*,\s*"((?:\\.|[^"\\])*)"\s*,\s*"((?:\\.|[^"\\])*)"\s*,\s*[\d.]+\s*,\s*[\d.]+\s*,\s*[\d.]+\s*,\s*"[^"]*"\s*,\s*"([^"]*)"/g
+  for (const match of source.matchAll(callPattern)) {
+    const id = match[1]
+    if (byId.has(id)) continue
+    byId.set(id, {
+      id,
+      category: catNames.get(match[2]) ?? match[2],
+      brand: match[3].replace(/\\"/g, '"'),
+      model: match[4].replace(/\\"/g, '"'),
+      url: "",
+    })
+  }
+  return [...byId.values()]
+}
+
+async function findPhoto(part) {
+  const direct = await tierOne(part)
+  if (direct) return direct
+  return tierTwo(part)
+}
+
+async function tierOne(part) {
+  if (!part.url || /\/search(?:\?|$)/i.test(part.url)) return null
+  let response
+  try {
+    response = await fetch(part.url, { headers, redirect: "follow" })
+  } catch {
+    return null
+  }
+  if (response.status === 403 || response.status === 429 || !response.ok) return null
+  const html = await response.text()
+  const candidates = [metaContent(html, "og:image"), metaContent(html, "twitter:image"), jsonLdImage(html), ...htmlImages(html)]
+  for (const candidate of candidates) {
+    const url = absoluteUrl(candidate, response.url)
+    if (!usableCandidate(url)) continue
+    return { url, label: "product page" }
+  }
+  return null
+}
+
+async function tierTwo(part) {
+  const query = `${part.brand} ${part.model} product white background`
+  const fromDuck = await duckDuckGo(part, query)
+  if (fromDuck) return fromDuck
+  return bing(part, query)
+}
+
+async function duckDuckGo(part, query) {
+  const home = await fetch("https://duckduckgo.com/?q=" + encodeURIComponent(query), { headers }).catch(() => null)
+  if (!home || home.status === 403 || home.status === 429) return null
+  const html = await home.text()
+  const vqd = html.match(/vqd=["']([\d-]+)["']/)?.[1] ?? html.match(/vqd=([\d-]+)/)?.[1]
+  if (!vqd) return null
+  const images = await fetch(
+    "https://duckduckgo.com/i.js?o=json&l=us-en&q=" + encodeURIComponent(query) + "&vqd=" + vqd + "&f=,,,,,&p=1",
+    { headers: { ...headers, Accept: "application/json" } },
+  ).catch(() => null)
+  if (!images || !images.ok) return null
+  const payload = await images.json().catch(() => null)
+  for (const result of payload?.results ?? []) {
+    if ((result.width ?? 0) < 300 || (result.height ?? 0) < 300) continue
+    if (!relevant(part, result.title ?? "")) continue
+    if (!usableCandidate(result.image)) continue
+    return { url: result.image, label: result.title || "duckduckgo" }
+  }
+  return null
+}
+
+async function bing(part, query) {
+  const response = await fetch("https://www.bing.com/images/search?q=" + encodeURIComponent(query), { headers }).catch(() => null)
+  if (!response || response.status === 403 || response.status === 429 || !response.ok) return null
+  const html = await response.text()
+  for (const match of html.matchAll(/murl&quot;:&quot;(https?:\/\/[^&]+)&quot;.*?t&quot;:&quot;([^&]{0,180})/g)) {
+    const url = match[1].replace(/&amp;/g, "&")
+    const title = match[2].replace(/&amp;/g, "&")
+    if (!relevant(part, title) || !usableCandidate(url)) continue
+    return { url, label: title || "bing" }
+  }
+  return null
+}
+
+function relevant(part, text) {
+  if (/armslist|ebay|reddit|forum|for sale|gunbroker/i.test(text)) return false
+  const compact = text.toLowerCase().replace(/[^a-z0-9]+/g, "")
+  const brand = part.brand.toLowerCase().split(/[^a-z0-9]+/).find((token) => token.length >= 3) ?? ""
+  if (brand && !compact.includes(brand.replace(/[^a-z0-9]+/g, ""))) return false
+  const numbers = part.model.match(/\d+(?:\.\d+)?/g) ?? []
+  if (numbers.length > 0 && !numbers.some((number) => compact.includes(number.replace(".", "")))) return false
+  const tokens = part.model
+    .toLowerCase()
+    .split(/[^a-z0-9]+/)
+    .filter((token) => token.length >= 5 && !/^(black|series|rifle|barrel|mount|lower|upper|stock|sight)$/.test(token))
+  if (tokens.length === 0) return numbers.length > 0
+  const hits = tokens.filter((token) => compact.includes(token)).length
+  return hits >= Math.min(2, tokens.length)
+}
+
+function usableCandidate(value) {
+  if (!value || /undefined|spacer|pixel|data:image/i.test(value)) return false
+  if (BLOCKED.test(value)) return false
+  return value.startsWith("http://") || value.startsWith("https://")
+}
+
+function metaContent(html, key) {
+  const first = new RegExp(`<meta[^>]+(?:property|name)=["']${key}["'][^>]+content=["']([^"']+)["']`, "i")
+  const swapped = new RegExp(`<meta[^>]+content=["']([^"']+)["'][^>]+(?:property|name)=["']${key}["']`, "i")
+  return html.match(first)?.[1] ?? html.match(swapped)?.[1] ?? ""
+}
+
+function jsonLdImage(html) {
+  for (const block of html.matchAll(/<script[^>]+type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)) {
+    try {
+      const found = findImage(JSON.parse(block[1]))
+      if (found) return found
+    } catch {
+      continue
+    }
+  }
+  return ""
+}
+
+function findImage(value) {
+  if (!value) return ""
+  if (typeof value === "string") return usableCandidate(value) ? value : ""
+  if (Array.isArray(value)) {
+    for (const entry of value) {
+      const found = findImage(entry)
+      if (found) return found
+    }
+    return ""
+  }
+  if (typeof value === "object" && value.image) return findImage(value.image)
+  return ""
+}
+
+function htmlImages(html) {
+  return [...html.matchAll(/<img[^>]+src=["']([^"']+\.(?:jpg|jpeg|png|webp)[^"']*)["']/gi)].map((match) => match[1]).slice(0, 6)
+}
+
+function absoluteUrl(value, base) {
+  if (!value) return ""
+  try {
+    return new URL(value, base).toString()
+  } catch {
+    return ""
+  }
+}
+
+async function download(partId, rawUrl) {
+  let response
+  try {
+    response = await fetch(rawUrl, { headers: { ...headers, Accept: "image/avif,image/webp,image/png,image/jpeg,*/*" }, redirect: "follow" })
+  } catch {
+    return ""
+  }
+  if (!response.ok) return ""
+  const bytes = Buffer.from(await response.arrayBuffer())
+  const ext = extensionFor(bytes)
+  if (!ext || bytes.length < MIN_BYTES) return ""
+  const names = await readdir(partsDir).catch(() => [])
+  for (const name of names) {
+    if (name.startsWith(`${partId}.`) && name !== `${partId}.${ext}`) await unlink(path.join(partsDir, name)).catch(() => {})
+  }
+  await writeFile(path.join(partsDir, `${partId}.${ext}`), bytes)
+  return `/parts/${partId}.${ext}`
 }
 
 async function localImage(partId) {
@@ -104,7 +284,7 @@ async function localImage(partId) {
     if (!name.startsWith(`${partId}.`)) continue
     const full = path.join(partsDir, name)
     const info = await stat(full)
-    if (info.size < 1500) continue
+    if (info.size < MIN_BYTES) continue
     const bytes = await readFile(full)
     if (!extensionFor(bytes)) continue
     return `/parts/${name}`
@@ -112,154 +292,42 @@ async function localImage(partId) {
   return ""
 }
 
-async function findPhoto(part) {
-  const item = await primaryArmsItem(part.query, part) ?? await primaryArmsItem(`${part.brand} ${part.model}`, part)
-  if (!item) return null
-  const pageUrl = item.urlcomponent ? `https://www.primaryarms.com/${item.urlcomponent}` : ""
-  const fromPage = pageUrl ? await imagesFromPage(pageUrl) : ""
-  const fromApi = firstApiImage(item)
-  const url = fromPage || fromApi
-  if (!url) return null
-  return { url, label: item.storedescription || item.displayname || pageUrl }
-}
-
-function requiredTokens(part) {
-  const tokens = part.model.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean)
-  const words = []
-  for (const token of tokens) {
-    if (/^\d+$/.test(token) || STOP_WORDS.has(token) || token.length < 3) continue
-    words.push(token)
-  }
-  const generic = new Set(["mod", "pro", "series", "style"])
-  const codes = words.filter((token) => token.length <= 8 && !generic.has(token))
-  const longest = words.reduce((best, token) => (token.length > best.length ? token : best), "")
-  const required = codes.length > 0 ? codes : longest ? [longest] : []
-  if (/m-lok|mlok/i.test(`${part.query} ${part.model}`)) required.push("mlok")
-  if (/picatinny/i.test(`${part.query} ${part.model}`)) required.push("picatinny")
-  const ounces = part.model.match(/(\d+)\s*oz/i)?.[1] ?? ""
-  return { required, ounces }
-}
-
-function itemMatches(item, part) {
-  const text = `${item.storedescription ?? ""} ${item.urlcomponent ?? ""}`
-  const hay = text.toLowerCase().replace(/[^a-z0-9]+/g, "")
-  const { required, ounces } = requiredTokens(part)
-  if (required.length === 0) return false
-  const fits = required.every((token) => {
-    if (hay.includes(token)) return true
-    const stem = token.replace(/\d+$/g, "")
-    return stem.length >= 3 && hay.includes(stem)
-  })
-  if (!fits) return false
-  if (ounces && !new RegExp(`\\b${ounces}\\s*oz\\b`, "i").test(text)) return false
-  return true
-}
-
-async function primaryArmsItem(query, part) {
-  const endpoint = "https://www.primaryarms.com/api/items?fieldset=search&limit=12&q=" + encodeURIComponent(query)
-  const response = await fetch(endpoint, { headers: { ...headers, Accept: "application/json" } })
-  if (!response.ok) return null
-  const payload = await response.json()
-  const matches = (payload.items ?? []).filter((item) => itemMatches(item, part))
-  matches.sort((left, right) => {
-    const leftBlack = /\b(black|blk)\b/i.test(`${left.storedescription ?? ""} ${left.urlcomponent ?? ""}`) ? 1 : 0
-    const rightBlack = /\b(black|blk)\b/i.test(`${right.storedescription ?? ""} ${right.urlcomponent ?? ""}`) ? 1 : 0
-    return rightBlack - leftBlack
-  })
-  return matches[0] ?? null
-}
-
-async function imagesFromPage(pageUrl) {
-  const response = await fetch(pageUrl, { headers })
-  if (!response.ok) return ""
-  const html = await response.text()
-  const candidates = [
-    metaContent(html, "property", "og:image"),
-    metaContent(html, "name", "twitter:image"),
-    jsonLdImage(html),
-  ]
-  return candidates.find(usableImage) ?? ""
-}
-
-function metaContent(html, attr, key) {
-  const pattern = new RegExp(`<meta[^>]+${attr}=["']${key}["'][^>]+content=["']([^"']+)["']`, "i")
-  const swapped = new RegExp(`<meta[^>]+content=["']([^"']+)["'][^>]+${attr}=["']${key}["']`, "i")
-  return html.match(pattern)?.[1] ?? html.match(swapped)?.[1] ?? ""
-}
-
-function jsonLdImage(html) {
-  for (const block of html.matchAll(/<script[^>]+type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)) {
-    try {
-      const data = JSON.parse(block[1])
-      const image = findImageField(data)
-      if (image) return image
-    } catch {
-      continue
-    }
-  }
-  return ""
-}
-
-function findImageField(value) {
-  if (!value) return ""
-  if (typeof value === "string") return usableImage(value) ? value : ""
-  if (Array.isArray(value)) {
-    for (const entry of value) {
-      const found = findImageField(entry)
-      if (found) return found
-    }
-    return ""
-  }
-  if (typeof value === "object") {
-    if (value.image) {
-      const found = findImageField(value.image)
-      if (found) return found
-    }
-    if (typeof value.url === "string" && usableImage(value.url)) return value.url
-  }
-  return ""
-}
-
-function firstApiImage(item) {
-  const urls = item.itemimages_detail?.urls ?? []
-  for (const entry of urls) {
-    if (typeof entry?.url === "string" && usableImage(entry.url)) return entry.url
-  }
-  return ""
-}
-
-function usableImage(value) {
-  if (!value || /undefined|spacer|pixel|logo|favicon/i.test(value)) return false
-  return value.startsWith("http://") || value.startsWith("https://") || value.startsWith("/")
-}
-
-async function download(partId, rawUrl) {
-  const safe = rawUrl.startsWith("/") ? `https://www.primaryarms.com${rawUrl}` : rawUrl
-  const url = new URL(encodeURI(safe))
-  const response = await fetch(url, { headers: { ...headers, Accept: "image/*,*/*" } })
-  if (!response.ok) return null
-  const bytes = Buffer.from(await response.arrayBuffer())
-  const ext = extensionFor(bytes)
-  if (!ext || bytes.length < 1500) return null
-  const names = await readdir(partsDir).catch(() => [])
-  for (const name of names) {
-    if (name.startsWith(`${partId}.`) && name !== `${partId}.${ext}`) await unlink(path.join(partsDir, name))
-  }
-  await writeFile(path.join(partsDir, `${partId}.${ext}`), bytes)
-  return { publicPath: `/parts/${partId}.${ext}` }
-}
-
 function extensionFor(bytes) {
+  if (bytes.length < 12) return ""
   if (bytes[0] === 0xff && bytes[1] === 0xd8) return "jpg"
   if (bytes[0] === 0x89 && bytes[1] === 0x50) return "png"
   if (bytes.toString("ascii", 0, 4) === "RIFF" && bytes.toString("ascii", 8, 12) === "WEBP") return "webp"
   return ""
 }
 
-function unescape(value) {
-  return value.replace(/\\"/g, '"').replace(/\\\\/g, "\\")
+async function writeCatalogImages(images) {
+  const source = await readFile(partsFile, "utf8")
+  const body = JSON.stringify(Object.fromEntries([...images.entries()].sort(([a], [b]) => a.localeCompare(b))), null, 2)
+  const next = source.replace(
+    /\/\/ catalog-images:start\r?\nexport const CATALOG_IMAGES: Record<string, string> = \{[\s\S]*?\}\r?\n\/\/ catalog-images:end/,
+    `// catalog-images:start\nexport const CATALOG_IMAGES: Record<string, string> = ${body}\n// catalog-images:end`,
+  )
+  if (next === source) throw new Error("Could not update CATALOG_IMAGES in src/data/parts.ts")
+  await writeFile(partsFile, next)
 }
 
-function pause(ms) {
-  return new Promise((resolve) => setTimeout(resolve, ms))
+function printReport(byCategory, misses) {
+  console.log("\nCoverage")
+  for (const [category, bucket] of [...byCategory.entries()].sort(([a], [b]) => a.localeCompare(b))) {
+    console.log(`${category}: ${bucket.ok}/${bucket.total}`)
+  }
+  console.log(`\nfailed ${misses.length}`)
+  for (const part of misses) console.log(`${part.id}  ${part.category}  ${part.brand} ${part.model}`)
+}
+
+async function mapPool(items, limit, worker) {
+  let index = 0
+  async function run() {
+    while (index < items.length) {
+      const current = index
+      index += 1
+      await worker(items[current])
+    }
+  }
+  await Promise.all(Array.from({ length: Math.min(limit, items.length) }, () => run()))
 }

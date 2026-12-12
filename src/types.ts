@@ -12,6 +12,8 @@ export interface Part {
   thread_pitch: string | null
   /** QD or thread family, such as SureFire SOCOM or Direct Thread 1/2x28. */
   mountSystem?: string | null
+  /** Handguard slot or accessory interface: Picatinny (1913), M-LOK, KeyMod, or a direct stud mount. */
+  railMount?: string | null
   /** 1.375x24 HUB rear thread. A matching adapter or direct-thread cap mounts the can. */
   hubCompatible?: boolean
   buffer_system: string | null

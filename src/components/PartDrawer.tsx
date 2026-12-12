@@ -42,11 +42,18 @@ function compareNumber(a: number | null, b: number | null, direction: number): n
   return (a - b) * direction
 }
 
-function DrawerPhoto({ part }: { part: Part }) {
+function DrawerPhoto({ part, onExpand }: { part: Part; onExpand: (part: Part) => void }) {
   const [failed, setFailed] = useState(false)
   if (!part.image || failed) return <PartThumb part={part} />
   return (
-    <div className="flex min-h-[112px] w-28 shrink-0 items-center justify-center self-stretch overflow-hidden rounded-lg bg-white p-2 sm:w-32">
+    <button
+      type="button"
+      className="group relative flex min-h-[112px] w-28 shrink-0 cursor-zoom-in items-center justify-center self-stretch overflow-hidden rounded-lg bg-white p-2 sm:w-32"
+      onClick={(event) => {
+        event.stopPropagation()
+        onExpand(part)
+      }}
+    >
       <img
         src={part.image}
         alt={`${part.brand} ${part.model}`}
@@ -54,6 +61,49 @@ function DrawerPhoto({ part }: { part: Part }) {
         className="h-full w-full object-contain"
         onError={() => setFailed(true)}
       />
+      <span className="pointer-events-none absolute right-1.5 bottom-1.5 rounded-md bg-slate-950/70 p-1 text-white opacity-0 transition group-hover:opacity-100">
+        <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+          <circle cx="7" cy="7" r="4.5" />
+          <path d="M10.5 10.5 14 14M7 5v4M5 7h4" />
+        </svg>
+      </span>
+    </button>
+  )
+}
+
+function PhotoLightbox({ part, onClose }: { part: Part; onClose: () => void }) {
+  if (!part.image) return null
+  return (
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 p-4 backdrop-blur-sm"
+      onClick={(event) => {
+        event.stopPropagation()
+        onClose()
+      }}
+    >
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-label={`${part.brand} ${part.model}`}
+        className="relative w-full max-w-lg rounded-2xl bg-white p-6 shadow-2xl"
+        onClick={(event) => event.stopPropagation()}
+      >
+        <button
+          type="button"
+          aria-label="Close photo"
+          className="absolute top-3 right-3 grid h-8 w-8 place-items-center rounded-full text-slate-500 hover:bg-slate-100 hover:text-slate-900"
+          onClick={(event) => {
+            event.stopPropagation()
+            onClose()
+          }}
+        >
+          ×
+        </button>
+        <img src={part.image} alt={`${part.brand} ${part.model}`} className="max-h-[65vh] w-full object-contain" />
+        <p className="mt-4 text-center text-sm text-slate-700">
+          <span className="font-semibold text-slate-950">{part.brand}</span> {part.model}
+        </p>
+      </div>
     </div>
   )
 }
@@ -77,13 +127,22 @@ export function PartDrawer({
   const [brand, setBrand] = useState("all")
   const [sort, setSort] = useState<SortKey>("price-asc")
   const [hideIncompatible, setHideIncompatible] = useState(false)
+  const [preview, setPreview] = useState<Part | null>(null)
+  const previewRef = useRef(preview)
+  previewRef.current = preview
   const searchRef = useRef<HTMLInputElement>(null)
 
   useEffect(() => {
     const previous = document.body.style.overflow
     document.body.style.overflow = "hidden"
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") onClose()
+      if (event.key !== "Escape") return
+      if (previewRef.current) {
+        event.stopPropagation()
+        setPreview(null)
+        return
+      }
+      onClose()
     }
     window.addEventListener("keydown", onKey)
     const frame = requestAnimationFrame(() => searchRef.current?.focus())
@@ -255,7 +314,7 @@ export function PartDrawer({
                 )}
               >
                 <div className="flex items-stretch gap-3">
-                  <DrawerPhoto key={part.part_id} part={part} />
+                  <DrawerPhoto key={part.part_id} part={part} onExpand={setPreview} />
                   <div className="min-w-0 flex-1">
                     <div className="flex items-start justify-between gap-3">
                       <div>
@@ -358,6 +417,7 @@ export function PartDrawer({
           })}
         </div>
       </div>
+      {preview?.image && <PhotoLightbox part={preview} onClose={() => setPreview(null)} />}
     </div>
   )
 }

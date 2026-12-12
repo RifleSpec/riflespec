@@ -14,6 +14,15 @@ export const MOUNT = {
   plain: "Standard A2 / Non-QD",
 } as const
 
+export const RAIL = {
+  picatinny: "Picatinny (1913)",
+  mlok: "M-LOK",
+  keymod: "KeyMod",
+  direct: "Direct-Mount / Sling Swivel Stud",
+} as const
+
+const RAIL_CATEGORIES = new Set<string>([CAT.handguard, CAT.light, CAT.foregrip, CAT.bipod, CAT.rail])
+
 const QD_SYSTEMS = new Set<string>([MOUNT.socom, MOUNT.keymo, MOUNT.planb, MOUNT.asr, MOUNT.huxwrx, MOUNT.yhm])
 
 export function isQdMountSystem(system: string | null | undefined): boolean {
@@ -60,6 +69,103 @@ export function applyMountMetadata(part: Part): Part {
   return { ...part, mountSystem: mountSystem ?? MOUNT.plain }
 }
 
+export function normalizeRail(value: string | null | undefined): string | null {
+  const text = value ?? ""
+  if (/key[\s-]?mod/i.test(text)) return RAIL.keymod
+  if (/m[\s-]?lok/i.test(text)) return RAIL.mlok
+  if (/picatinny|\bm1913\b|\b1913\b/i.test(text)) return RAIL.picatinny
+  if (/sling stud|swivel stud|direct[\s-]?mount/i.test(text)) return RAIL.direct
+  return null
+}
+
+/** The interfaces this part can actually clamp to. Handguards keep their slot type, not the top 1913 rail. */
+export function railInterfaces(part: Part): string[] {
+  if (!RAIL_CATEGORIES.has(part.category)) return []
+  if (part.category === CAT.handguard) {
+    const text = `${part.model} ${part.notes ?? ""} ${part.receiver_spec ?? ""}`
+    if (/m[\s-]?lok/i.test(text)) return [RAIL.mlok]
+    if (/key[\s-]?mod/i.test(text)) return [RAIL.keymod]
+    if (/picatinny|\b1913\b|quad[\s-]?rail/i.test(text)) return [RAIL.picatinny]
+    return part.railMount ? [part.railMount] : []
+  }
+
+  const found = new Set<string>()
+  if (part.railMount) found.add(part.railMount)
+  const text = `${part.model} ${part.notes ?? ""} ${part.receiver_spec ?? ""}`
+  if (/key[\s-]?mod/i.test(text)) found.add(RAIL.keymod)
+  if (/m[\s-]?lok/i.test(text)) found.add(RAIL.mlok)
+  if (/picatinny|\bm1913\b|\b1913\b/i.test(text)) found.add(RAIL.picatinny)
+  if (/sling stud|swivel stud|direct[\s-]?mount/i.test(text)) found.add(RAIL.direct)
+  return [...found]
+}
+
+export function applyRailMetadata(part: Part): Part {
+  const interfaces = railInterfaces(part)
+  if (interfaces.length !== 1 || part.railMount === interfaces[0]) return part
+  return { ...part, railMount: interfaces[0] }
+}
+
+/** Local studio photos keyed by part_id. scripts/fetch-part-images.mjs rewrites this map. */
+// catalog-images:start
+export const CATALOG_IMAGES: Record<string, string> = {
+  "acc-sportridge-ql-adapter": "/parts/acc-sportridge-ql-adapter.webp",
+  "bcg-microbest-chrome": "/parts/bcg-microbest-chrome.jpg",
+  "bip-sportridge-comp": "/parts/bip-sportridge-comp.webp",
+  "brl-ba-16-hanson": "/parts/brl-ba-16-hanson.webp",
+  "brl-ba-16-mid": "/parts/brl-ba-16-mid.jpg",
+  "brl-criterion-139-core": "/parts/brl-criterion-139-core.jpg",
+  "brl-criterion-16-core": "/parts/brl-criterion-16-core.webp",
+  "brl-dd-115-gov": "/parts/brl-dd-115-gov.webp",
+  "bt-aero-milspec": "/parts/bt-aero-milspec.jpg",
+  "buf-aero-carbine-kit": "/parts/buf-aero-carbine-kit.webp",
+  "buf-armaspec-srs-h": "/parts/buf-armaspec-srs-h.webp",
+  "buf-armaspec-srs-h2": "/parts/buf-armaspec-srs-h2.webp",
+  "buf-jp-scs2-std": "/parts/buf-jp-scs2-std.webp",
+  "ch-aero-breach-lrg": "/parts/ch-aero-breach-lrg.jpg",
+  "ch-aero-milspec": "/parts/ch-aero-milspec.jpg",
+  "cl-boresnake": "/parts/cl-boresnake.jpg",
+  "cl-ewl": "/parts/cl-ewl.jpg",
+  "cl-gunboss": "/parts/cl-gunboss.jpg",
+  "cln-sportridge-field": "/parts/cln-sportridge-field.webp",
+  "cln-sportridge-gi-field": "/parts/cln-sportridge-gi-field.webp",
+  "cln-sportridge-universal": "/parts/cln-sportridge-universal.webp",
+  "fg-afg": "/parts/fg-afg.jpg",
+  "fg-bcm-vg": "/parts/fg-bcm-vg.jpg",
+  "fg-handbrake": "/parts/fg-handbrake.jpg",
+  "fg-handstop": "/parts/fg-handstop.jpg",
+  "fg-kag": "/parts/fg-kag.jpg",
+  "fg-link": "/parts/fg-link.jpg",
+  "fg-mvg": "/parts/fg-mvg.jpg",
+  "fg-rvg": "/parts/fg-rvg.jpg",
+  "gb-riflespeed-750": "/parts/gb-riflespeed-750.jpg",
+  "grp-driven-vcg": "/parts/grp-driven-vcg.png",
+  "hg-aero-atlas-r15": "/parts/hg-aero-atlas-r15.webp",
+  "hw-magpul-mlok-qd": "/parts/hw-magpul-mlok-qd.webp",
+  "lgt-arisaka-600": "/parts/lgt-arisaka-600.jpg",
+  "lgt-streamlight-hlx": "/parts/lgt-streamlight-hlx.webp",
+  "lpk-aero-complete": "/parts/lpk-aero-complete.webp",
+  "lwr-aero-gen2-blk": "/parts/lwr-aero-gen2-blk.jpg",
+  "lwr-aero-m4e1-blk": "/parts/lwr-aero-m4e1-blk.jpg",
+  "lwr-anderson-am15-str": "/parts/lwr-anderson-am15-str.jpg",
+  "mag-duramag-ss30": "/parts/mag-duramag-ss30.jpg",
+  "mag-magpul-pmag-m3": "/parts/mag-magpul-pmag-m3.jpg",
+  "muz-vg6-gamma556": "/parts/muz-vg6-gamma556.jpg",
+  "opt-holosun-hs510c": "/parts/opt-holosun-hs510c.webp",
+  "opt-pa-slx-1-6": "/parts/opt-pa-slx-1-6.webp",
+  "slg-bfg-vickers": "/parts/slg-bfg-vickers.jpg",
+  "slg-sportridge-hk": "/parts/slg-sportridge-hk.jpg",
+  "stk-magpul-ctr": "/parts/stk-magpul-ctr.webp",
+  "sup-deadair-sandman-s": "/parts/sup-deadair-sandman-s.jpg",
+  "sup-huxwrx-flow556k": "/parts/sup-huxwrx-flow556k.jpg",
+  "sup-ocl-polonium-556": "/parts/sup-ocl-polonium-556.jpg",
+  "sup-q-trashpanda": "/parts/sup-q-trashpanda.jpg",
+  "sup-surefire-rc2-556": "/parts/sup-surefire-rc2-556.jpg",
+  "sup-yhm-turbo-t3": "/parts/sup-yhm-turbo-t3.jpg",
+  "trg-geissele-ssa-e": "/parts/trg-geissele-ssa-e.webp",
+  "upr-aero-std-asm": "/parts/upr-aero-std-asm.webp"
+}
+// catalog-images:end
+
 function searchUrl(query: string): string {
   return `https://www.primaryarms.com/search?q=${encodeURIComponent(query)}`
 }
@@ -97,8 +203,9 @@ function listedPart(
     price_updated_at: null,
     rating: null,
     review_count: null,
-    image_url: image ?? PART_IMAGES[partId] ?? null,
-    image,
+    image_url: CATALOG_IMAGES[partId] ?? image ?? PART_IMAGES[partId] ?? null,
+    image: CATALOG_IMAGES[partId] ?? image,
+    railMount: normalizeRail(mount),
     notes: mount,
   }
 }
@@ -114,7 +221,7 @@ export const CATALOG_PARTS: Part[] = [
   listedPart("fg-anchor", CAT.foregrip, "RailScales", "Anchor Handstop", 0.6, 35.95, 42, "M-LOK", "RailScales Anchor handstop M-LOK"),
   listedPart("fg-handbrake", CAT.foregrip, "Emissary Development", "Handbrake M-LOK Handstop", 1.4, 32, 36, "M-LOK", "Emissary Handbrake M-LOK", "/parts/fg-handbrake.jpg"),
   listedPart("fg-stub", CAT.foregrip, "TangoDown", "BGV-MK46K Stubby Vertical Foregrip", 2.4, 31, 39, "Picatinny", "TangoDown BGV-MK46K stubby vertical grip"),
-  listedPart("fg-link", CAT.foregrip, "Strike Industries", "LINK Angled Foregrip", 2.1, 27.95, 34.95, "M-LOK", "Strike Industries LINK angled foregrip M-LOK"),
+  listedPart("fg-link", CAT.foregrip, "Strike Industries", "LINK Angled Foregrip", 2.1, 27.95, 34.95, "M-LOK", "Strike Industries LINK angled foregrip M-LOK", "/parts/fg-link.jpg"),
   listedPart("cl-boresnake", CAT.cleaning, "Hoppe's", "BoreSnake 5.56/.223", 1.5, 14.99, 17.99, "Bore snake", "Hoppe's BoreSnake 5.56", "/parts/cl-boresnake.jpg"),
   listedPart("cl-ripcord", CAT.cleaning, "Otis Technology", "Ripcord .223/5.56", 1.2, 16.99, 19.99, "Bore snake", "Otis Ripcord 223 5.56"),
   listedPart("cl-clp", CAT.cleaning, "Breakthrough Clean", "Battle Born CLP 4 oz", 6, 12.99, 15.95, "CLP", "Breakthrough Clean Battle Born CLP"),

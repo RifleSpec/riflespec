@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest"
+import { generateBudgetBuild } from "./budget"
 import { CAT } from "./categories"
 import { evaluate, hiddenCategories, muzzleFitsSuppressor, selectionConflict, suppressorFitsMuzzle } from "./compatibility"
 import { MOUNT, applyMountMetadata } from "./data/parts"
@@ -368,6 +369,36 @@ describe("mount metadata", () => {
     expect(evaluate(loadout([hub, direct, bird])).issues.find((issue) => issue.id === "hub-direct-with-muzzle")?.title).toBe(
       "Remove muzzle device when using a direct-thread suppressor/mount",
     )
+  })
+})
+
+describe("rail mounts", () => {
+  const mlokRail = part({ part_id: "hg-mlok", category: CAT.handguard, brand: "BCM", model: "MCMR M-LOK Handguard", notes: "full top Picatinny rail" })
+  const keymodRail = part({ part_id: "hg-key", category: CAT.handguard, model: "KeyMod Handguard" })
+  const picLight = part({ part_id: "light-pic", category: CAT.light, model: "REIN", notes: "includes Picatinny mount" })
+  const mlokLight = part({ part_id: "light-mlok", category: CAT.light, model: "Scout Light", notes: "M-LOK mount", lowest_price: 80 })
+  const cheapPicLight = part({ ...picLight, lowest_price: 40 })
+  const mlokGrip = part({ part_id: "grip-mlok", category: CAT.foregrip, model: "MVG", railMount: "M-LOK" })
+  const adapter = part({
+    part_id: "section",
+    category: CAT.rail,
+    model: "M-LOK Picatinny Rail Section",
+    notes: "5-slot 1913 rail section",
+  })
+
+  it("rejects a Picatinny accessory on an M-LOK handguard until a rail section is added", () => {
+    const mismatch = evaluate(loadout([mlokRail, picLight]))
+    const issue = mismatch.issues.find((item) => item.id === "rail-mount:Weapon Light")
+    expect(issue?.title).toBe("Picatinny (1913) accessory is incompatible with M-LOK handguard without a Picatinny rail adapter")
+    expect(evaluate(loadout([mlokRail, picLight, adapter])).issues.some((item) => item.id.startsWith("rail-mount:"))).toBe(false)
+    expect(ids([mlokRail, mlokGrip])).not.toContain("rail-mount:Foregrip")
+    expect(ids([keymodRail, mlokGrip])).toContain("rail-mount:Foregrip")
+  })
+
+  it("keeps a budget build on accessories that match the handguard", () => {
+    const build = generateBudgetBuild([mlokRail, cheapPicLight, mlokLight])
+    expect(build[CAT.handguard]?.partId).toBe("hg-mlok")
+    expect(build[CAT.light]?.partId).toBe("light-mlok")
   })
 })
 

@@ -1,5 +1,5 @@
 import { CAT, COMPLETE_LOWER_SLOTS, COMPLETE_UPPER_SLOTS } from "./categories"
-import { MOUNT, isQdMountSystem } from "./data/parts"
+import { MOUNT, RAIL, isQdMountSystem, railInterfaces } from "./data/parts"
 import { partWeightOz } from "./format"
 import type { Evaluation, Issue, Loadout, Part, Status } from "./types"
 
@@ -254,6 +254,8 @@ export function evaluate(loadout: Loadout): Evaluation {
     })
   }
 
+  if (handguard) checkRailMounts(issues, handguard, loadout)
+
   if (barrel?.barrel_length_in != null && handguard?.handguard_length_in != null) {
     if (handguard.handguard_length_in >= barrel.barrel_length_in && !suppressor) {
       issues.push({
@@ -415,6 +417,59 @@ export function evaluate(loadout: Loadout): Evaluation {
   }
 
   return { issues, status: statusOf(issues), weightOz, price, msrp, ownedCount }
+}
+
+const RAIL_ACCESSORIES = [CAT.light, CAT.foregrip, CAT.bipod, CAT.rail]
+
+function specBlob(part: Part): string {
+  return `${part.model} ${part.notes ?? ""} ${part.receiver_spec ?? ""}`
+}
+
+/** M-LOK or KeyMod rail section that adds a Picatinny strip for other accessories. */
+export function providesPicatinnyRail(part: Part, guardMount: string): boolean {
+  if (part.category !== CAT.rail) return false
+  if (guardMount !== RAIL.mlok && guardMount !== RAIL.keymod) return false
+  if (!/picatinny|\b1913\b|rail section/i.test(specBlob(part))) return false
+  return railInterfaces(part).includes(guardMount)
+}
+
+export function railFits(accessory: Part, handguard: Part, loadout: Loadout): boolean {
+  const [guard] = railInterfaces(handguard)
+  const mounts = railInterfaces(accessory)
+  if (!guard || mounts.length === 0) return true
+  if (mounts.includes(guard)) return true
+  if (!mounts.includes(RAIL.picatinny) || (guard !== RAIL.mlok && guard !== RAIL.keymod)) return false
+  const text = specBlob(accessory)
+  const carriesAdapter =
+    (guard === RAIL.mlok && /m[\s-]?lok/i.test(text)) || (guard === RAIL.keymod && /key[\s-]?mod/i.test(text))
+  if (carriesAdapter) return true
+  const section = pick(loadout, CAT.rail)
+  return !!section && section.part_id !== accessory.part_id && providesPicatinnyRail(section, guard)
+}
+
+function railMismatchTitle(accessoryMount: string, guardMount: string): string {
+  if (accessoryMount === RAIL.picatinny && (guardMount === RAIL.mlok || guardMount === RAIL.keymod)) {
+    return `${accessoryMount} accessory is incompatible with ${guardMount} handguard without a Picatinny rail adapter`
+  }
+  return `${accessoryMount} accessory is incompatible with ${guardMount} handguard`
+}
+
+function checkRailMounts(issues: Issue[], handguard: Part, loadout: Loadout) {
+  const [guard] = railInterfaces(handguard)
+  if (!guard) return
+  for (const category of RAIL_ACCESSORIES) {
+    const accessory = pick(loadout, category)
+    if (!accessory || railFits(accessory, handguard, loadout)) continue
+    const mounts = railInterfaces(accessory)
+    const accessoryMount = mounts.includes(RAIL.picatinny) ? RAIL.picatinny : (mounts[0] ?? "Rail")
+    issues.push({
+      id: `rail-mount:${category}`,
+      severity: "error",
+      title: railMismatchTitle(accessoryMount, guard),
+      detail: `${accessory.brand} ${accessory.model} mounts on ${mounts.join(" or ")}. ${handguard.brand} ${handguard.model} provides ${guard} slots. Add a Picatinny rail section that mounts on ${guard}, or choose an accessory made for ${guard}.`,
+      slots: [category, CAT.handguard],
+    })
+  }
 }
 
 function checkProprietaryCan(issues: Issue[], suppressor: Part, muzzle: Part | null) {

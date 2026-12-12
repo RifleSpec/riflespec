@@ -9,6 +9,7 @@ export function SummaryBar({
   onBuy,
   onShare,
   onCopy,
+  onBudget,
   onClear,
 }: {
   evaluation: Evaluation
@@ -17,6 +18,7 @@ export function SummaryBar({
   onBuy: () => void
   onShare: () => void
   onCopy: () => void
+  onBudget: () => void
   onClear: () => void
 }) {
   return (
@@ -72,6 +74,14 @@ export function SummaryBar({
             className="inline-flex h-9 items-center rounded-lg border border-slate-700/80 bg-slate-900/90 px-3 text-sm font-medium text-slate-200 transition hover:border-sky-400/60 hover:bg-slate-800/90 disabled:opacity-40"
           >
             Copy Build List
+          </button>
+          <button
+            type="button"
+            disabled={disabled}
+            onClick={onBudget}
+            className="inline-flex h-9 items-center rounded-lg border border-slate-700/80 bg-slate-900/90 px-3 text-sm font-medium text-slate-200 transition hover:border-sky-400/60 hover:bg-slate-800/90 disabled:opacity-40"
+          >
+            Budget Build
           </button>
           <button
             type="button"

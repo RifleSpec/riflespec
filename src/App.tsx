@@ -5,6 +5,7 @@ import { BuyDrawer } from "./components/BuyDrawer"
 import { PartDrawer } from "./components/PartDrawer"
 import { SummaryBar } from "./components/SummaryBar"
 import { ALL_CATEGORIES, CAT } from "./categories"
+import { generateBudgetBuild } from "./budget"
 import { evaluate, toLoadout } from "./compatibility"
 import { applySelections, decodeBuild, encodeBuild, formatBuildList } from "./share"
 import { fetchParts } from "./supabase"
@@ -179,6 +180,14 @@ export default function App() {
     setToast(copied ? "Build list copied" : "Build list is ready to copy")
   }
 
+  function budget() {
+    if (!parts) return
+    if (selectedCount && !window.confirm("Replace this build with the lowest-priced compatible parts?")) return
+    setBuild(generateBudgetBuild(parts))
+    stripShareParam()
+    setToast("Budget build ready")
+  }
+
   function clear() {
     if (!selectedCount) return
     if (!window.confirm("Clear every part from this build?")) return
@@ -196,6 +205,7 @@ export default function App() {
         onBuy={() => setBuyOpen(true)}
         onShare={() => void share()}
         onCopy={() => void copyList()}
+        onBudget={budget}
         onClear={clear}
       />
       <main className="mx-auto max-w-6xl px-4 pt-6 pb-16">

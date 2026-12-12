@@ -1,5 +1,5 @@
 import { createClient } from "@supabase/supabase-js"
-import { CATALOG_PARTS, applyMountMetadata } from "./data/parts"
+import { CATALOG_IMAGES, CATALOG_PARTS, applyMountMetadata, applyRailMetadata } from "./data/parts"
 import type { Part } from "./types"
 
 const SUPABASE_URL = "https://wqaeedcaryihtnlyeezg.supabase.co"
@@ -57,15 +57,15 @@ export function normalizePart(row: Record<string, unknown>): Part | null {
     price_updated_at: asText(row.price_updated_at),
     rating: null,
     review_count: asNumber(row.review_count),
-    image_url: asText(row.image_url),
-    image: asText(row.image),
+    image_url: CATALOG_IMAGES[partId] ?? asText(row.image_url),
+    image: CATALOG_IMAGES[partId] ?? asText(row.image),
     notes: asText(row.notes),
   }
 
   for (const field of NUMERIC_FIELDS) {
     part[field] = asNumber(row[field])
   }
-  return applyMountMetadata(part)
+  return applyRailMetadata(applyMountMetadata(part))
 }
 
 const PART_COLUMNS = [
