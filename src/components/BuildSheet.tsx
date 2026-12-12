@@ -3,6 +3,7 @@ import { useEffect, useState, type CSSProperties, type ReactNode } from "react"
 import { ALL_CATEGORIES, CAT, CORE_GROUPS, SECTIONS, extraCategories } from "../categories"
 import { hiddenCategories, isDirectThreadSuppressor, muzzleFitsSuppressor } from "../compatibility"
 import { isQdMountSystem } from "../data/parts"
+import { PartThumb } from "./PartThumb"
 import { cx } from "../cx"
 import { formatMoney, formatOz, inlineSpecs, partWeightOz } from "../format"
 import type { Build, Issue, Loadout, Part, Severity } from "../types"
@@ -383,9 +384,12 @@ function SlotRow({
       <div className="min-w-0 px-4 py-3">
         <div className="flex min-w-0 flex-col gap-3 md:flex-row md:items-center md:justify-between">
           <div className="min-w-0">
-            <button type="button" className="text-left" onClick={() => onChoose(category)}>
-              <p className="text-[11px] uppercase tracking-[0.14em] text-cyan">{selection.part.brand}</p>
-              <p className="text-sm font-medium text-white">{selection.part.model}</p>
+            <button type="button" className="flex items-center gap-3 text-left" onClick={() => onChoose(category)}>
+              <PartThumb key={selection.part.part_id} part={selection.part} />
+              <span className="min-w-0">
+                <p className="text-[11px] uppercase tracking-[0.14em] text-cyan">{selection.part.brand}</p>
+                <p className="text-sm font-medium text-white">{selection.part.model}</p>
+              </span>
             </button>
             {specs.length > 0 && (
               <div className="mt-2 flex flex-wrap gap-1.5">

@@ -25,6 +25,8 @@ export interface Part {
   rating: number | null
   review_count: number | null
   image_url: string | null
+  /** Optional photo. image_url remains the catalog column when both are set. */
+  image?: string | null
   notes: string | null
 }
 

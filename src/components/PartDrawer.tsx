@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react"
 import { CAT } from "../categories"
 import { checkCompatibility, isDirectThreadSuppressor, mountRelation, type MountRelation } from "../compatibility"
+import { PartThumb } from "./PartThumb"
 import { cx } from "../cx"
 import { formatMoney, formatOz, inlineSpecs, partWeightOz } from "../format"
 import type { Loadout, Part } from "../types"
@@ -39,6 +40,22 @@ function compareNumber(a: number | null, b: number | null, direction: number): n
   if (a == null) return 1
   if (b == null) return -1
   return (a - b) * direction
+}
+
+function DrawerPhoto({ part }: { part: Part }) {
+  const [failed, setFailed] = useState(false)
+  if (!part.image || failed) return <PartThumb part={part} />
+  return (
+    <div className="flex min-h-[112px] w-28 shrink-0 items-center justify-center self-stretch overflow-hidden rounded-lg bg-white p-2 sm:w-32">
+      <img
+        src={part.image}
+        alt={`${part.brand} ${part.model}`}
+        loading="lazy"
+        className="h-full w-full object-contain"
+        onError={() => setFailed(true)}
+      />
+    </div>
+  )
 }
 
 export function PartDrawer({
@@ -237,17 +254,8 @@ export function PartDrawer({
                         : "border-line hover:border-slate-600",
                 )}
               >
-                <div className="flex items-start gap-3">
-                  {part.image_url && (
-                    <img
-                      src={part.image_url}
-                      alt=""
-                      className="h-14 w-14 shrink-0 rounded-md object-cover"
-                      onError={(event) => {
-                        event.currentTarget.style.display = "none"
-                      }}
-                    />
-                  )}
+                <div className="flex items-stretch gap-3">
+                  <DrawerPhoto key={part.part_id} part={part} />
                   <div className="min-w-0 flex-1">
                     <div className="flex items-start justify-between gap-3">
                       <div>

@@ -58,6 +58,7 @@ export function normalizePart(row: Record<string, unknown>): Part | null {
     rating: null,
     review_count: asNumber(row.review_count),
     image_url: asText(row.image_url),
+    image: asText(row.image),
     notes: asText(row.notes),
   }
 
