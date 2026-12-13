@@ -12,6 +12,7 @@ export function SummaryBar({
   onBudget,
   onClear,
   onHome,
+  onHelp,
 }: {
   evaluation: Evaluation
   buyCount: number
@@ -22,6 +23,7 @@ export function SummaryBar({
   onBudget: () => void
   onClear: () => void
   onHome: () => void
+  onHelp: () => void
 }) {
   return (
     <header className="sticky top-0 z-30 border-b border-line bg-card/95 backdrop-blur">
@@ -67,6 +69,13 @@ export function SummaryBar({
           >
             <ShoppingCart className="h-4 w-4" aria-hidden="true" />
             Buy Build ({buyCount})
+          </button>
+          <button
+            type="button"
+            onClick={onHelp}
+            className="inline-flex h-9 items-center rounded-lg border border-emerald-400/50 bg-emerald-600/20 px-3 py-1.5 text-xs font-semibold text-emerald-300 transition-colors hover:bg-emerald-500/30 sm:text-sm"
+          >
+            Need Help?
           </button>
           <button
             type="button"

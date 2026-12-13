@@ -4,6 +4,7 @@ import { CompatibilityBar } from "./components/CompatibilityBar"
 import { BuyDrawer } from "./components/BuyDrawer"
 import { PartDrawer } from "./components/PartDrawer"
 import { LandingPage } from "./components/LandingPage"
+import { GuideModal } from "./components/GuideModal"
 import { SummaryBar } from "./components/SummaryBar"
 import { PRESET_RIFLES, slotsFor, type FactoryRifle } from "./data/presetRifles"
 import { ALL_CATEGORIES, CAT } from "./categories"
@@ -64,6 +65,7 @@ export default function App() {
   const [buyOpen, setBuyOpen] = useState(false)
   const [toast, setToast] = useState<string | null>(null)
   const [showLanding, setShowLanding] = useState(() => entryToken() === "pending")
+  const [guideOpen, setGuideOpen] = useState(false)
   const entry = useRef<string>(entryToken())
 
   useEffect(() => {
@@ -277,7 +279,9 @@ export default function App() {
         onBudget={budget}
         onClear={clear}
         onHome={() => setShowLanding(true)}
+        onHelp={() => setGuideOpen(true)}
       />
+      {guideOpen && <GuideModal onClose={() => setGuideOpen(false)} />}
       <main className="mx-auto max-w-6xl px-4 pt-6 pb-10">
         <div className="mb-5 max-w-3xl">
           <p className="text-sm leading-relaxed text-slate-300">
@@ -367,6 +371,12 @@ export default function App() {
           parts directly. You must be at least 18 years old (21+ for stripped lower receivers, pistol builds, and NFA
           items such as suppressors) and legally eligible under all applicable federal, state, and local laws to
           purchase any listed items from third-party retailers.
+        </p>
+        <p className="mx-auto mt-3 max-w-3xl leading-relaxed">
+          RifleSpec is an independent build-planning tool and is not affiliated with, endorsed by, or sponsored by any
+          firearm, optic, or parts manufacturer listed on this site. All trademarks and brand names belong to their
+          respective owners. For informational and compatibility-planning purposes only — not legal advice, compliance
+          verification, or FFL advice.
         </p>
       </footer>
 

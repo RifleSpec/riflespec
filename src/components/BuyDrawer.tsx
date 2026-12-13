@@ -68,6 +68,12 @@ export function BuyDrawer({
             <p className="text-xs leading-relaxed text-slate-400">
               Retailer age verification (18+ / 21+ as applicable) and local compliance rules apply at checkout.
             </p>
+            <p className="text-xs leading-relaxed text-slate-400">
+              RifleSpec is an independent build-planning tool and is not affiliated with, endorsed by, or sponsored by
+              any firearm, optic, or parts manufacturer listed on this site. All trademarks and brand names belong to
+              their respective owners. For informational and compatibility-planning purposes only — not legal advice,
+              compliance verification, or FFL advice.
+            </p>
             {toBuy.length === 0 && (
               <p className="rounded-md border border-dashed border-line px-4 py-6 text-center text-sm text-mute">
                 Nothing left to buy.

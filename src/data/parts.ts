@@ -90,9 +90,15 @@ export function railInterfaces(part: Part): string[] {
     return part.railMount ? [part.railMount] : []
   }
 
+  const notes = part.notes ?? ""
+  const namedOnModel = normalizeRail(part.model)
+  const needsSeparateHardware =
+    /requires\b/i.test(notes) && /adapter|sling stud/i.test(notes) && !namedOnModel
+  if (needsSeparateHardware) return [part.railMount ?? RAIL.direct]
+
   const found = new Set<string>()
   if (part.railMount) found.add(part.railMount)
-  const text = `${part.model} ${part.notes ?? ""} ${part.receiver_spec ?? ""}`
+  const text = `${part.model} ${notes} ${part.receiver_spec ?? ""}`
   if (/key[\s-]?mod/i.test(text)) found.add(RAIL.keymod)
   if (/m[\s-]?lok/i.test(text)) found.add(RAIL.mlok)
   if (/picatinny|\bm1913\b|\b1913\b/i.test(text)) found.add(RAIL.picatinny)
@@ -106,31 +112,95 @@ export function applyRailMetadata(part: Part): Part {
   return { ...part, railMount: interfaces[0] }
 }
 
+const CLEANING_WEIGHT_OZ: Record<string, number> = {
+  "cln-otis-msr556": 22,
+  "cln-sportridge-field": 18,
+  "cln-sportridge-gi-field": 20,
+  "cln-sportridge-universal": 24,
+}
+
+/** Fills tube diameter, buffer weight, and known weights when the stored text already says what they are. */
+export function applySpecMetadata(part: Part): Part {
+  const next = { ...part }
+  if (!next.tubeType && (next.category === CAT.stock || next.category === CAT.bufferTube)) {
+    const text = `${next.receiver_spec ?? ""} ${next.model}`
+    if (/mil[-\s]?spec/i.test(text)) next.tubeType = "Mil-Spec"
+    else if (/commercial/i.test(text)) next.tubeType = "Commercial"
+  }
+  if (next.category === CAT.buffer && !next.bufferWeight) {
+    const text = `${next.model} ${next.notes ?? ""}`
+    if (/a5h2/i.test(text)) next.bufferWeight = "A5H2"
+    else if (/\bh3\b/i.test(text)) next.bufferWeight = "H3"
+    else if (/\bh2\b/i.test(text)) next.bufferWeight = "H2"
+    else if (/\bh1\b/i.test(text)) next.bufferWeight = "H1"
+    else if (/carbine/i.test(text)) next.bufferWeight = "Carbine"
+  }
+  if (next.category === CAT.cleaning && !(next.weight_oz != null && next.weight_oz > 0)) {
+    const weight = CLEANING_WEIGHT_OZ[next.part_id]
+    if (weight) next.weight_oz = weight
+  }
+  return next
+}
+
 /** Local studio photos keyed by part_id. scripts/fetch-part-images.mjs rewrites this map. */
 // catalog-images:start
 export const CATALOG_IMAGES: Record<string, string> = {
+  "acc-arisaka-index-mlok": "/parts/acc-arisaka-index-mlok.jpg",
+  "acc-bcm-kag-mlok": "/parts/acc-bcm-kag-mlok.webp",
+  "acc-magpul-mlok-panels": "/parts/acc-magpul-mlok-panels.webp",
   "acc-sportridge-ql-adapter": "/parts/acc-sportridge-ql-adapter.webp",
+  "bcg-aero-nitride": "/parts/bcg-aero-nitride.webp",
+  "bcg-bcm-ionbond": "/parts/bcg-bcm-ionbond.jpg",
+  "bcg-dd-m16": "/parts/bcg-dd-m16.webp",
   "bcg-microbest-chrome": "/parts/bcg-microbest-chrome.jpg",
+  "bcg-sionics-np3": "/parts/bcg-sionics-np3.jpg",
+  "bcg-solgw-c158": "/parts/bcg-solgw-c158.webp",
+  "bcg-toolcraft-c158": "/parts/bcg-toolcraft-c158.jpg",
+  "bip-atlas-bt46": "/parts/bip-atlas-bt46.png",
+  "bip-harris-sbrm": "/parts/bip-harris-sbrm.webp",
+  "bip-magpul-mlok": "/parts/bip-magpul-mlok.jpg",
   "bip-sportridge-comp": "/parts/bip-sportridge-comp.webp",
+  "brl-ba-105-300blk": "/parts/brl-ba-105-300blk.webp",
   "brl-ba-16-hanson": "/parts/brl-ba-16-hanson.webp",
   "brl-ba-16-mid": "/parts/brl-ba-16-mid.jpg",
+  "brl-bcm-145-elw": "/parts/brl-bcm-145-elw.jpg",
   "brl-criterion-139-core": "/parts/brl-criterion-139-core.jpg",
   "brl-criterion-16-core": "/parts/brl-criterion-16-core.webp",
   "brl-dd-115-gov": "/parts/brl-dd-115-gov.webp",
+  "brl-ros-115-car": "/parts/brl-ros-115-car.jpg",
   "bt-aero-milspec": "/parts/bt-aero-milspec.jpg",
+  "bt-bcm-milspec": "/parts/bt-bcm-milspec.webp",
+  "bt-bcm-mk2-a5": "/parts/bt-bcm-mk2-a5.jpg",
+  "bt-geissele-premium": "/parts/bt-geissele-premium.jpg",
   "buf-aero-carbine-kit": "/parts/buf-aero-carbine-kit.webp",
+  "buf-armaspec-srs-c": "/parts/buf-armaspec-srs-c.jpg",
   "buf-armaspec-srs-h": "/parts/buf-armaspec-srs-h.webp",
   "buf-armaspec-srs-h2": "/parts/buf-armaspec-srs-h2.webp",
+  "buf-geissele-super42-h1": "/parts/buf-geissele-super42-h1.jpg",
+  "buf-geissele-super42-h2": "/parts/buf-geissele-super42-h2.webp",
   "buf-jp-scs2-std": "/parts/buf-jp-scs2-std.webp",
+  "buf-sprinco-h1": "/parts/buf-sprinco-h1.jpg",
+  "buf-sprinco-h2": "/parts/buf-sprinco-h2.webp",
+  "buf-vltor-a5h2-kit": "/parts/buf-vltor-a5h2-kit.jpg",
+  "buis-magpul-mbus3": "/parts/buis-magpul-mbus3.webp",
+  "buis-mi-combat": "/parts/buis-mi-combat.jpg",
+  "buis-sig-flipup-set": "/parts/buis-sig-flipup-set.webp",
   "ch-aero-breach-lrg": "/parts/ch-aero-breach-lrg.jpg",
   "ch-aero-milspec": "/parts/ch-aero-milspec.jpg",
+  "ch-geissele-ach": "/parts/ch-geissele-ach.webp",
+  "ch-pri-gasbuster": "/parts/ch-pri-gasbuster.webp",
   "cl-boresnake": "/parts/cl-boresnake.jpg",
+  "cl-chamber": "/parts/cl-chamber.webp",
   "cl-ewl": "/parts/cl-ewl.jpg",
   "cl-gunboss": "/parts/cl-gunboss.jpg",
+  "cl-mat": "/parts/cl-mat.png",
+  "cl-picks": "/parts/cl-picks.webp",
+  "cl-ripcord": "/parts/cl-ripcord.webp",
   "cln-sportridge-field": "/parts/cln-sportridge-field.webp",
   "cln-sportridge-gi-field": "/parts/cln-sportridge-gi-field.webp",
   "cln-sportridge-universal": "/parts/cln-sportridge-universal.webp",
   "fg-afg": "/parts/fg-afg.jpg",
+  "fg-anchor": "/parts/fg-anchor.jpg",
   "fg-bcm-vg": "/parts/fg-bcm-vg.jpg",
   "fg-handbrake": "/parts/fg-handbrake.jpg",
   "fg-handstop": "/parts/fg-handstop.jpg",
@@ -138,34 +208,115 @@ export const CATALOG_IMAGES: Record<string, string> = {
   "fg-link": "/parts/fg-link.jpg",
   "fg-mvg": "/parts/fg-mvg.jpg",
   "fg-rvg": "/parts/fg-rvg.jpg",
+  "fg-stub": "/parts/fg-stub.jpg",
+  "gb-aero-lopro-625": "/parts/gb-aero-lopro-625.webp",
+  "gb-bcm-lopro-750": "/parts/gb-bcm-lopro-750.webp",
   "gb-riflespeed-750": "/parts/gb-riflespeed-750.jpg",
+  "gb-slr-sentry7-750": "/parts/gb-slr-sentry7-750.webp",
+  "gb-superlative-625": "/parts/gb-superlative-625.jpg",
+  "gb-superlative-750": "/parts/gb-superlative-750.webp",
+  "grp-b5-type23": "/parts/grp-b5-type23.webp",
+  "grp-dd-pistol": "/parts/grp-dd-pistol.jpg",
   "grp-driven-vcg": "/parts/grp-driven-vcg.png",
+  "grp-magpul-k2plus": "/parts/grp-magpul-k2plus.webp",
+  "grp-magpul-moe": "/parts/grp-magpul-moe.webp",
+  "gt-aero-carbine": "/parts/gt-aero-carbine.webp",
+  "gt-aero-mid": "/parts/gt-aero-mid.webp",
+  "gt-aero-pistol": "/parts/gt-aero-pistol.jpg",
+  "gt-aero-rifle": "/parts/gt-aero-rifle.webp",
   "hg-aero-atlas-r15": "/parts/hg-aero-atlas-r15.webp",
+  "hg-bcm-mcmr10": "/parts/hg-bcm-mcmr10.jpg",
+  "hg-bcm-mcmr13": "/parts/hg-bcm-mcmr13.jpg",
+  "hg-bcm-mcmr15": "/parts/hg-bcm-mcmr15.jpg",
+  "hg-dd-ris3-125": "/parts/hg-dd-ris3-125.webp",
+  "hg-geissele-mk16-135": "/parts/hg-geissele-mk16-135.jpg",
+  "hg-mi-combat-925": "/parts/hg-mi-combat-925.jpg",
+  "hw-bcm-qd-swivel": "/parts/hw-bcm-qd-swivel.jpg",
   "hw-magpul-mlok-qd": "/parts/hw-magpul-mlok-qd.webp",
   "lgt-arisaka-600": "/parts/lgt-arisaka-600.jpg",
+  "lgt-cloud-rein3": "/parts/lgt-cloud-rein3.jpg",
   "lgt-streamlight-hlx": "/parts/lgt-streamlight-hlx.webp",
+  "lgt-surefire-m640dft": "/parts/lgt-surefire-m640dft.webp",
   "lpk-aero-complete": "/parts/lpk-aero-complete.webp",
+  "lpk-aero-nofcg": "/parts/lpk-aero-nofcg.jpg",
+  "lpk-cmmg-nofcg": "/parts/lpk-cmmg-nofcg.webp",
+  "lpk-radian-talon-kit": "/parts/lpk-radian-talon-kit.jpg",
+  "lpk-solgw-blaster": "/parts/lpk-solgw-blaster.jpg",
   "lwr-aero-gen2-blk": "/parts/lwr-aero-gen2-blk.jpg",
   "lwr-aero-m4e1-blk": "/parts/lwr-aero-m4e1-blk.jpg",
   "lwr-anderson-am15-str": "/parts/lwr-anderson-am15-str.jpg",
+  "lwr-bcm-cosmetic-comp": "/parts/lwr-bcm-cosmetic-comp.jpg",
+  "lwr-geissele-superduty": "/parts/lwr-geissele-superduty.webp",
+  "lwr-psa-moe-ept-blk": "/parts/lwr-psa-moe-ept-blk.jpg",
+  "lwr-psa-stealth-str": "/parts/lwr-psa-stealth-str.webp",
+  "lwr-radian-adac15": "/parts/lwr-radian-adac15.webp",
   "mag-duramag-ss30": "/parts/mag-duramag-ss30.jpg",
+  "mag-lancer-l5awm": "/parts/mag-lancer-l5awm.jpg",
+  "mag-magpul-pmag-m2": "/parts/mag-magpul-pmag-m2.jpg",
   "mag-magpul-pmag-m3": "/parts/mag-magpul-pmag-m3.jpg",
+  "mnt-aero-ultralight-30mm": "/parts/mnt-aero-ultralight-30mm.webp",
+  "mnt-badger-c1-30mm": "/parts/mnt-badger-c1-30mm.webp",
+  "mnt-deadair-keymo-hub": "/parts/mnt-deadair-keymo-hub.jpg",
+  "mnt-rearden-atlas-hub": "/parts/mnt-rearden-atlas-hub.jpg",
+  "mnt-rearden-dt-12x28": "/parts/mnt-rearden-dt-12x28.jpg",
+  "muz-a2-birdcage": "/parts/muz-a2-birdcage.jpg",
+  "muz-q-cherrybomb-58": "/parts/muz-q-cherrybomb-58.webp",
+  "muz-rearden-r2s": "/parts/muz-rearden-r2s.jpg",
+  "muz-surefire-3p": "/parts/muz-surefire-3p.webp",
+  "muz-surefire-warcomp": "/parts/muz-surefire-warcomp.jpg",
   "muz-vg6-gamma556": "/parts/muz-vg6-gamma556.jpg",
+  "oem-a2-fh": "/parts/oem-a2-fh.jpg",
+  "oem-buf-carbine": "/parts/oem-buf-carbine.jpg",
+  "oem-buf-h2": "/parts/oem-buf-h2.png",
+  "oem-gas-carbine": "/parts/oem-gas-carbine.jpg",
+  "oem-gas-mid": "/parts/oem-gas-mid.webp",
+  "oem-gb-fsb": "/parts/oem-gb-fsb.webp",
+  "oem-tube-ms": "/parts/oem-tube-ms.jpg",
+  "opt-eotech-exps2": "/parts/opt-eotech-exps2.jpg",
   "opt-holosun-hs510c": "/parts/opt-holosun-hs510c.webp",
   "opt-pa-slx-1-6": "/parts/opt-pa-slx-1-6.webp",
+  "opt-vortex-venom-1-6": "/parts/opt-vortex-venom-1-6.webp",
   "slg-bfg-vickers": "/parts/slg-bfg-vickers.jpg",
+  "slg-ferro-slingster": "/parts/slg-ferro-slingster.webp",
+  "slg-magpul-ms4": "/parts/slg-magpul-ms4.webp",
   "slg-sportridge-hk": "/parts/slg-sportridge-hk.jpg",
+  "slg-sportridge-qd": "/parts/slg-sportridge-qd.jpg",
+  "stk-bcm-mod0": "/parts/stk-bcm-mod0.jpg",
   "stk-magpul-ctr": "/parts/stk-magpul-ctr.webp",
+  "stk-magpul-moe-rifle": "/parts/stk-magpul-moe-rifle.webp",
+  "stk-magpul-slk": "/parts/stk-magpul-slk.webp",
+  "stk-sba3-brace": "/parts/stk-sba3-brace.jpg",
   "sup-deadair-sandman-s": "/parts/sup-deadair-sandman-s.jpg",
   "sup-huxwrx-flow556k": "/parts/sup-huxwrx-flow556k.jpg",
   "sup-ocl-polonium-556": "/parts/sup-ocl-polonium-556.jpg",
   "sup-q-trashpanda": "/parts/sup-q-trashpanda.jpg",
   "sup-surefire-rc2-556": "/parts/sup-surefire-rc2-556.jpg",
   "sup-yhm-turbo-t3": "/parts/sup-yhm-turbo-t3.jpg",
+  "trg-alg-act": "/parts/trg-alg-act.jpg",
+  "trg-cmc-35-flat": "/parts/trg-cmc-35-flat.jpg",
+  "trg-franklin-bfs3": "/parts/trg-franklin-bfs3.png",
+  "trg-geissele-sd3g": "/parts/trg-geissele-sd3g.webp",
   "trg-geissele-ssa-e": "/parts/trg-geissele-ssa-e.webp",
-  "upr-aero-std-asm": "/parts/upr-aero-std-asm.webp"
+  "trg-larue-mbt2s": "/parts/trg-larue-mbt2s.webp",
+  "upr-aero-m4e1-asm": "/parts/upr-aero-m4e1-asm.webp",
+  "upr-aero-std-asm": "/parts/upr-aero-std-asm.webp",
+  "upr-aero-std-str": "/parts/upr-aero-std-str.webp",
+  "upr-bcm-bcm4-str": "/parts/upr-bcm-bcm4-str.jpg",
+  "upr-solgw-m4-str": "/parts/upr-solgw-m4-str.jpg"
 }
 // catalog-images:end
+
+/** Live product pages that replace a dead retailer_url. scripts/audit-catalog.mjs checks these. */
+export const RETAILER_URLS: Record<string, string> = {
+  "brl-bcm-145-elw": "https://bravocompanyusa.com/bcm-standard-14-5-mid-length-enhanced-light-weight-barrel-stripped-625/",
+  "gb-superlative-750": "https://www.primaryarms.com/superlative-arms-bleed-off-adjustable-gas-block-set-screw-750-melonite",
+  "buis-sig-flipup-set": "https://www.sigsauer.com/sig-sauer-flip-up-iron-sights.html",
+  "lpk-cmmg-nofcg": "https://www.primaryarms.com/cmmg-ar15-lower-parts-kit-no-grip-fcg",
+  "slg-sportridge-qd": "https://www.sportridge.com/product-page/1-2-point-rifle-sling-qd",
+  "trg-larue-mbt2s": "https://www.primaryarms.com/larue-tactical-mbt-2s-ar-15-trigger-straight-bow",
+  "upr-bcm-mk2-asm": "https://palmettostatearmory.com/bcm-mk-2-laser-engraved-ar-15-upper-receiver-black-bcm-4-ur-mk2-upper-assby-flatt.html",
+  "upr-bcm-bcm4-str": "https://bravocompanyusa.com/bcm-m4-upper-receiver-assembly-w-laser-t-markings/",
+}
 
 function searchUrl(query: string): string {
   return `https://www.primaryarms.com/search?q=${encodeURIComponent(query)}`
@@ -233,4 +384,4 @@ export const CATALOG_PARTS: Part[] = [
   listedPart("cl-picks", CAT.cleaning, "Real Avid", "Accu-Grip Picks", 1.5, 12.99, 14.99, "Picks", "Real Avid Accu-Grip picks"),
   listedPart("cl-mat", CAT.cleaning, "Real Avid", "Universal Smart Cleaning Mat", 28, 29.99, 34.99, "Cleaning mat", "Real Avid Universal Smart Mat"),
   ...FACTORY_PARTS,
-].map((part) => applyRailMetadata(applyMountMetadata(part)))
+].map((part) => applySpecMetadata(applyRailMetadata(applyMountMetadata(part))))

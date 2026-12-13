@@ -9,7 +9,8 @@
     "lint": "oxlint",
     "preview": "vite preview",
     "test": "vitest run",
-    "fetch-images": "node scripts/fetch-part-images.mjs"
+    "fetch-images": "node scripts/fetch-part-images.mjs",
+    "audit": "node scripts/audit-catalog.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.120.0",

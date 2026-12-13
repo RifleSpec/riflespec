@@ -1,5 +1,5 @@
 import { createClient } from "@supabase/supabase-js"
-import { CATALOG_IMAGES, CATALOG_PARTS, applyMountMetadata, applyRailMetadata } from "./data/parts"
+import { CATALOG_IMAGES, CATALOG_PARTS, RETAILER_URLS, applyMountMetadata, applyRailMetadata, applySpecMetadata } from "./data/parts"
 import type { Part } from "./types"
 
 const SUPABASE_URL = "https://wqaeedcaryihtnlyeezg.supabase.co"
@@ -53,7 +53,7 @@ export function normalizePart(row: Record<string, unknown>): Part | null {
     weight_oz: null,
     lowest_price: null,
     retailer_name: asText(row.retailer_name),
-    retailer_url: asText(row.retailer_url),
+    retailer_url: RETAILER_URLS[partId] ?? asText(row.retailer_url),
     price_updated_at: asText(row.price_updated_at),
     rating: null,
     review_count: asNumber(row.review_count),
@@ -65,7 +65,7 @@ export function normalizePart(row: Record<string, unknown>): Part | null {
   for (const field of NUMERIC_FIELDS) {
     part[field] = asNumber(row[field])
   }
-  return applyRailMetadata(applyMountMetadata(part))
+  return applySpecMetadata(applyRailMetadata(applyMountMetadata(part)))
 }
 
 const PART_COLUMNS = [

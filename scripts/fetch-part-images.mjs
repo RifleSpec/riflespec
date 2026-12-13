@@ -8,8 +8,10 @@
  *
  * Reads the Parts table (sections 01–04) and the local listedPart() catalog.
  * Skips a part that already has a valid file over 3 KB in public/parts/, unless --force is set.
- * Tier 1 reads og:image, twitter:image, or JSON-LD on a direct product page.
- * Tier 2 searches DuckDuckGo, then Bing, for "<brand> <model> product white background".
+ * Tier 1 reads og:image, twitter:image, or JSON-LD on the part's own product page.
+ * Tier 2 searches the open web, then Brownells, MidwayUSA, Primary Arms, Palmetto State Armory,
+ * OpticsPlanet, EuroOptic, and Rainier Arms. There is no manufacturer-domain limit.
+ * Group shots and aspect ratios outside 0.55–2.6 are rejected.
  */
 import { mkdir, readFile, readdir, stat, unlink, writeFile } from "node:fs/promises"
 import path from "node:path"
@@ -17,6 +19,7 @@ import { fileURLToPath } from "node:url"
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
 const partsFile = path.join(root, "src", "data", "parts.ts")
+const factoryFile = path.join(root, "src", "data", "factoryParts.ts")
 const categoriesFile = path.join(root, "src", "categories.ts")
 const partsDir = path.join(root, "public", "parts")
 const force = process.argv.includes("--force")
@@ -34,16 +37,27 @@ const headers = {
 }
 
 const BLOCKED = /pinterest|pinimg|facebook|fbcdn|instagram|tiktok|gravatar|doubleclick|gstatic|favicon|sprite|placeholder|badge|\blogo\b|icon-|banner/i
+const GROUP_SHOT = /all colors|color options|assorted|\bbundle\b|kit of|pack of|set of|lineup|collection|comparison|\bchart\b|swatch|multi-color|multi color|group shot|colorways/i
+const RETAILER_SITES = [
+  "primaryarms.com",
+  "brownells.com",
+  "midwayusa.com",
+  "opticsplanet.com",
+  "eurooptic.com",
+  "palmettostatearmory.com",
+  "rainierarms.com",
+]
 
 await mkdir(partsDir, { recursive: true })
 const parts = await loadParts()
+console.log(`catalog ${parts.length} parts`)
 const saved = new Map()
 const failed = []
 const counts = new Map()
 
 await mapPool(
   parts.filter((part) => !categoryFilter || part.category.toLowerCase().includes(categoryFilter)),
-  2,
+  1,
   async (part) => {
     const bucket = counts.get(part.category) ?? { total: 0, ok: 0 }
     bucket.total += 1
@@ -107,9 +121,15 @@ async function loadParts() {
     })
   }
   const source = await readFile(partsFile, "utf8")
+  const factorySource = await readFile(factoryFile, "utf8")
   const catSource = await readFile(categoriesFile, "utf8")
   const catNames = new Map()
   for (const row of catSource.matchAll(/(\w+):\s*"([^"]+)"/g)) catNames.set(row[1], row[2])
+  const retailerBlock = source.match(/export const RETAILER_URLS[\s\S]*?\n\}/)?.[0] ?? ""
+  for (const match of retailerBlock.matchAll(/"([^"]+)": "(https?:[^"]+)"/g)) {
+    const current = byId.get(match[1])
+    if (current) current.url = match[2]
+  }
   const callPattern =
     /listedPart\(\s*"([^"]+)"\s*,\s*CAT\.(\w+)\s*,\s*"((?:\\.|[^"\\])*)"\s*,\s*"((?:\\.|[^"\\])*)"\s*,\s*[\d.]+\s*,\s*[\d.]+\s*,\s*[\d.]+\s*,\s*"[^"]*"\s*,\s*"([^"]*)"/g
   for (const match of source.matchAll(callPattern)) {
@@ -123,13 +143,40 @@ async function loadParts() {
       url: "",
     })
   }
+  const factoryPattern =
+    /partId:\s*"([^"]+)"[\s\S]{0,180}?category:\s*CAT\.(\w+)[\s\S]{0,180}?brand:\s*"([^"]+)"[\s\S]{0,80}?model:\s*"([^"]+)"/g
+  for (const match of factorySource.matchAll(factoryPattern)) {
+    const id = match[1]
+    if (byId.has(id)) continue
+    byId.set(id, {
+      id,
+      category: catNames.get(match[2]) ?? match[2],
+      brand: match[3],
+      model: match[4],
+      url: "",
+    })
+  }
   return [...byId.values()]
 }
 
 async function findPhoto(part) {
   const direct = await tierOne(part)
   if (direct) return direct
-  return tierTwo(part)
+  const queries = queriesFor(part)
+  for (const query of queries) {
+    const fromBing = await bing(part, query)
+    if (fromBing) return fromBing
+  }
+  return duckDuckGo(part, queries[0])
+}
+
+function queriesFor(part) {
+  const name = `${part.brand} ${part.model}`.replace(/\s+/g, " ").trim()
+  return [
+    `${name} white background product image -bundle -kit`,
+    ...RETAILER_SITES.map((site) => `${name} site:${site}`),
+    `${name} AR-15 part isolated product photo`,
+  ]
 }
 
 async function tierOne(part) {
@@ -142,37 +189,43 @@ async function tierOne(part) {
   }
   if (response.status === 403 || response.status === 429 || !response.ok) return null
   const html = await response.text()
-  const candidates = [metaContent(html, "og:image"), metaContent(html, "twitter:image"), jsonLdImage(html), ...htmlImages(html)]
+    const pageTitle = html.match(/<title[^>]*>([^<]+)<\/title>/i)?.[1] ?? ""
+    const candidates = [
+      { src: metaContent(html, "og:image"), alt: pageTitle },
+      { src: metaContent(html, "twitter:image"), alt: pageTitle },
+      { src: jsonLdImage(html), alt: pageTitle },
+      ...htmlImages(html),
+    ]
   for (const candidate of candidates) {
-    const url = absoluteUrl(candidate, response.url)
-    if (!usableCandidate(url)) continue
+    const url = absoluteUrl(candidate.src, response.url)
+    const label = `${pageTitle} ${candidate.alt ?? ""}`
+    if (!usableCandidate(url) || isGroupShot(label, url) || !colorOk(part, label)) continue
     return { url, label: "product page" }
   }
   return null
 }
 
-async function tierTwo(part) {
-  const query = `${part.brand} ${part.model} product white background`
-  const fromDuck = await duckDuckGo(part, query)
-  if (fromDuck) return fromDuck
-  return bing(part, query)
-}
-
 async function duckDuckGo(part, query) {
-  const home = await fetch("https://duckduckgo.com/?q=" + encodeURIComponent(query), { headers }).catch(() => null)
+  const home = await fetch("https://duckduckgo.com/?q=" + encodeURIComponent(query), {
+    headers,
+    signal: AbortSignal.timeout(8000),
+  }).catch(() => null)
   if (!home || home.status === 403 || home.status === 429) return null
   const html = await home.text()
   const vqd = html.match(/vqd=["']([\d-]+)["']/)?.[1] ?? html.match(/vqd=([\d-]+)/)?.[1]
   if (!vqd) return null
   const images = await fetch(
     "https://duckduckgo.com/i.js?o=json&l=us-en&q=" + encodeURIComponent(query) + "&vqd=" + vqd + "&f=,,,,,&p=1",
-    { headers: { ...headers, Accept: "application/json" } },
+    { headers: { ...headers, Accept: "application/json" }, signal: AbortSignal.timeout(8000) },
   ).catch(() => null)
   if (!images || !images.ok) return null
   const payload = await images.json().catch(() => null)
   for (const result of payload?.results ?? []) {
     if ((result.width ?? 0) < 300 || (result.height ?? 0) < 300) continue
+    if (!aspectOk(result.width, result.height)) continue
     if (!relevant(part, result.title ?? "")) continue
+    if (!colorOk(part, result.title ?? "")) continue
+    if (isGroupShot(result.title, result.image)) continue
     if (!usableCandidate(result.image)) continue
     return { url: result.image, label: result.title || "duckduckgo" }
   }
@@ -180,20 +233,52 @@ async function duckDuckGo(part, query) {
 }
 
 async function bing(part, query) {
-  const response = await fetch("https://www.bing.com/images/search?q=" + encodeURIComponent(query), { headers }).catch(() => null)
+  const response = await fetch("https://www.bing.com/images/search?q=" + encodeURIComponent(query) + "&form=HDRSC2", {
+    headers,
+    signal: AbortSignal.timeout(15000),
+  }).catch(() => null)
   if (!response || response.status === 403 || response.status === 429 || !response.ok) return null
   const html = await response.text()
-  for (const match of html.matchAll(/murl&quot;:&quot;(https?:\/\/[^&]+)&quot;.*?t&quot;:&quot;([^&]{0,180})/g)) {
-    const url = match[1].replace(/&amp;/g, "&")
-    const title = match[2].replace(/&amp;/g, "&")
-    if (!relevant(part, title) || !usableCandidate(url)) continue
+  for (const match of html.matchAll(/class="iusc"[^>]*m="([^"]+)"/g)) {
+    let data
+    try {
+      data = JSON.parse(match[1].replace(/&quot;/g, '"').replace(/&amp;/g, "&"))
+    } catch {
+      continue
+    }
+    const url = data.murl ?? ""
+    const title = data.t ?? ""
+    if (!relevant(part, title) || !colorOk(part, title) || isGroupShot(title, url) || !usableCandidate(url)) continue
     return { url, label: title || "bing" }
   }
   return null
 }
 
+function isGroupShot(title, url) {
+  if (title && GROUP_SHOT.test(title)) return true
+  const file = String(url ?? "").split("?")[0].split("/").pop() ?? ""
+  return GROUP_SHOT.test(file)
+}
+
+function aspectOk(width, height) {
+  if (!width || !height) return true
+  const ratio = Number(width) / Number(height)
+  return ratio >= 0.55 && ratio <= 2.6
+}
+
+function colorOk(part, text) {
+  const model = part.model.toLowerCase()
+  const title = text.toLowerCase()
+  const wantsBlack = /\bblack\b/.test(model)
+  const wantsFde = /\bfde\b|flat dark|coyote/.test(model)
+  if (wantsBlack && /fde|coyote|\btan\b|od green/.test(title) && !/\bblack\b/.test(title)) return false
+  if (wantsFde && /\bblack\b/.test(title) && !/fde|coyote|tan/.test(title)) return false
+  return true
+}
+
 function relevant(part, text) {
   if (/armslist|ebay|reddit|forum|for sale|gunbroker/i.test(text)) return false
+  if (isGroupShot(text, "")) return false
   const compact = text.toLowerCase().replace(/[^a-z0-9]+/g, "")
   const brand = part.brand.toLowerCase().split(/[^a-z0-9]+/).find((token) => token.length >= 3) ?? ""
   if (brand && !compact.includes(brand.replace(/[^a-z0-9]+/g, ""))) return false
@@ -247,7 +332,13 @@ function findImage(value) {
 }
 
 function htmlImages(html) {
-  return [...html.matchAll(/<img[^>]+src=["']([^"']+\.(?:jpg|jpeg|png|webp)[^"']*)["']/gi)].map((match) => match[1]).slice(0, 6)
+  return [...html.matchAll(/<img[^>]*>/gi)]
+    .map((match) => ({
+      src: match[0].match(/src=["']([^"']+)["']/i)?.[1] ?? "",
+      alt: match[0].match(/alt=["']([^"']*)["']/i)?.[1] ?? "",
+    }))
+    .filter((image) => /\.(?:jpg|jpeg|png|webp)/i.test(image.src))
+    .slice(0, 8)
 }
 
 function absoluteUrl(value, base) {
@@ -302,7 +393,11 @@ function extensionFor(bytes) {
 
 async function writeCatalogImages(images) {
   const source = await readFile(partsFile, "utf8")
-  const body = JSON.stringify(Object.fromEntries([...images.entries()].sort(([a], [b]) => a.localeCompare(b))), null, 2)
+  const merged = new Map()
+  const current = source.match(/export const CATALOG_IMAGES: Record<string, string> = \{([\s\S]*?)\n\}/)?.[1] ?? ""
+  for (const match of current.matchAll(/"([^"]+)": "([^"]+)"/g)) merged.set(match[1], match[2])
+  for (const [id, file] of images) merged.set(id, file)
+  const body = JSON.stringify(Object.fromEntries([...merged.entries()].sort(([a], [b]) => a.localeCompare(b))), null, 2)
   const next = source.replace(
     /\/\/ catalog-images:start\r?\nexport const CATALOG_IMAGES: Record<string, string> = \{[\s\S]*?\}\r?\n\/\/ catalog-images:end/,
     `// catalog-images:start\nexport const CATALOG_IMAGES: Record<string, string> = ${body}\n// catalog-images:end`,
@@ -312,11 +407,16 @@ async function writeCatalogImages(images) {
 }
 
 function printReport(byCategory, misses) {
+  let ok = 0
+  let total = 0
   console.log("\nCoverage")
   for (const [category, bucket] of [...byCategory.entries()].sort(([a], [b]) => a.localeCompare(b))) {
+    ok += bucket.ok
+    total += bucket.total
     console.log(`${category}: ${bucket.ok}/${bucket.total}`)
   }
-  console.log(`\nfailed ${misses.length}`)
+  console.log(`\nphoto coverage ${ok}/${total}`)
+  console.log(`manual review ${misses.length}`)
   for (const part of misses) console.log(`${part.id}  ${part.category}  ${part.brand} ${part.model}`)
 }
 
