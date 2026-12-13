@@ -388,7 +388,14 @@ function SlotRow({
               <PartThumb key={selection.part.part_id} part={selection.part} />
               <span className="min-w-0">
                 <p className="text-[11px] uppercase tracking-[0.14em] text-cyan">{selection.part.brand}</p>
-                <p className="text-sm font-medium text-white">{selection.part.model}</p>
+                <p className="text-sm font-medium text-white">
+                  {selection.part.model}
+                  {selection.owned && selection.part.isOemStock && (
+                    <span className="ml-2 align-middle rounded-full border border-emerald-400/40 bg-emerald-500/10 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-emerald-300">
+                      Factory
+                    </span>
+                  )}
+                </p>
               </span>
             </button>
             {specs.length > 0 && (

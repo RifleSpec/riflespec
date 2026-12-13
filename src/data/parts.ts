@@ -1,5 +1,6 @@
 import { CAT } from "../categories"
 import type { Part } from "../types"
+import { FACTORY_PARTS } from "./factoryParts"
 import { PART_IMAGES } from "./part-images"
 
 export const MOUNT = {
@@ -210,7 +211,7 @@ function listedPart(
   }
 }
 
-/** Foregrips and cleaning gear merged with the Parts table. Retailer links are search results. */
+/** Foregrips, cleaning gear, and factory OEM parts merged with the Parts table. */
 export const CATALOG_PARTS: Part[] = [
   listedPart("fg-mvg", CAT.foregrip, "Magpul", "MVG MOE Vertical Grip", 1.6, 21.95, 26.95, "M-LOK", "Magpul MVG MOE vertical grip M-LOK", "/parts/fg-mvg.jpg"),
   listedPart("fg-rvg", CAT.foregrip, "Magpul", "RVG Rail Vertical Grip", 2.9, 24.95, 34.95, "Picatinny", "Magpul RVG rail vertical grip", "/parts/fg-rvg.jpg"),
@@ -231,4 +232,5 @@ export const CATALOG_PARTS: Part[] = [
   listedPart("cl-chamber", CAT.cleaning, "Dewey", "AR-15 Chamber Brush", 0.8, 8.99, 11.99, "Chamber brush", "Dewey AR-15 chamber brush"),
   listedPart("cl-picks", CAT.cleaning, "Real Avid", "Accu-Grip Picks", 1.5, 12.99, 14.99, "Picks", "Real Avid Accu-Grip picks"),
   listedPart("cl-mat", CAT.cleaning, "Real Avid", "Universal Smart Cleaning Mat", 28, 29.99, 34.99, "Cleaning mat", "Real Avid Universal Smart Mat"),
-]
+  ...FACTORY_PARTS,
+].map((part) => applyRailMetadata(applyMountMetadata(part)))

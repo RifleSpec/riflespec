@@ -50,6 +50,7 @@ export function generateBudgetBuild(parts: Part[]): Build {
   const build: Build = {}
   for (const category of PICK_ORDER) {
     for (const part of byCategory.get(category) ?? []) {
+      if (part.isOemStock) continue
       if (checkCompatibility(part, loadout).errors.length > 0) continue
       loadout[category] = { part, owned: false }
       build[category] = { partId: part.part_id, owned: false }

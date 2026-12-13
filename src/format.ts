@@ -34,8 +34,11 @@ export function inlineSpecs(part: Part): string[] {
   if (part.gas_length) specs.push(part.gas_length)
   if (part.gas_journal_in != null) specs.push(`${formatJournal(part.gas_journal_in)} journal`)
   if (part.thread_pitch) specs.push(part.thread_pitch)
+  if (part.railInterface) specs.push(part.railInterface)
+  if (part.bufferWeight) specs.push(`${part.bufferWeight} buffer`)
+  if (part.tubeType) specs.push(part.tubeType)
   if (part.buffer_system) specs.push(part.buffer_system)
-  if (part.receiver_spec) specs.push(part.receiver_spec)
+  if (part.receiver_spec && part.receiver_spec !== part.railInterface) specs.push(part.receiver_spec)
   return specs
 }
 

@@ -2,7 +2,8 @@ import { describe, expect, it } from "vitest"
 import { generateBudgetBuild } from "./budget"
 import { CAT } from "./categories"
 import { evaluate, hiddenCategories, muzzleFitsSuppressor, selectionConflict, suppressorFitsMuzzle } from "./compatibility"
-import { MOUNT, applyMountMetadata } from "./data/parts"
+import { CATALOG_PARTS, MOUNT, applyMountMetadata } from "./data/parts"
+import { PRESET_RIFLES, slotsFor } from "./data/presetRifles"
 import { formatMoney, formatWeightPair } from "./format"
 import { decodeBuild, encodeBuild, formatBuildList } from "./share"
 import type { Loadout, Part } from "./types"
@@ -431,5 +432,28 @@ describe("share links", () => {
     expect(text).toContain("Owned")
     expect(text).toContain("[Primary Arms](https://example.com/grip)")
     expect(text).toContain("Status: Compatible")
+  })
+})
+
+describe("factory rifles", () => {
+  it("loads every factory preset with owned parts and no fitment errors", () => {
+    const byId = new Map(CATALOG_PARTS.map((part) => [part.part_id, part]))
+    expect(PRESET_RIFLES.length).toBe(18)
+    for (const rifle of PRESET_RIFLES) {
+      const loadout: Loadout = {}
+      for (const partId of Object.values(slotsFor(rifle))) {
+        const found = byId.get(partId)
+        expect(found, `${rifle.id} ${partId}`).toBeTruthy()
+        if (!found) continue
+        expect(found.isOemStock).toBe(true)
+        loadout[found.category] = { part: found, owned: true }
+      }
+      const evaluation = evaluate(loadout)
+      expect(evaluation.price, rifle.id).toBe(0)
+      expect(
+        evaluation.issues.filter((issue) => issue.severity === "error").map((issue) => issue.title),
+        rifle.id,
+      ).toEqual([])
+    }
   })
 })

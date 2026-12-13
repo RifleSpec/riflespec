@@ -14,6 +14,14 @@ export interface Part {
   mountSystem?: string | null
   /** Handguard slot or accessory interface: Picatinny (1913), M-LOK, KeyMod, or a direct stud mount. */
   railMount?: string | null
+  /** Display interface for factory rails, including Drop-In handguards that still have a top Picatinny rail. */
+  railInterface?: string | null
+  /** Carbine, H, or H2. The buffer system family stays on buffer_system. */
+  bufferWeight?: string | null
+  /** Stock and tube diameter. Mil-Spec and Commercial are not interchangeable. */
+  tubeType?: "Mil-Spec" | "Commercial" | null
+  /** Factory component shipped on a complete rifle. Hidden from upgrade browsing unless it is already selected. */
+  isOemStock?: boolean
   /** 1.375x24 HUB rear thread. A matching adapter or direct-thread cap mounts the can. */
   hubCompatible?: boolean
   buffer_system: string | null

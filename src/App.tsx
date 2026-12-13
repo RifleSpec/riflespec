@@ -3,7 +3,9 @@ import { BuildSheet } from "./components/BuildSheet"
 import { CompatibilityBar } from "./components/CompatibilityBar"
 import { BuyDrawer } from "./components/BuyDrawer"
 import { PartDrawer } from "./components/PartDrawer"
+import { LandingPage } from "./components/LandingPage"
 import { SummaryBar } from "./components/SummaryBar"
+import { PRESET_RIFLES, slotsFor, type FactoryRifle } from "./data/presetRifles"
 import { ALL_CATEGORIES, CAT } from "./categories"
 import { generateBudgetBuild } from "./budget"
 import { evaluate, toLoadout } from "./compatibility"
@@ -12,6 +14,11 @@ import { fetchParts } from "./supabase"
 import type { Build, Evaluation, Part } from "./types"
 
 const STORAGE_KEY = "riflespec-build"
+
+function entryToken(): "share" | "pending" {
+  const params = new URLSearchParams(window.location.search)
+  return params.has("b") || params.has("build") ? "share" : "pending"
+}
 
 const EMPTY: Evaluation = {
   issues: [],
@@ -32,8 +39,9 @@ function readStorage(): string | null {
 
 function stripShareParam() {
   const url = new URL(window.location.href)
-  if (!url.searchParams.has("b")) return
+  if (!url.searchParams.has("b") && !url.searchParams.has("build")) return
   url.searchParams.delete("b")
+  url.searchParams.delete("build")
   window.history.replaceState(null, "", `${url.pathname}${url.search}${url.hash}`)
 }
 
@@ -55,6 +63,8 @@ export default function App() {
   const [active, setActive] = useState<string | null>(null)
   const [buyOpen, setBuyOpen] = useState(false)
   const [toast, setToast] = useState<string | null>(null)
+  const [showLanding, setShowLanding] = useState(() => entryToken() === "pending")
+  const entry = useRef<string>(entryToken())
 
   useEffect(() => {
     let cancel = false
@@ -72,13 +82,41 @@ export default function App() {
 
   useEffect(() => {
     if (!parts) return
+    const byId = new Map(parts.map((part) => [part.part_id, part]))
+    const preset = PRESET_RIFLES.find((rifle) => rifle.id === entry.current)
+    if (preset) {
+      const applied = applySelections(
+        byId,
+        Object.values(slotsFor(preset)).map((partId) => ({ partId, owned: true })),
+      )
+      setBuild(applied.build)
+      setShowLanding(false)
+      setHydrated(true)
+      if (applied.missing.length) setToast(`${applied.missing.length} factory parts are missing from the catalog`)
+      return
+    }
+    if (entry.current === "blank" || entry.current === "pending") {
+      if (entry.current === "blank") setBuild({})
+      setHydrated(true)
+      return
+    }
     const params = new URLSearchParams(window.location.search)
-    const source = params.has("b") ? params.get("b") : readStorage()
-    const { build: next, missing } = applySelections(
-      new Map(parts.map((part) => [part.part_id, part])),
-      decodeBuild(source),
-    )
+    const presetFromUrl = PRESET_RIFLES.find((rifle) => rifle.id === params.get("build"))
+    if (presetFromUrl && !params.has("b")) {
+      const applied = applySelections(
+        byId,
+        Object.values(slotsFor(presetFromUrl)).map((partId) => ({ partId, owned: true })),
+      )
+      setBuild(applied.build)
+      setShowLanding(false)
+      setHydrated(true)
+      if (applied.missing.length) setToast(`${applied.missing.length} factory parts are missing from the catalog`)
+      return
+    }
+    const source = params.has("b") ? params.get("b") : params.get("build") ?? readStorage()
+    const { build: next, missing } = applySelections(byId, decodeBuild(source))
     setBuild(next)
+    setShowLanding(false)
     setHydrated(true)
     if (missing.length) {
       setToast(
@@ -90,13 +128,13 @@ export default function App() {
   }, [parts])
 
   useEffect(() => {
-    if (!hydrated) return
+    if (!hydrated || showLanding) return
     try {
       localStorage.setItem(STORAGE_KEY, encodeBuild(build))
     } catch {
       // Storage can be blocked in private windows. The in-memory build still works.
     }
-  }, [build, hydrated])
+  }, [build, hydrated, showLanding])
 
   useEffect(() => {
     if (!toast) return
@@ -151,6 +189,7 @@ export default function App() {
     const token = encodeBuild(build)
     if (token) url.searchParams.set("b", token)
     else url.searchParams.delete("b")
+    url.searchParams.delete("build")
     const next = `${url.pathname}${url.search}${url.hash}`
     const current = `${window.location.pathname}${window.location.search}${window.location.hash}`
     if (next !== current) window.history.replaceState(null, "", next)
@@ -169,6 +208,7 @@ export default function App() {
     const url = new URL(window.location.href)
     if (token) url.searchParams.set("b", token)
     else url.searchParams.delete("b")
+    url.searchParams.delete("build")
     const href = url.toString()
     window.history.replaceState(null, "", href)
     const copied = await copyText(href)
@@ -188,12 +228,41 @@ export default function App() {
     setToast("Budget build ready")
   }
 
+  function applyFactory(rifle: FactoryRifle, catalog: Part[]) {
+    return applySelections(
+      new Map(catalog.map((part) => [part.part_id, part])),
+      Object.values(slotsFor(rifle)).map((partId) => ({ partId, owned: true })),
+    )
+  }
+
+  function startCustom() {
+    entry.current = "blank"
+    setBuild({})
+    stripShareParam()
+    setShowLanding(false)
+  }
+
+  function loadRifle(rifle: FactoryRifle) {
+    entry.current = rifle.id
+    setShowLanding(false)
+    if (!parts) return
+    const applied = applyFactory(rifle, parts)
+    setBuild(applied.build)
+    stripShareParam()
+    if (applied.missing.length) setToast(`${applied.missing.length} factory parts are missing from the catalog`)
+  }
+
   function clear() {
     if (!selectedCount) return
     if (!window.confirm("Clear every part from this build?")) return
+    entry.current = "blank"
     setBuild({})
     stripShareParam()
     setToast("Build cleared")
+  }
+
+  if (showLanding) {
+    return <LandingPage onCustom={startCustom} onSelectRifle={loadRifle} />
   }
 
   return (
@@ -207,6 +276,7 @@ export default function App() {
         onCopy={() => void copyList()}
         onBudget={budget}
         onClear={clear}
+        onHome={() => setShowLanding(true)}
       />
       <main className="mx-auto max-w-6xl px-4 pt-6 pb-10">
         <div className="mb-5 max-w-3xl">

@@ -11,6 +11,7 @@ export function SummaryBar({
   onCopy,
   onBudget,
   onClear,
+  onHome,
 }: {
   evaluation: Evaluation
   buyCount: number
@@ -20,6 +21,7 @@ export function SummaryBar({
   onCopy: () => void
   onBudget: () => void
   onClear: () => void
+  onHome: () => void
 }) {
   return (
     <header className="sticky top-0 z-30 border-b border-line bg-card/95 backdrop-blur">
@@ -50,6 +52,13 @@ export function SummaryBar({
         </dl>
 
         <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={onHome}
+            className="inline-flex h-9 items-center rounded-lg px-2 text-xs font-medium text-slate-400 transition hover:text-slate-200"
+          >
+            Home
+          </button>
           <button
             type="button"
             disabled={disabled || buyCount === 0}

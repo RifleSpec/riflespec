@@ -153,7 +153,10 @@ export function PartDrawer({
     }
   }, [onClose])
 
-  const inCategory = useMemo(() => parts.filter((part) => part.category === category), [parts, category])
+  const inCategory = useMemo(
+    () => parts.filter((part) => part.category === category && (!part.isOemStock || part.part_id === selectedId)),
+    [parts, category, selectedId],
+  )
   const brands = useMemo(
     () => [...new Set(inCategory.map((part) => part.brand))].sort((a, b) => a.localeCompare(b)),
     [inCategory],

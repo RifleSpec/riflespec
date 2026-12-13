@@ -197,6 +197,7 @@ function is30mmScope(part: Part): boolean {
 }
 
 function stockFitsTube(stock: Part, tube: Part): boolean {
+  if (stock.tubeType && tube.tubeType && stock.tubeType !== tube.tubeType) return false
   const stockSystem = token(stock.buffer_system)
   const tubeSystem = token(tube.buffer_system)
   if (!stockSystem || !tubeSystem) return true
@@ -268,7 +269,9 @@ export function evaluate(loadout: Loadout): Evaluation {
     }
 
     const cover = GAS_BLOCK_COVER_IN[token(barrel.gas_length)]
-    if (cover != null && handguard.handguard_length_in < cover) {
+    const fixedSight =
+      !!gasBlock && /front sight|\bfsb\b|\ba2 front\b/i.test(`${gasBlock.model} ${gasBlock.notes ?? ""}`)
+    if (cover != null && handguard.handguard_length_in < cover && !fixedSight) {
       issues.push({
         id: "gas-block-exposed",
         severity: "warning",
