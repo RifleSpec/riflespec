@@ -78,9 +78,9 @@ await mapPool(queue, 4, async (part) => {
   console.log(`[${index}/${queue.length}] ${name} ${saved.path ? "photo saved" : `studio render ${render}`}`)
 })
 
-await writeOffers(offers)
-await writeCatalogImages(offers)
-await writePreview(parts, offers)
+await writeWithRetry(() => writeOffers(offers))
+await writeWithRetry(() => writeCatalogImages(offers))
+await writeWithRetry(() => writePreview(parts, offers))
 console.log(`updated ${offersFileCount(offers)} offers`)
 
 function readLimit(argv) {
@@ -161,7 +161,7 @@ async function downloadImage(rawUrl) {
     if (!response.ok) return null
     const bytes = Buffer.from(await response.arrayBuffer())
     const kind = imageKind(bytes, response.headers.get("content-type"))
-    if (!kind || bytes.length < 1000) return null
+    if (!kind || bytes.length < 5120) return null
     return { bytes, ext: kind.ext }
   } catch {
     return null
@@ -219,10 +219,22 @@ function studioRenderPath(part) {
   return `/parts/renders/${variant}.svg`
 }
 
+async function writeWithRetry(write) {
+  for (let attempt = 0; attempt < 6; attempt += 1) {
+    try {
+      await write()
+      return
+    } catch (error) {
+      if (attempt === 5) throw error
+      await new Promise((resolve) => setTimeout(resolve, 200 * (attempt + 1)))
+    }
+  }
+}
+
 function saveProgress() {
   const job = progressChain.then(async () => {
-    await writeOffers(offers)
-    await writeCatalogImages(offers)
+    await writeWithRetry(() => writeOffers(offers))
+    await writeWithRetry(() => writeCatalogImages(offers))
   })
   progressChain = job.then(
     () => {},
@@ -261,7 +273,7 @@ async function localPhoto(partId) {
     const full = path.join(partsDir, `${partId}.${ext}`)
     try {
       const info = await stat(full)
-      if (info.size < 1000) continue
+      if (info.size < 5120) continue
       return `/parts/${partId}.${ext}`
     } catch {
       continue
