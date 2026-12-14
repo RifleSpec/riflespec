@@ -146,9 +146,11 @@ export function applySpecMetadata(part: Part): Part {
 /** Local studio photos keyed by part_id. scripts/fetch-part-images.mjs rewrites this map. */
 // catalog-images:start
 export const CATALOG_IMAGES: Record<string, string> = {
+  "brl-ba-16-mid": "/parts/brl-ba-16-mid.png",
   "brl-bcm-145-elw": "/parts/brl-bcm-145-elw.jpg",
   "brl-criterion-139-core": "/parts/brl-criterion-139-core.jpg",
   "brl-criterion-16-core": "/parts/brl-criterion-16-core.jpg",
+  "bip-atlas-bt46": "/parts/bip-atlas-bt46.jpg",
   "bcg-microbest-chrome": "/parts/bcg-microbest-chrome.jpg",
   "buf-armaspec-srs-h": "/parts/buf-armaspec-srs-h.jpg",
   "buf-armaspec-srs-h2": "/parts/buf-armaspec-srs-h2.jpg",

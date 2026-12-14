@@ -16,29 +16,39 @@ export interface PartOffer {
 export const PART_OFFERS: Record<string, PartOffer> = {
   "brl-ba-16-hanson": {
     "msrp": null,
-    "image": "",
-    "retailerUrls": [],
+    "image": "/parts/renders/barrel-black.svg",
+    "retailerUrls": [
+      {
+        "retailer": "Primary Arms",
+        "url": "https://www.primaryarms.com/ballistic-advantage-16in-556-hanson-midlength-barrel-w-lo-pro-gas-block"
+      }
+    ],
     "price": null,
-    "bestRetailer": null,
-    "buyUrl": null,
+    "bestRetailer": "Primary Arms",
+    "buyUrl": "https://www.primaryarms.com/ballistic-advantage-16in-556-hanson-midlength-barrel-w-lo-pro-gas-block",
     "inStock": false,
     "priceUpdatedAt": null,
     "photoVerified": false
   },
   "brl-ba-105-300blk": {
     "msrp": null,
-    "image": "",
-    "retailerUrls": [],
+    "image": "/parts/renders/barrel-black.svg",
+    "retailerUrls": [
+      {
+        "retailer": "Primary Arms",
+        "url": "https://www.primaryarms.com/ballistic-advantage-10-5in-300-blackout-pistol-length-ar15-barrel-modern-series"
+      }
+    ],
     "price": null,
-    "bestRetailer": null,
-    "buyUrl": null,
+    "bestRetailer": "Primary Arms",
+    "buyUrl": "https://www.primaryarms.com/ballistic-advantage-10-5in-300-blackout-pistol-length-ar15-barrel-modern-series",
     "inStock": false,
     "priceUpdatedAt": null,
     "photoVerified": false
   },
   "brl-ba-16-mid": {
     "msrp": null,
-    "image": "",
+    "image": "/parts/brl-ba-16-mid.png",
     "retailerUrls": [
       {
         "retailer": "ar15discounts",
@@ -50,7 +60,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "buyUrl": "https://ar15discounts.com/products/ballistic-advantage-16-5-56-government-profile-midlength-ar-15-barrel-modern-series-w-fsb-circular-handguard-cap-and-delta-ring-assembly/",
     "inStock": false,
     "priceUpdatedAt": null,
-    "photoVerified": false
+    "photoVerified": true
   },
   "brl-bcm-145-elw": {
     "msrp": null,
@@ -103,10 +113,15 @@ export const PART_OFFERS: Record<string, PartOffer> = {
   "brl-dd-115-gov": {
     "msrp": null,
     "image": "",
-    "retailerUrls": [],
+    "retailerUrls": [
+      {
+        "retailer": "Primary Arms",
+        "url": "https://www.primaryarms.com/daniel-defense-11-5-5-56-nato-cold-hammer-forged-carbine-barrel"
+      }
+    ],
     "price": null,
-    "bestRetailer": null,
-    "buyUrl": null,
+    "bestRetailer": "Primary Arms",
+    "buyUrl": "https://www.primaryarms.com/daniel-defense-11-5-5-56-nato-cold-hammer-forged-carbine-barrel",
     "inStock": false,
     "priceUpdatedAt": null,
     "photoVerified": false
@@ -114,32 +129,42 @@ export const PART_OFFERS: Record<string, PartOffer> = {
   "brl-ros-115-car": {
     "msrp": null,
     "image": "",
-    "retailerUrls": [],
+    "retailerUrls": [
+      {
+        "retailer": "Primary Arms",
+        "url": "https://www.primaryarms.com/rosco-manufacturing-bloodline-11-5-556-government-profile-carbine-barrel"
+      }
+    ],
     "price": null,
-    "bestRetailer": null,
-    "buyUrl": null,
+    "bestRetailer": "Primary Arms",
+    "buyUrl": "https://www.primaryarms.com/rosco-manufacturing-bloodline-11-5-556-government-profile-carbine-barrel",
     "inStock": false,
     "priceUpdatedAt": null,
     "photoVerified": false
   },
   "bip-atlas-bt46": {
     "msrp": null,
-    "image": "",
+    "image": "/parts/bip-atlas-bt46.jpg",
     "retailerUrls": [],
     "price": null,
     "bestRetailer": null,
     "buyUrl": null,
     "inStock": false,
     "priceUpdatedAt": null,
-    "photoVerified": false
+    "photoVerified": true
   },
   "bip-harris-sbrm": {
     "msrp": null,
     "image": "",
-    "retailerUrls": [],
+    "retailerUrls": [
+      {
+        "retailer": "Primary Arms",
+        "url": "https://www.primaryarms.com/harris-s-brm-hinged-base-6-9in-bipod-notched-legs"
+      }
+    ],
     "price": null,
-    "bestRetailer": null,
-    "buyUrl": null,
+    "bestRetailer": "Primary Arms",
+    "buyUrl": "https://www.primaryarms.com/harris-s-brm-hinged-base-6-9in-bipod-notched-legs",
     "inStock": false,
     "priceUpdatedAt": null,
     "photoVerified": false
