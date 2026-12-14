@@ -19,7 +19,6 @@ import { fileURLToPath } from "node:url"
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
 const partsFile = path.join(root, "src", "data", "parts.ts")
-const factoryFile = path.join(root, "src", "data", "factoryParts.ts")
 const categoriesFile = path.join(root, "src", "categories.ts")
 const partsDir = path.join(root, "public", "parts")
 const force = process.argv.includes("--force")
@@ -121,7 +120,7 @@ async function loadParts() {
     })
   }
   const source = await readFile(partsFile, "utf8")
-  const factorySource = await readFile(factoryFile, "utf8")
+  const factoryParts = await loadFactoryParts()
   const catSource = await readFile(categoriesFile, "utf8")
   const catNames = new Map()
   for (const row of catSource.matchAll(/(\w+):\s*"([^"]+)"/g)) catNames.set(row[1], row[2])
@@ -143,20 +142,29 @@ async function loadParts() {
       url: "",
     })
   }
-  const factoryPattern =
-    /partId:\s*"([^"]+)"[\s\S]{0,180}?category:\s*CAT\.(\w+)[\s\S]{0,180}?brand:\s*"([^"]+)"[\s\S]{0,80}?model:\s*"([^"]+)"/g
-  for (const match of factorySource.matchAll(factoryPattern)) {
-    const id = match[1]
-    if (byId.has(id)) continue
-    byId.set(id, {
-      id,
-      category: catNames.get(match[2]) ?? match[2],
-      brand: match[3],
-      model: match[4],
-      url: "",
+  for (const part of factoryParts) {
+    const current = byId.get(part.part_id)
+    if (current && current.url && !/\/search(?:\?|$)/i.test(current.url)) continue
+    byId.set(part.part_id, {
+      id: part.part_id,
+      category: part.category,
+      brand: part.brand,
+      model: part.model,
+      url: part.retailer_url ?? current?.url ?? "",
     })
   }
   return [...byId.values()]
+}
+
+async function loadFactoryParts() {
+  const { createServer } = await import("vite")
+  const server = await createServer({ server: { middlewareMode: true }, appType: "custom", logLevel: "error" })
+  try {
+    const mod = await server.ssrLoadModule("/src/data/factoryParts.ts")
+    return mod.FACTORY_PARTS
+  } finally {
+    await server.close()
+  }
 }
 
 async function findPhoto(part) {
@@ -361,6 +369,8 @@ async function download(partId, rawUrl) {
   const bytes = Buffer.from(await response.arrayBuffer())
   const ext = extensionFor(bytes)
   if (!ext || bytes.length < MIN_BYTES) return ""
+  const size = imageSize(bytes)
+  if (size && !aspectOk(size.width, size.height)) return ""
   const names = await readdir(partsDir).catch(() => [])
   for (const name of names) {
     if (name.startsWith(`${partId}.`) && name !== `${partId}.${ext}`) await unlink(path.join(partsDir, name)).catch(() => {})
@@ -381,6 +391,29 @@ async function localImage(partId) {
     return `/parts/${name}`
   }
   return ""
+}
+
+function imageSize(bytes) {
+  if (bytes[0] === 0x89 && bytes[1] === 0x50 && bytes.length > 24) {
+    return { width: bytes.readUInt32BE(16), height: bytes.readUInt32BE(20) }
+  }
+  if (bytes[0] === 0xff && bytes[1] === 0xd8) {
+    let offset = 2
+    while (offset + 9 < bytes.length) {
+      if (bytes[offset] !== 0xff) break
+      const marker = bytes[offset + 1]
+      const size = bytes.readUInt16BE(offset + 2)
+      if (marker >= 0xc0 && marker <= 0xc2) {
+        return { height: bytes.readUInt16BE(offset + 5), width: bytes.readUInt16BE(offset + 7) }
+      }
+      if (size < 2) break
+      offset += 2 + size
+    }
+  }
+  if (bytes.toString("ascii", 0, 4) === "RIFF" && bytes.toString("ascii", 8, 12) === "WEBP" && bytes.toString("ascii", 12, 16) === "VP8X") {
+    return { width: 1 + bytes.readUIntLE(24, 3), height: 1 + bytes.readUIntLE(27, 3) }
+  }
+  return null
 }
 
 function extensionFor(bytes) {

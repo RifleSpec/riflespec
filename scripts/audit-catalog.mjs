@@ -142,14 +142,17 @@ for (const part of remote) {
   }
 }
 
-const factorySearchUrls = (factorySource.match(/primaryarms\.com\/search\?q=/g) ?? []).length
-if (factorySearchUrls > 0) {
-  flags.push({
-    id: "factory-presets",
-    category: "Factory",
-    field: "retailerUrl",
-    detail: `${localIds.size} factory/local parts use a Primary Arms search link. Those rows are generic OEM descriptions, so they were not replaced with a guessed product page.`,
-  })
+const factoryParts = await loadFactoryParts()
+for (const part of factoryParts) {
+  if (!localIds.has(part.part_id) && !remoteIds.has(part.part_id)) localIds.add(part.part_id)
+  if (!part.retailer_url || /\/search(?:\?|$)/i.test(part.retailer_url)) {
+    flags.push({
+      id: part.part_id,
+      category: part.category,
+      field: "retailerUrl",
+      detail: "factory part is missing a product page",
+    })
+  }
 }
 
 const photoIds = new Set([...remoteIds, ...localIds])
@@ -171,7 +174,7 @@ for (const id of photoIds) {
   if (ratio < 0.65 || ratio > 2.4) oddAspect.push(`${id} ${size.width}x${size.height}`)
 }
 
-const linkResults = await mapPool(remote, 6, checkLink)
+const linkResults = await mapPool([...remote, ...factoryParts.filter((part) => !remoteIds.has(part.part_id))], 6, checkLink)
 const dead = linkResults.filter((item) => item.state === "dead")
 const blocked = linkResults.filter((item) => item.state === "blocked")
 const verified = linkResults.filter((item) => item.state === "ok")
@@ -199,6 +202,17 @@ if (dead.length) {
 }
 if (blocked.length) {
   console.log(`\nRetailer blocked the checker (${blocked.length}). Those URLs were left unchanged.`)
+}
+
+async function loadFactoryParts() {
+  const { createServer } = await import("vite")
+  const server = await createServer({ server: { middlewareMode: true }, appType: "custom", logLevel: "error" })
+  try {
+    const mod = await server.ssrLoadModule("/src/data/factoryParts.ts")
+    return mod.FACTORY_PARTS
+  } finally {
+    await server.close()
+  }
 }
 
 function imageSize(bytes) {

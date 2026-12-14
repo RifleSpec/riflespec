@@ -1,4 +1,4 @@
-import { ShoppingCart } from "lucide-react"
+import { House as HomeIcon, ShoppingCart } from "lucide-react"
 import { formatMoney, formatOz, formatWeightPair } from "../format"
 import type { Evaluation } from "../types"
 
@@ -8,8 +8,6 @@ export function SummaryBar({
   disabled,
   onBuy,
   onShare,
-  onCopy,
-  onBudget,
   onClear,
   onHome,
   onHelp,
@@ -19,53 +17,64 @@ export function SummaryBar({
   disabled?: boolean
   onBuy: () => void
   onShare: () => void
-  onCopy: () => void
-  onBudget: () => void
   onClear: () => void
   onHome: () => void
   onHelp: () => void
 }) {
   return (
     <header className="sticky top-0 z-30 border-b border-line bg-card/95 backdrop-blur">
-      <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-3 lg:flex-row lg:items-center lg:justify-between">
-        <div className="h-9 w-[14.6rem] shrink-0 overflow-hidden">
-          <img
-            src="/logo.png"
-            alt="RifleSpec"
-            className="max-w-none"
-            style={{ width: "302px", height: "302px", marginLeft: "-38px", marginTop: "-133px" }}
-          />
+      <div className="mx-auto flex max-w-6xl items-center gap-3 overflow-x-auto px-4 py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <div className="flex shrink-0 items-center gap-2">
+          <button
+            type="button"
+            onClick={onHome}
+            aria-label="Return to RifleSpec home"
+            className="h-9 w-[14.6rem] shrink-0 cursor-pointer overflow-hidden rounded-md transition hover:scale-[1.02] hover:opacity-80"
+          >
+            <img
+              src="/logo.png"
+              alt=""
+              className="max-w-none"
+              style={{ width: "302px", height: "302px", marginLeft: "-38px", marginTop: "-133px" }}
+            />
+          </button>
+          <button
+            type="button"
+            onClick={onHome}
+            className="inline-flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-slate-600/80 bg-slate-800/90 px-3.5 py-2 text-sm font-semibold text-slate-100 transition hover:bg-slate-700"
+          >
+            <HomeIcon className="h-4 w-4" aria-hidden="true" />
+            Home
+          </button>
         </div>
 
-        <dl className="grid grid-cols-2 gap-x-6">
+        <div className="h-8 w-px shrink-0 bg-slate-700/80" aria-hidden="true" />
+
+        <dl className="flex shrink-0 items-center gap-4 whitespace-nowrap">
           <div>
             <dt className="text-[10px] font-medium uppercase tracking-[0.18em] text-mute">Total weight</dt>
-            <dd className="nums font-mono text-lg text-white">{formatWeightPair(evaluation.weightOz)}</dd>
-            <dd className="nums font-mono text-xs text-steel">{formatOz(evaluation.weightOz)} oz</dd>
+            <dd className="nums font-mono text-lg whitespace-nowrap text-white">{formatWeightPair(evaluation.weightOz)}</dd>
+            <dd className="nums font-mono text-xs whitespace-nowrap text-steel">{formatOz(evaluation.weightOz)} oz</dd>
           </div>
+          <div className="h-8 w-px shrink-0 bg-slate-700/80" aria-hidden="true" />
           <div>
             <dt className="text-[10px] font-medium uppercase tracking-[0.18em] text-mute">Total price</dt>
-            <dd className="nums font-mono text-lg text-flare">{formatMoney(evaluation.price)}</dd>
-            <dd className="text-xs text-mute">
+            <dd className="nums font-mono text-lg whitespace-nowrap text-flare">{formatMoney(evaluation.price)}</dd>
+            <dd className="text-xs whitespace-nowrap text-mute">
               {evaluation.ownedCount ? "Owned parts excluded" : "Lowest listed prices"}
               {evaluation.msrp > 0 ? ` · MSRP ${formatMoney(evaluation.msrp)}` : ""}
             </dd>
           </div>
         </dl>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="h-8 w-px shrink-0 bg-slate-700/80" aria-hidden="true" />
+
+        <div className="ml-auto flex shrink-0 items-center gap-2 whitespace-nowrap">
           <button
             type="button"
-            onClick={onHome}
-            className="inline-flex h-9 items-center rounded-lg px-2 text-xs font-medium text-slate-400 transition hover:text-slate-200"
-          >
-            Home
-          </button>
-          <button
-            type="button"
-            disabled={disabled || buyCount === 0}
+            disabled={disabled}
             onClick={onBuy}
-            className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-slate-700/80 bg-slate-900/90 px-3 text-sm font-medium text-slate-200 transition hover:border-sky-400/60 hover:bg-slate-800/90 disabled:cursor-not-allowed disabled:opacity-40"
+            className="inline-flex h-9 items-center gap-1.5 whitespace-nowrap rounded-lg border border-slate-700/80 bg-slate-900/90 px-3 py-2 text-sm font-medium text-slate-200 transition hover:border-sky-400/60 hover:bg-slate-800/90 disabled:cursor-not-allowed disabled:opacity-40"
           >
             <ShoppingCart className="h-4 w-4" aria-hidden="true" />
             Buy Build ({buyCount})
@@ -73,7 +82,7 @@ export function SummaryBar({
           <button
             type="button"
             onClick={onHelp}
-            className="inline-flex h-9 items-center rounded-lg border border-emerald-400/50 bg-emerald-600/20 px-3 py-1.5 text-xs font-semibold text-emerald-300 transition-colors hover:bg-emerald-500/30 sm:text-sm"
+            className="inline-flex h-9 items-center whitespace-nowrap rounded-lg border border-emerald-400/50 bg-emerald-600/20 px-3 py-2 text-sm font-semibold text-emerald-300 transition-colors hover:bg-emerald-500/30"
           >
             Need Help?
           </button>
@@ -81,31 +90,15 @@ export function SummaryBar({
             type="button"
             disabled={disabled}
             onClick={onShare}
-            className="inline-flex h-9 items-center rounded-lg bg-cyan-400/90 px-3 text-sm font-semibold text-slate-950 shadow-[0_0_16px_rgba(34,211,238,0.22)] transition hover:bg-cyan-300 disabled:opacity-40"
+            className="inline-flex h-9 items-center whitespace-nowrap rounded-lg bg-cyan-400/90 px-3 py-2 text-sm font-semibold text-slate-950 shadow-[0_0_16px_rgba(34,211,238,0.22)] transition hover:bg-cyan-300 disabled:opacity-40"
           >
             Share Build
           </button>
           <button
             type="button"
             disabled={disabled}
-            onClick={onCopy}
-            className="inline-flex h-9 items-center rounded-lg border border-slate-700/80 bg-slate-900/90 px-3 text-sm font-medium text-slate-200 transition hover:border-sky-400/60 hover:bg-slate-800/90 disabled:opacity-40"
-          >
-            Copy Build List
-          </button>
-          <button
-            type="button"
-            disabled={disabled}
-            onClick={onBudget}
-            className="inline-flex h-9 items-center rounded-lg border border-slate-700/80 bg-slate-900/90 px-3 text-sm font-medium text-slate-200 transition hover:border-sky-400/60 hover:bg-slate-800/90 disabled:opacity-40"
-          >
-            Budget Build
-          </button>
-          <button
-            type="button"
-            disabled={disabled}
             onClick={onClear}
-            className="inline-flex h-9 items-center rounded-lg border border-slate-800 px-3 text-sm text-slate-400 transition hover:border-rose-500/40 hover:bg-rose-950/30 hover:text-rose-300 disabled:opacity-40"
+            className="inline-flex h-9 items-center whitespace-nowrap rounded-lg border border-slate-800 px-3 py-2 text-sm text-slate-400 transition hover:border-rose-500/40 hover:bg-rose-950/30 hover:text-rose-300 disabled:opacity-40"
           >
             Clear Build
           </button>

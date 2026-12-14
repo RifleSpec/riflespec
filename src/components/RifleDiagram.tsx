@@ -21,7 +21,7 @@ export const ZONES = [
     section: "core",
     scroll: "build-group-buffer",
     cards: ["buffer"],
-    d: "M35 224 L44 224 L48 239 L53 249 L57 239 L209 239 L214 236 L218 234 L222 219 L294 219 L298 220 L303 225 L307 239 L312 225 L312 343 L298 343 L294 253 L289 251 L258 251 L254 254 L249 257 L245 259 L227 259 L222 267 L218 272 L205 272 L200 273 L196 273 L191 274 L187 277 L182 280 L178 283 L173 287 L169 290 L164 293 L160 296 L156 298 L151 300 L147 303 L142 306 L138 309 L133 311 L129 314 L124 317 L120 320 L115 323 L111 326 L106 329 L102 332 L97 335 L93 337 L89 338 L84 339 L66 339 L62 343 L48 343 L44 302 L39 302 L35 293 Z",
+    points: "33,190 223,189 301,193 301,222 238,225 208,241 164,263 119,284 80,303 55,320 43,312 34,243 30,208",
   },
   {
     id: "lower",
@@ -30,7 +30,7 @@ export const ZONES = [
     section: "core",
     scroll: "build-group-receivers",
     cards: ["receivers"],
-    d: "M295 340 L299 340 L304 270 L326 270 L330 271 L339 271 L344 270 L353 270 L357 271 L375 271 L379 272 L384 276 L388 288 L411 288 L415 286 L420 270 L424 271 L429 270 L438 270 L442 271 L446 291 L451 310 L460 310 L464 309 L469 308 L473 307 L478 306 L482 306 L487 305 L491 304 L496 303 L504 303 L509 306 L513 378 L518 395 L522 395 L522 427 L518 429 L513 429 L509 430 L504 431 L500 433 L496 434 L491 436 L487 436 L482 438 L478 439 L473 441 L469 442 L460 442 L455 440 L451 425 L446 404 L442 386 L438 358 L433 325 L424 325 L420 326 L415 326 L411 327 L406 328 L393 328 L388 327 L384 326 L379 324 L366 324 L362 329 L357 340 L353 351 L348 361 L344 372 L339 396 L326 396 L321 394 L317 393 L313 390 L308 388 L304 387 L299 387 L295 384 Z",
+    points: "298,222 530,221 533,243 527,278 519,324 515,367 501,393 467,397 446,381 438,337 433,295 423,259 333,255 330,298 347,325 336,356 310,353 289,337 283,298 295,245",
   },
   {
     id: "upper",
@@ -39,7 +39,7 @@ export const ZONES = [
     section: "core",
     scroll: "build-group-receivers",
     cards: ["receivers", "bcg"],
-    d: "M312 213 L325 213 L330 212 L334 212 L339 213 L343 219 L392 219 L397 212 L414 212 L419 214 L423 219 L499 219 L504 220 L522 220 L522 262 L517 265 L446 265 L441 268 L410 268 L406 252 L365 252 L361 266 L356 266 L352 268 L343 268 L339 265 L330 265 L325 268 L312 268 Z",
+    points: "295,222 295,196 313,177 372,172 561,172 567,179 567,222",
   },
   {
     id: "optic",
@@ -48,7 +48,7 @@ export const ZONES = [
     section: "optics",
     scroll: "build-group-optics-sights",
     cards: ["optics-sights"],
-    d: "M410 125 L423 125 L428 129 L472 129 L477 138 L504 138 L508 136 L517 136 L522 135 L535 135 L535 206 L499 206 L495 208 L428 208 L423 206 L410 206 Z",
+    points: "406,142 409,122 424,108 439,102 467,107 504,118 537,118 539,153 504,160 458,161 423,151",
   },
   {
     id: "handguard",
@@ -57,7 +57,7 @@ export const ZONES = [
     section: "core",
     scroll: "build-group-handguard-muzzle",
     cards: ["handguard-muzzle"],
-    d: "M522 210 L785 210 L789 211 L794 211 L794 257 L571 257 L566 258 L562 262 L557 266 L526 266 L522 265 Z",
+    points: "568,175 801,175 801,220 783,233 568,230",
   },
   {
     id: "barrel",
@@ -66,7 +66,7 @@ export const ZONES = [
     section: "core",
     scroll: "build-group-barrel-gas",
     cards: ["barrel-gas"],
-    d: "M795 213 L844 213 L848 226 L857 226 L862 225 L866 224 L893 224 L897 225 L915 225 L920 224 L920 245 L915 245 L911 244 L897 244 L893 245 L862 245 L857 243 L844 243 L839 256 L826 256 L821 253 L817 245 L804 245 L799 248 L795 248 Z",
+    points: "798,169 826,163 839,183 848,204 905,196 905,221 851,222 832,235 814,230 798,218",
   },
   {
     id: "muzzle",
@@ -75,21 +75,21 @@ export const ZONES = [
     section: "core",
     scroll: "build-group-handguard-muzzle",
     cards: ["handguard-muzzle"],
-    d: "M922 222 L967 222 L967 247 L922 247 Z",
+    points: "902,193 970,193 972,209 969,224 902,224",
   },
 ] as const
 
 export type ZoneId = (typeof ZONES)[number]["id"]
 
-const STATUS_PAINT: Record<Exclude<ZoneTone, "partial">, { fill: string; stroke: string }> = {
-  idle: { fill: "transparent", stroke: "transparent" },
-  done: { fill: "rgba(16, 185, 129, 0.26)", stroke: "#10b981" },
-  warning: { fill: "rgba(245, 158, 11, 0.28)", stroke: "#d97706" },
-  error: { fill: "rgba(239, 68, 68, 0.32)", stroke: "#dc2626" },
+const STATUS_PAINT: Record<Exclude<ZoneTone, "partial">, string> = {
+  idle: "transparent",
+  done: "#10b981",
+  warning: "#d97706",
+  error: "#dc2626",
 }
 
-const HOVER_PAINT = { fill: "rgba(56, 189, 248, 0.28)", stroke: "#0284c7" }
-const UPPER_AWAITING_BCG = { fill: "rgba(59, 130, 246, 0.28)", stroke: "#3b82f6" }
+const HOVER_PAINT = "#38bdf8"
+const UPPER_AWAITING_BCG = "#3b82f6"
 
 export function RifleDiagram({
   loadout,
@@ -119,13 +119,13 @@ export function RifleDiagram({
   }
 
   const toneOf = (id: ZoneId) => toneFor(ZONES.find((zone) => zone.id === id)?.color ?? [])
-  const upperAwaitingBcg = Boolean(loadout[CAT.upper]) && !loadout[CAT.bcg]
+  const upperReady = Boolean(loadout[CAT.upper]) && Boolean(loadout[CAT.bcg])
   const hoveredZone = ZONES.find((zone) => zone.id === hovered)
 
   function paintFor(id: ZoneId) {
     if (hovered === id) return HOVER_PAINT
     const tone = toneOf(id)
-    if (tone === "done" && id === "upper" && upperAwaitingBcg) return UPPER_AWAITING_BCG
+    if (tone === "done" && id === "upper" && !upperReady) return UPPER_AWAITING_BCG
     return STATUS_PAINT[tone]
   }
 
@@ -134,25 +134,32 @@ export function RifleDiagram({
       <p className="absolute top-3.5 left-4 text-[11px] font-medium text-sky-300 drop-shadow-[0_0_8px_rgba(56,189,248,0.7)]">
         {hoveredZone ? hoveredZone.label : "Click any zone to jump to section"}
       </p>
-      <div className="relative mx-auto w-full max-w-4xl">
+      <div
+        className="relative mx-auto inline-block w-full max-w-4xl bg-transparent"
+        style={{ aspectRatio: "1344 / 756" }}
+      >
         <img
           src="/rifle-assembled.png"
           alt="Interactive AR-15 schematic"
           draggable={false}
-          className="block h-auto w-full select-none"
+          className="pointer-events-none relative z-10 block h-auto w-full select-none"
         />
-        <svg viewBox="0 0 1000 562" className="pointer-events-none absolute inset-0 h-full w-full">
+        <svg
+          viewBox="0 0 1000 500"
+          preserveAspectRatio="none"
+          className="pointer-events-none absolute inset-0 z-20 h-full w-full"
+        >
           {ZONES.map((zone) => {
-            const tone = toneOf(zone.id)
             const paint = paintFor(zone.id)
-            const active = hovered === zone.id || tone !== "idle"
+            const active = paint !== "transparent"
             return (
-              <path
+              <polygon
                 key={zone.id}
-                d={zone.d}
-                fill={paint.fill}
-                stroke={paint.stroke}
-                strokeWidth={active ? 1.5 : 0}
+                points={zone.points}
+                fill={paint}
+                fillOpacity={active ? 0.22 : 0}
+                stroke={paint}
+                strokeWidth={active ? 2 : 0}
                 strokeLinejoin="round"
                 className="pointer-events-auto cursor-pointer"
                 role="button"
@@ -184,7 +191,7 @@ export function RifleDiagram({
             onMouseLeave={() => setHovered((current) => (current === zone.id ? null : current))}
             className={cx(
               "cursor-pointer rounded-full border px-2.5 py-0.5 text-[10px] font-semibold tracking-wide whitespace-nowrap transition hover:border-sky-400/70 hover:text-slate-100 sm:px-3 sm:text-[11px]",
-              PILL_TONE[toneOf(zone.id) === "done" && zone.id === "upper" && upperAwaitingBcg ? "partial" : toneOf(zone.id)],
+              PILL_TONE[toneOf(zone.id) === "done" && zone.id === "upper" && !upperReady ? "partial" : toneOf(zone.id)],
             )}
           >
             {zone.label}

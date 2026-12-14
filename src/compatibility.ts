@@ -377,8 +377,8 @@ export function evaluate(loadout: Loadout): Evaluation {
       id: "complete-lower",
       severity: "info",
       title: "Complete lower already includes these parts",
-      detail: `${lower.brand} ${lower.model} is a complete carbine lower. The lower parts kit, trigger, pistol grip, buffer tube, buffer and spring, and stock are already included unless you are upgrading them.`,
-      slots: [...COMPLETE_LOWER_SLOTS],
+      detail: `${lower.brand} ${lower.model} is a complete carbine lower. The pistol grip, buffer tube, buffer and spring, and stock are already included. Trigger and lower parts kit are included and stay available as optional upgrades.`,
+      slots: COMPLETE_LOWER_SLOTS.filter((category) => category !== CAT.trigger && category !== CAT.lpk),
     })
   }
 
@@ -647,7 +647,9 @@ export function hiddenCategories(loadout: Loadout): Set<string> {
   }
 
   const lower = pick(loadout, CAT.lower)
-  if (lower && isCompleteLower(lower)) conceal(COMPLETE_LOWER_SLOTS)
+  if (lower && isCompleteLower(lower)) {
+    conceal(COMPLETE_LOWER_SLOTS.filter((category) => category !== CAT.trigger && category !== CAT.lpk))
+  }
 
   const upper = pick(loadout, CAT.upper)
   if (upper && isCompleteUpper(upper)) {

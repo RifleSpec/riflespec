@@ -18,8 +18,11 @@ export interface FactoryRifle {
   fsb?: boolean
   sights?: string
   barrelNote?: string
+  railName?: string
   bcg?: string
   charging?: string
+  lpk?: string
+  buyUrl: string
 }
 
 export const PRESET_RIFLES: FactoryRifle[] = [
@@ -40,6 +43,8 @@ export const PRESET_RIFLES: FactoryRifle[] = [
     buffer: "Carbine",
     fsb: true,
     sights: "Magpul MBUS Rear Sight",
+    barrelNote: "4140 steel, Armornite finish, 1:9 twist, carbine gas, 1/2x28",
+    buyUrl: "https://www.smith-wesson.com/product/m-p-15-sport-ii",
   },
   {
     id: "sw-mp15-sport-iii",
@@ -56,6 +61,9 @@ export const PRESET_RIFLES: FactoryRifle[] = [
     grip: "M&P Pistol Grip",
     trigger: "Sport Single-Stage Trigger",
     buffer: "Carbine",
+    barrelNote: "16 in 4140 barrel, Armornite, 1:8 5R rifling, mid-length gas, 15 in free-float M-LOK, 1/2x28",
+    railName: "M&P15 Sport III 15\" M-LOK Handguard",
+    buyUrl: "https://www.smith-wesson.com/product/mp-15-sport-iii",
   },
   {
     id: "dd-ddm4-v7",
@@ -67,13 +75,16 @@ export const PRESET_RIFLES: FactoryRifle[] = [
     gas: "Mid-Length",
     rail: "M-LOK",
     railIn: 15,
-    muzzle: "DD Flash Suppressor",
-    stock: "DD Collapsible Stock",
+    muzzle: "DD Improved Flash Suppressor",
+    stock: "DD Buttstock",
     grip: "DD Pistol Grip",
     trigger: "DD Single-Stage Trigger",
     buffer: "H",
     bcg: "DD Bolt Carrier Group",
-    charging: "DD Charging Handle",
+    charging: "GRIP-N-RIP Charging Handle",
+    barrelNote: "Cold hammer forged government profile, chrome-lined 1:7, mid-length gas, 1/2x28",
+    railName: "MFR 15.0",
+    buyUrl: "https://danieldefense.com/ddm4-v7.html",
   },
   {
     id: "dd-mk18",
@@ -90,9 +101,11 @@ export const PRESET_RIFLES: FactoryRifle[] = [
     grip: "DD Pistol Grip",
     trigger: "DD Single-Stage Trigger",
     buffer: "H",
-    barrelNote: "SBR/Pistol. A rifle stock on this barrel is an SBR.",
+    barrelNote: "10.3 in government profile, carbine gas, 1/2x28. A rifle stock on this barrel is an SBR.",
+    railName: "RIS II 9.55\" Quad Rail",
     bcg: "DD Bolt Carrier Group",
-    charging: "DD Charging Handle",
+    charging: "GRIP-N-RIP Charging Handle",
+    buyUrl: "https://danieldefense.com/mk18.html",
   },
   {
     id: "bcm-recce-16",
@@ -111,6 +124,9 @@ export const PRESET_RIFLES: FactoryRifle[] = [
     buffer: "H",
     bcg: "BCM Bolt Carrier Group",
     charging: "BCM Gunfighter Charging Handle",
+    barrelNote: "Government profile, chrome-lined 1:7, mid-length gas, 1/2x28",
+    railName: "MCMR-15",
+    buyUrl: "https://www.primaryarms.com/bcm-recce-16-mcmr-556-nato-16-ar-15-rifle-1x-30rd-mag",
   },
   {
     id: "bcm-recce-14",
@@ -127,9 +143,11 @@ export const PRESET_RIFLES: FactoryRifle[] = [
     grip: "BCM Gunfighter Grip Mod 3",
     trigger: "BCM PNT Trigger",
     buffer: "H",
-    barrelNote: "14.5 in barrel with the muzzle device pinned and welded to 16 in.",
+    barrelNote: "14.5 in government profile, chrome-lined 1:7, mid-length gas. Muzzle device pinned and welded to 16 in.",
+    railName: "MCMR-13",
     bcg: "BCM Bolt Carrier Group",
     charging: "BCM Gunfighter Charging Handle",
+    buyUrl: "https://www.primaryarms.com/bcm-recce-14-mcmr-556-nato-145-ar15-rifle-1x-30rd-mag",
   },
   {
     id: "aero-m4e1",
@@ -146,6 +164,9 @@ export const PRESET_RIFLES: FactoryRifle[] = [
     grip: "Magpul MOE SL Grip",
     trigger: "Aero Single-Stage Trigger",
     buffer: "Carbine",
+    barrelNote: "16 in CMV barrel, mid-length gas, 15 in M-LOK handguard, 1/2x28",
+    railName: "ATLAS R-ONE 15\"",
+    buyUrl: "https://www.aeroprecisionusa.com/ar15",
   },
   {
     id: "ruger-ar556",
@@ -164,6 +185,8 @@ export const PRESET_RIFLES: FactoryRifle[] = [
     buffer: "Carbine",
     fsb: true,
     sights: "Ruger Rapid Deploy Rear Sight",
+    barrelNote: "16.1 in barrel, 1:8 twist, carbine gas, A2 front sight, 1/2x28",
+    buyUrl: "https://ruger.com/products/ar556/models.html",
   },
   {
     id: "ruger-ar556-mpr",
@@ -180,6 +203,8 @@ export const PRESET_RIFLES: FactoryRifle[] = [
     grip: "Magpul MOE SL Grip",
     trigger: "Ruger Elite 452 2-Stage Trigger",
     buffer: "Carbine",
+    barrelNote: "18 in barrel, rifle-length gas, 15 in M-LOK handguard, 1/2x28",
+    buyUrl: "https://ruger.com/products/ar556Mpr/models.html",
   },
   {
     id: "springfield-saint-victor",
@@ -191,12 +216,15 @@ export const PRESET_RIFLES: FactoryRifle[] = [
     gas: "Mid-Length",
     rail: "M-LOK",
     railIn: 15,
-    muzzle: "SA Muzzle Brake",
-    stock: "B5 Bravo Stock",
+    muzzle: "SA 4-Prong Flash Hider",
+    stock: "B5 Enhanced SOPMOD Stock",
     grip: "B5 Type 23 Grip",
     trigger: "Nickel Boron Flat Trigger",
-    buffer: "Carbine",
+    buffer: "H",
+    charging: "Radian Raptor-LT Charging Handle",
     sights: "Springfield Flip-Up Sights",
+    barrelNote: "16 in 4150 CMV continuous-taper barrel, nitride, 1:7, mid-length gas, 1/2x28",
+    buyUrl: "https://www.springfield-armory.com/ar-series/saint-victor-ar-15-rifles/saint-victor-556-ar-15-rifle-v2/",
   },
   {
     id: "psa-pa15-classic",
@@ -214,6 +242,8 @@ export const PRESET_RIFLES: FactoryRifle[] = [
     trigger: "PSA Classic Trigger",
     buffer: "Carbine",
     fsb: true,
+    barrelNote: "16 in CMV barrel, carbine gas, A2 front sight, 1/2x28",
+    buyUrl: "https://palmettostatearmory.com/psa-pa-15-16-nitride-m4-carbine-5-56-nato-classic-rifle.html",
   },
   {
     id: "psa-pa15-mlok",
@@ -230,6 +260,8 @@ export const PRESET_RIFLES: FactoryRifle[] = [
     grip: "Magpul MOE Grip",
     trigger: "PSA EPT Trigger",
     buffer: "Carbine",
+    barrelNote: "16 in barrel, mid-length gas, 15 in M-LOK handguard, 1/2x28",
+    buyUrl: "https://palmettostatearmory.com/psa-pa-15-16-mid-length-5-56-nato-1-7-nitride-moe-ept-rifle.html",
   },
   {
     id: "sig-m400-tread",
@@ -246,6 +278,8 @@ export const PRESET_RIFLES: FactoryRifle[] = [
     grip: "SIG Pistol Grip",
     trigger: "SIG Single-Stage Trigger",
     buffer: "Carbine",
+    barrelNote: "16 in barrel, 1:8 twist, mid-length gas, 3-prong flash hider, 1/2x28",
+    buyUrl: "https://www.sigsauer.com/m400-tread.html",
   },
   {
     id: "colt-cr6920",
@@ -264,6 +298,8 @@ export const PRESET_RIFLES: FactoryRifle[] = [
     buffer: "Carbine",
     fsb: true,
     sights: "Magpul MBUS Rear Sight",
+    barrelNote: "16.1 in chrome-lined barrel, 1:7 twist, carbine gas, A2 front sight, 1/2x28",
+    buyUrl: "https://www.colt.com/detail-page/msr/?attribute_pa_variant=carbine-cr6920",
   },
   {
     id: "iwi-zion-15",
@@ -280,6 +316,8 @@ export const PRESET_RIFLES: FactoryRifle[] = [
     grip: "B5 P-Grip",
     trigger: "IWI Single-Stage Trigger",
     buffer: "Carbine",
+    barrelNote: "16 in 4150 CMV barrel, 1:8 twist, mid-length gas, 15 in free-float M-LOK, 1/2x28",
+    buyUrl: "https://iwi.us/firearms/zion-15/rifle-5-56-nato/",
   },
   {
     id: "geissele-super-duty",
@@ -291,13 +329,17 @@ export const PRESET_RIFLES: FactoryRifle[] = [
     gas: "Mid-Length",
     rail: "M-LOK",
     railIn: 15,
-    muzzle: "SureFire Closed-Tine Flash Hider",
-    stock: "B5 SOPMOD Stock",
-    grip: "B5 Type 23 Grip",
+    muzzle: "HUXWRX Flash Hider-QD 556",
+    stock: "B5 Enhanced SOPMOD Stock",
+    grip: "A17 Grip",
     trigger: "SSA-E X Trigger",
     buffer: "H2",
+    lpk: "Ultra Duty Lower Parts Kit",
     bcg: "Geissele Reliability Enhanced BCG",
     charging: "Geissele Airborne Charging Handle",
+    barrelNote: "16 in cold hammer forged tapered profile, chrome-lined 1:7, Geissele-length gas, 1/2x28",
+    railName: "MK16 15\" Super Modular Rail",
+    buyUrl: "https://geissele.com/super-duty-mod1-rifle-16-5-56mm-black.html",
   },
   {
     id: "lwrc-ic-di",
@@ -314,7 +356,8 @@ export const PRESET_RIFLES: FactoryRifle[] = [
     grip: "LWRC Pistol Grip",
     trigger: "LWRC Single-Stage Trigger",
     buffer: "H",
-    barrelNote: "Proprietary barrel nut with an M-LOK rail.",
+    barrelNote: "16.1 in cold hammer forged spiral-fluted barrel, 1:7, mid-length gas, proprietary barrel nut, 1/2x28",
+    buyUrl: "https://www.eurooptic.com/LWRC-ICDI-Direct-Impingement-556-16-FDE-Rifle-ICDIR5CK16.aspx",
   },
   {
     id: "fn-15-srp-g2",
@@ -331,6 +374,8 @@ export const PRESET_RIFLES: FactoryRifle[] = [
     grip: "FN Pistol Grip",
     trigger: "FN Single-Stage Trigger",
     buffer: "Carbine",
+    barrelNote: "16 in barrel, mid-length gas, 15 in M-LOK handguard, 1/2x28",
+    buyUrl: "https://fnamerica.com/products/fn-15-series/fn-15-srp-g2/",
   },
 ]
 
@@ -340,6 +385,10 @@ const GAS_ID = {
   Rifle: "oem-gas-rifle",
 } as const
 
+function componentId(brand: string, model: string): string {
+  return `oem-${`${brand} ${model}`.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}`
+}
+
 export function slotsFor(rifle: FactoryRifle): Record<string, string> {
   const slots: Record<string, string> = {
     [CAT.lower]: `${rifle.id}-lower`,
@@ -348,15 +397,15 @@ export function slotsFor(rifle: FactoryRifle): Record<string, string> {
     [CAT.gasBlock]: rifle.fsb ? "oem-gb-fsb" : "oem-gb-lp",
     [CAT.gasTube]: GAS_ID[rifle.gas],
     [CAT.handguard]: `${rifle.id}-rail`,
-    [CAT.muzzle]: rifle.muzzle === "A2 Flash Hider" ? "oem-a2-fh" : `${rifle.id}-muzzle`,
-    [CAT.bcg]: rifle.bcg ? `${rifle.id}-bcg` : "oem-bcg",
-    [CAT.charging]: rifle.charging ? `${rifle.id}-ch` : "oem-ch",
-    [CAT.trigger]: `${rifle.id}-trigger`,
-    [CAT.lpk]: "oem-lpk",
-    [CAT.grip]: `${rifle.id}-grip`,
+    [CAT.muzzle]: rifle.muzzle === "A2 Flash Hider" ? "oem-a2-fh" : componentId(rifle.brand, rifle.muzzle),
+    [CAT.bcg]: rifle.bcg ? componentId(rifle.brand, rifle.bcg) : "oem-bcg",
+    [CAT.charging]: rifle.charging ? componentId(rifle.brand, rifle.charging) : "oem-ch",
+    [CAT.trigger]: componentId(rifle.brand, rifle.trigger),
+    [CAT.lpk]: rifle.lpk ? componentId(rifle.brand, rifle.lpk) : "oem-lpk",
+    [CAT.grip]: componentId(rifle.brand, rifle.grip),
     [CAT.bufferTube]: "oem-tube-ms",
     [CAT.buffer]: `oem-buf-${rifle.buffer.toLowerCase()}`,
-    [CAT.stock]: `${rifle.id}-stock`,
+    [CAT.stock]: componentId(rifle.brand, rifle.stock),
   }
   if (rifle.sights === "Magpul MBUS Rear Sight") slots[CAT.irons] = "oem-mbus-rear"
   else if (rifle.sights) slots[CAT.irons] = `${rifle.id}-sights`

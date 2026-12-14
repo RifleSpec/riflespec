@@ -22,6 +22,7 @@ function part(input: {
   tubeType?: "Mil-Spec" | "Commercial"
   notes?: string
   journal?: boolean
+  url?: string
 }): Part {
   return {
     part_id: input.partId,
@@ -40,7 +41,7 @@ function part(input: {
     lowest_price: input.price,
     msrp: input.price,
     retailer_name: input.brand,
-    retailer_url: `https://www.primaryarms.com/search?q=${encodeURIComponent(`${input.brand} ${input.model}`)}`,
+    retailer_url: input.url ?? "",
     price_updated_at: null,
     rating: null,
     review_count: null,
@@ -82,6 +83,7 @@ function sharedParts(): Part[] {
       price: 28,
       notes: "Fixed A2 front sight and gas block",
       journal: true,
+      url: "https://palmettostatearmory.com/psa-a2-front-sight-post-gas-block.html",
     }),
     part({
       partId: "oem-gb-lp",
@@ -92,6 +94,7 @@ function sharedParts(): Part[] {
       price: 22,
       notes: "Low-profile .750 gas block",
       journal: true,
+      url: "https://www.primaryarms.com/aero-precision-ar15-low-profile-gas-block",
     }),
     part({
       partId: "oem-gas-carbine",
@@ -101,6 +104,7 @@ function sharedParts(): Part[] {
       weightOz: 1.1,
       price: 12,
       gasLength: "Carbine",
+      url: "https://www.brownells.com/gun-parts/rifle-parts/rifle-gas-tubes-parts/ar-15-m16-gas-tube/",
     }),
     part({
       partId: "oem-gas-mid",
@@ -110,6 +114,7 @@ function sharedParts(): Part[] {
       weightOz: 1.3,
       price: 14,
       gasLength: "Mid-Length",
+      url: "https://www.primaryarms.com/aero-precision-ar15-mid-length-gas-tube",
     }),
     part({
       partId: "oem-gas-rifle",
@@ -119,6 +124,7 @@ function sharedParts(): Part[] {
       weightOz: 1.6,
       price: 16,
       gasLength: "Rifle",
+      url: "https://www.brownells.com/gun-parts/rifle-parts/rifle-gas-tubes-parts/ar-15-m16-gas-tube/",
     }),
     part({
       partId: "oem-a2-fh",
@@ -129,6 +135,7 @@ function sharedParts(): Part[] {
       price: 8,
       threadPitch: "1/2x28",
       notes: "A2 birdcage flash hider",
+      url: "https://palmettostatearmory.com/psa-a2-birdcage-flash-hider-1-2-28.html",
     }),
     part({
       partId: "oem-bcg",
@@ -137,6 +144,7 @@ function sharedParts(): Part[] {
       model: "MPI Full-Auto Bolt Carrier Group",
       weightOz: 11.6,
       price: 89,
+      url: "https://www.primaryarms.com/toolcraft-556-mpi-bolt-carrier-group",
     }),
     part({
       partId: "oem-ch",
@@ -145,6 +153,7 @@ function sharedParts(): Part[] {
       model: "Charging Handle",
       weightOz: 1.3,
       price: 16,
+      url: "https://www.primaryarms.com/aero-precision-ar15-charging-handle",
     }),
     part({
       partId: "oem-lpk",
@@ -154,6 +163,7 @@ function sharedParts(): Part[] {
       weightOz: 4.1,
       price: 32,
       notes: "Factory lower parts minus the trigger, grip, and stock",
+      url: "https://www.primaryarms.com/aero-precision-ar15-lower-parts-kit-minus-fcg-grip",
     }),
     part({
       partId: "oem-tube-ms",
@@ -165,6 +175,7 @@ function sharedParts(): Part[] {
       bufferSystem: "Carbine",
       tubeType: "Mil-Spec",
       notes: "Mil-Spec carbine receiver extension",
+      url: "https://www.brownells.com/gun-parts/rifle-parts/rifle-receiver-extensions/ar-15-m16-carbine-receiver-extension/",
     }),
     part({
       partId: "oem-buf-carbine",
@@ -175,6 +186,7 @@ function sharedParts(): Part[] {
       price: 22,
       bufferSystem: "Carbine",
       bufferWeight: "Carbine",
+      url: "https://www.primaryarms.com/aero-precision-ar15-carbine-buffer-kit",
     }),
     part({
       partId: "oem-buf-h",
@@ -185,6 +197,7 @@ function sharedParts(): Part[] {
       price: 28,
       bufferSystem: "Carbine",
       bufferWeight: "H",
+      url: "https://www.primaryarms.com/aero-precision-h-buffer-kit",
     }),
     part({
       partId: "oem-buf-h2",
@@ -195,6 +208,7 @@ function sharedParts(): Part[] {
       price: 32,
       bufferSystem: "Carbine",
       bufferWeight: "H2",
+      url: "https://www.brownells.com/gun-parts/rifle-parts/rifle-recoil-springs-buffers/ar-15-h2-buffer/",
     }),
     part({
       partId: "oem-mbus-rear",
@@ -204,12 +218,26 @@ function sharedParts(): Part[] {
       weightOz: 1.2,
       price: 40,
       notes: "Factory rear sight. Front sight is the A2 front sight base.",
+      url: "https://www.primaryarms.com/magpul-mbus-gen-2-rear-sight",
     }),
   ]
 }
 
+const PRODUCT_URLS: Record<string, string> = {
+  "GRIP-N-RIP Charging Handle": "https://danieldefense.com/grip-n-rip-ar15-charging-handle.html",
+  "BCM PNT Trigger": "https://bravocompanyusa.com/bcm-pnt-trigger-assembly-ar15/",
+  "SSA-E X Trigger": "https://geissele.com/super-duty-mod1-rifle-16-5-56mm-black.html",
+  "Ultra Duty Lower Parts Kit": "https://geissele.com/super-duty-mod1-rifle-16-5-56mm-black.html",
+  "HUXWRX Flash Hider-QD 556": "https://geissele.com/super-duty-mod1-rifle-16-5-56mm-black.html",
+}
+
+function productUrl(model: string, fallback: string): string {
+  return PRODUCT_URLS[model] ?? fallback
+}
+
 function rifleParts(rifle: FactoryRifle): Part[] {
   const slots = slotsFor(rifle)
+  const page = rifle.buyUrl
   const parts: Part[] = [
     part({
       partId: slots[CAT.lower],
@@ -218,6 +246,7 @@ function rifleParts(rifle: FactoryRifle): Part[] {
       model: `${rifle.model} Lower Receiver`,
       weightOz: 8.6,
       price: 149,
+      url: page,
     }),
     part({
       partId: slots[CAT.upper],
@@ -226,6 +255,7 @@ function rifleParts(rifle: FactoryRifle): Part[] {
       model: `${rifle.model} Upper Receiver`,
       weightOz: 8.1,
       price: 119,
+      url: page,
     }),
     part({
       partId: slots[CAT.barrel],
@@ -239,23 +269,26 @@ function rifleParts(rifle: FactoryRifle): Part[] {
       threadPitch: "1/2x28",
       notes: rifle.barrelNote ?? `${rifle.gas} gas, 1/2x28`,
       journal: true,
+      url: page,
     }),
     part({
       partId: slots[CAT.handguard],
       category: CAT.handguard,
       brand: rifle.brand,
       model:
-        rifle.rail === "Drop-In"
+        rifle.railName ??
+        (rifle.rail === "Drop-In"
           ? `${rifle.model} Drop-In Handguard`
           : rifle.rail === "Picatinny"
             ? `${rifle.model} ${rifle.railIn}" Quad Rail`
-            : `${rifle.model} ${rifle.railIn}" M-LOK Rail`,
+            : `${rifle.model} ${rifle.railIn}" M-LOK Rail`),
       weightOz: railWeight(rifle),
       price: rifle.rail === "Drop-In" ? 28 : 189,
       handguardLength: rifle.railIn,
       railInterface: rifle.rail,
       railMount: rifle.rail === "Drop-In" || rifle.rail === "Picatinny" ? PICATINNY : undefined,
       notes: railNotes(rifle),
+      url: page,
     }),
     part({
       partId: slots[CAT.trigger],
@@ -264,6 +297,7 @@ function rifleParts(rifle: FactoryRifle): Part[] {
       model: rifle.trigger,
       weightOz: /2-stage|ssa-e|flat/i.test(rifle.trigger) ? 3.1 : 2.4,
       price: /ssa-e|elite 452|nickel/i.test(rifle.trigger) ? 189 : 45,
+      url: productUrl(rifle.trigger, page),
     }),
     part({
       partId: slots[CAT.grip],
@@ -272,6 +306,7 @@ function rifleParts(rifle: FactoryRifle): Part[] {
       model: rifle.grip,
       weightOz: 2.5,
       price: 22,
+      url: page,
     }),
     part({
       partId: slots[CAT.stock],
@@ -283,6 +318,7 @@ function rifleParts(rifle: FactoryRifle): Part[] {
       bufferSystem: "Carbine",
       tubeType: "Mil-Spec",
       notes: /brace/i.test(rifle.stock) ? "Pistol brace for the factory SBR/Pistol configuration" : "Mil-Spec carbine stock",
+      url: page,
     }),
   ]
 
@@ -297,6 +333,22 @@ function rifleParts(rifle: FactoryRifle): Part[] {
         price: 49,
         threadPitch: "1/2x28",
         notes: rifle.muzzle,
+        url: productUrl(rifle.muzzle, page),
+      }),
+    )
+  }
+
+  if (rifle.lpk) {
+    parts.push(
+      part({
+        partId: slots[CAT.lpk],
+        category: CAT.lpk,
+        brand: rifle.brand,
+        model: rifle.lpk,
+        weightOz: 4.1,
+        price: 89,
+        notes: "Factory lower parts kit included with this rifle",
+        url: productUrl(rifle.lpk, page),
       }),
     )
   }
@@ -310,6 +362,7 @@ function rifleParts(rifle: FactoryRifle): Part[] {
         model: rifle.bcg,
         weightOz: 11.6,
         price: 149,
+        url: page,
       }),
     )
   }
@@ -322,7 +375,8 @@ function rifleParts(rifle: FactoryRifle): Part[] {
         brand: rifle.brand,
         model: rifle.charging,
         weightOz: 1.6,
-        price: 55,
+        price: /grip-n-rip/i.test(rifle.charging) ? 125 : 55,
+        url: productUrl(rifle.charging, page),
       }),
     )
   }
@@ -336,6 +390,7 @@ function rifleParts(rifle: FactoryRifle): Part[] {
         model: rifle.sights,
         weightOz: 1.5,
         price: 49,
+        url: page,
       }),
     )
   }
@@ -343,4 +398,6 @@ function rifleParts(rifle: FactoryRifle): Part[] {
   return parts
 }
 
-export const FACTORY_PARTS: Part[] = [...sharedParts(), ...PRESET_RIFLES.flatMap(rifleParts)]
+export const FACTORY_PARTS: Part[] = [...sharedParts(), ...PRESET_RIFLES.flatMap(rifleParts)].filter(
+  (item, index, all) => all.findIndex((other) => other.part_id === item.part_id) === index,
+)

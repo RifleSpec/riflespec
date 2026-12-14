@@ -43,6 +43,8 @@ export interface Part {
 export interface SlotSelection {
   partId: string
   owned: boolean
+  /** Marked bought from checkout. Stays in the cart and is not the same as Owned. */
+  bought?: boolean
 }
 
 export type Build = Partial<Record<string, SlotSelection>>

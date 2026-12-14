@@ -8,9 +8,8 @@ import { GuideModal } from "./components/GuideModal"
 import { SummaryBar } from "./components/SummaryBar"
 import { PRESET_RIFLES, slotsFor, type FactoryRifle } from "./data/presetRifles"
 import { ALL_CATEGORIES, CAT } from "./categories"
-import { generateBudgetBuild } from "./budget"
 import { evaluate, toLoadout } from "./compatibility"
-import { applySelections, decodeBuild, encodeBuild, formatBuildList } from "./share"
+import { applySelections, decodeBuild, encodeBuild } from "./share"
 import { fetchParts } from "./supabase"
 import type { Build, Evaluation, Part } from "./types"
 
@@ -172,8 +171,9 @@ export default function App() {
           (order.get(a.category) ?? 999) - (order.get(b.category) ?? 999) || a.category.localeCompare(b.category),
       )
   }, [loadout])
-  const toBuy = selectedItems.filter((item) => !item.owned)
-  const ownedItems = selectedItems.filter((item) => item.owned)
+  const toBuy = selectedItems
+    .filter((item) => !item.owned)
+    .map((item) => ({ ...item, bought: build[item.category]?.bought === true }))
 
   const publishShare = useRef(false)
 
@@ -197,12 +197,12 @@ export default function App() {
     if (next !== current) window.history.replaceState(null, "", next)
   }, [build, hydrated])
 
-  function setOwned(category: string, owned: boolean, publish = false) {
+  function setBought(category: string, bought: boolean) {
     commit((current) => {
       const slot = current[category]
-      if (!slot || slot.owned === owned) return current
-      return { ...current, [category]: { ...slot, owned } }
-    }, publish)
+      if (!slot || slot.owned || slot.bought === bought) return current
+      return { ...current, [category]: { ...slot, bought } }
+    })
   }
 
   async function share() {
@@ -215,19 +215,6 @@ export default function App() {
     window.history.replaceState(null, "", href)
     const copied = await copyText(href)
     setToast(copied ? "Build link copied" : "Build link is ready to copy")
-  }
-
-  async function copyList() {
-    const copied = await copyText(formatBuildList(loadout, evaluation))
-    setToast(copied ? "Build list copied" : "Build list is ready to copy")
-  }
-
-  function budget() {
-    if (!parts) return
-    if (selectedCount && !window.confirm("Replace this build with the lowest-priced compatible parts?")) return
-    setBuild(generateBudgetBuild(parts))
-    stripShareParam()
-    setToast("Budget build ready")
   }
 
   function applyFactory(rifle: FactoryRifle, catalog: Part[]) {
@@ -271,12 +258,10 @@ export default function App() {
     <div className="min-h-screen">
       <SummaryBar
         evaluation={evaluation}
-        buyCount={toBuy.length}
+        buyCount={toBuy.filter((item) => !item.bought).length}
         disabled={!hydrated}
         onBuy={() => setBuyOpen(true)}
         onShare={() => void share()}
-        onCopy={() => void copyList()}
-        onBudget={budget}
         onClear={clear}
         onHome={() => setShowLanding(true)}
         onHelp={() => setGuideOpen(true)}
@@ -341,12 +326,13 @@ export default function App() {
             loadout={loadout}
             issues={evaluation.issues}
             onChoose={setActive}
-            onBuy={(category) => setOwned(category, true, true)}
+            onBuy={(category) => setBought(category, true)}
             onToggleOwned={(category) =>
               commit((current) => {
                 const slot = current[category]
                 if (!slot) return current
-                return { ...current, [category]: { ...slot, owned: !slot.owned } }
+                const owned = !slot.owned
+                return { ...current, [category]: { ...slot, owned, bought: owned ? false : slot.bought } }
               })
             }
             onRemove={(category) =>
@@ -396,6 +382,7 @@ export default function App() {
                 [part.category]: {
                   partId: part.part_id,
                   owned: previous?.partId === part.part_id ? previous.owned : false,
+                  bought: previous?.partId === part.part_id ? previous.bought : false,
                 },
               }
               if (part.category === CAT.suppressor && part.hubCompatible === false) delete next[CAT.suppressorMount]
@@ -409,10 +396,14 @@ export default function App() {
       {buyOpen && (
         <BuyDrawer
           toBuy={toBuy}
-          owned={ownedItems}
-          total={evaluation.price}
-          onBuy={(item) => setOwned(item.category, true, true)}
-          onUndo={(item) => setOwned(item.category, false)}
+          onToggleBought={(item) => setBought(item.category, !item.bought)}
+          onRemove={(item) =>
+            commit((current) => {
+              const next = { ...current }
+              delete next[item.category]
+              return next
+            })
+          }
           onClose={() => setBuyOpen(false)}
         />
       )}

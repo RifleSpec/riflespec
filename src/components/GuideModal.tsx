@@ -67,12 +67,10 @@ export function GuideModal({ onClose }: { onClose: () => void }) {
           <section>
             <h3 className="text-xs font-semibold uppercase tracking-[0.16em] text-emerald-300">4. Tools along the top</h3>
             <p className="mt-2">
-              Need Help? opens this guide without clearing the build. Budget Build fills each slot with the cheapest
-              part that does not create a fitment error, and it skips factory-only components. Percent-off badges
-              compare a street price with MSRP. Part photos open in a click-to-zoom lightbox. Share Build copies a
-              link to the current selection. Buy Build opens each retailer in a new tab and moves that part to Owned
-              once you have sent it. RifleSpec does not sell the firearm or the parts. Age checks and local laws are
-              handled by the retailer at checkout.
+              Need Help? opens this guide without clearing the build. Percent-off badges compare a street price with
+              MSRP. Part photos open in a click-to-zoom lightbox. Share Build copies a link to the current selection.
+              Buy Build opens each retailer in a new tab and keeps that part in the list as Bought. RifleSpec does not
+              sell the firearm or the parts. Age checks and local laws are handled by the retailer at checkout.
             </p>
           </section>
         </div>

@@ -6,21 +6,22 @@ import type { Part } from "../types"
 export interface CartItem {
   category: string
   part: Part
+  bought: boolean
+}
+
+function lineTotal(items: CartItem[]) {
+  return items.reduce((sum, item) => sum + (item.part.lowest_price ?? 0), 0)
 }
 
 export function BuyDrawer({
   toBuy,
-  owned,
-  total,
-  onBuy,
-  onUndo,
+  onToggleBought,
+  onRemove,
   onClose,
 }: {
   toBuy: CartItem[]
-  owned: CartItem[]
-  total: number
-  onBuy: (item: CartItem) => void
-  onUndo: (item: CartItem) => void
+  onToggleBought: (item: CartItem) => void
+  onRemove: (item: CartItem) => void
   onClose: () => void
 }) {
   useEffect(() => {
@@ -35,6 +36,10 @@ export function BuyDrawer({
       window.removeEventListener("keydown", onKey)
     }
   }, [onClose])
+
+  const rows = [...toBuy.filter((item) => !item.bought), ...toBuy.filter((item) => item.bought)]
+  const remaining = rows.filter((item) => !item.bought)
+  const bought = rows.filter((item) => item.bought)
 
   return (
     <div className="fixed inset-0 z-50 flex justify-end bg-[#02060f]/70" onClick={onClose}>
@@ -64,7 +69,7 @@ export function BuyDrawer({
 
         <div className="flex-1 space-y-6 overflow-y-auto px-4 py-4">
           <section className="space-y-3">
-            <h3 className="text-[10px] font-semibold uppercase tracking-[0.18em] text-mute">To Buy ({toBuy.length})</h3>
+            <h3 className="text-[10px] font-semibold uppercase tracking-[0.18em] text-mute">To Buy ({rows.length})</h3>
             <p className="text-xs leading-relaxed text-slate-400">
               Retailer age verification (18+ / 21+ as applicable) and local compliance rules apply at checkout.
             </p>
@@ -74,21 +79,31 @@ export function BuyDrawer({
               their respective owners. For informational and compatibility-planning purposes only — not legal advice,
               compliance verification, or FFL advice.
             </p>
-            {toBuy.length === 0 && (
+            {rows.length === 0 && (
               <p className="rounded-md border border-dashed border-line px-4 py-6 text-center text-sm text-mute">
-                Nothing left to buy.
+                No new parts to purchase — all current components are marked Owned.
               </p>
             )}
-            {toBuy.map((item) => (
-              <CartCard key={item.part.part_id} item={item}>
-                {item.part.retailer_url ? (
+            {rows.map((item) => (
+              <CartCard key={item.part.part_id} item={item} bought={item.bought} onRemove={() => onRemove(item)}>
+                {item.bought ? (
+                  <button
+                    type="button"
+                    aria-pressed="true"
+                    onClick={() => onToggleBought(item)}
+                    className="inline-flex shrink-0 items-center gap-1 rounded-full border border-emerald-400/50 bg-emerald-500/15 px-2.5 py-1 text-xs font-semibold text-emerald-300"
+                  >
+                    <Check className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
+                    Bought
+                  </button>
+                ) : item.part.retailer_url ? (
                   <button
                     type="button"
                     onClick={() => {
                       if (item.part.retailer_url) {
                         window.open(item.part.retailer_url, "_blank", "noopener,noreferrer")
                       }
-                      onBuy(item)
+                      onToggleBought(item)
                     }}
                     className="inline-flex shrink-0 items-center gap-1 rounded-md border border-cyan-500/40 bg-cyan-500/10 px-2.5 py-1 text-xs font-semibold text-cyan-300 transition hover:bg-cyan-500/20 hover:text-white"
                   >
@@ -96,47 +111,32 @@ export function BuyDrawer({
                     <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                   </button>
                 ) : (
-                  <span className="rounded-md border border-line px-2.5 py-1 text-xs text-mute">No link</span>
+                  <button
+                    type="button"
+                    onClick={() => onToggleBought(item)}
+                    className="inline-flex shrink-0 items-center gap-1 rounded-md border border-line px-2.5 py-1 text-xs text-mute hover:text-white"
+                  >
+                    Mark bought
+                  </button>
                 )}
-              </CartCard>
-            ))}
-          </section>
-
-          <section className="space-y-3">
-            <h3 className="text-[10px] font-semibold uppercase tracking-[0.18em] text-emerald-300">
-              Purchased / Owned ({owned.length})
-            </h3>
-            {owned.length === 0 && (
-              <p className="rounded-md border border-dashed border-line px-4 py-6 text-center text-sm text-mute">
-                Parts you buy, or mark owned, land here.
-              </p>
-            )}
-            {owned.map((item) => (
-              <CartCard key={item.part.part_id} item={item}>
-                <span className="inline-flex items-center gap-1 rounded-full border border-emerald-400/50 bg-emerald-500/15 px-2.5 py-1 text-xs font-semibold text-emerald-300">
-                  <Check className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
-                  Bought
-                </span>
-                <button
-                  type="button"
-                  onClick={() => onUndo(item)}
-                  className="text-xs font-medium text-steel underline-offset-2 hover:text-white hover:underline"
-                >
-                  Undo
-                </button>
               </CartCard>
             ))}
           </section>
         </div>
 
         <div className="border-t border-line px-4 py-4">
-          <div className="flex items-baseline justify-between gap-3">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-mute">To buy</p>
-            <p className="nums font-mono text-lg text-flare">{formatMoney(total)}</p>
+          <div className="space-y-1.5">
+            <div className="flex items-baseline justify-between gap-3">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-mute">Remaining to Buy</p>
+              <p className="nums font-mono text-lg text-flare">{formatMoney(lineTotal(remaining))}</p>
+            </div>
+            <div className="flex items-baseline justify-between gap-3">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-emerald-300">Bought Total</p>
+              <p className="nums font-mono text-sm text-emerald-200">{formatMoney(lineTotal(bought))}</p>
+            </div>
           </div>
           <p className="mt-2 text-xs leading-relaxed text-mute">
-            Buy opens the retailer in a new tab and marks the part owned. Undo puts it back if you did not check out.
-            RifleSpec does not take payment.
+            Buy opens the retailer in a new tab and marks the line Bought. It stays in this list. RifleSpec does not take payment.
           </p>
         </div>
       </div>
@@ -144,18 +144,38 @@ export function BuyDrawer({
   )
 }
 
-function CartCard({ item, children }: { item: CartItem; children: ReactNode }) {
+function CartCard({
+  item,
+  bought,
+  onRemove,
+  children,
+}: {
+  item: CartItem
+  bought: boolean
+  onRemove: () => void
+  children: ReactNode
+}) {
   return (
-    <article className="rounded-lg border border-line bg-bg p-3">
+    <article className={bought ? "rounded-lg border border-line bg-bg p-3 opacity-75" : "rounded-lg border border-line bg-bg p-3"}>
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-mute">{item.category}</p>
           <p className="mt-1 text-[11px] uppercase tracking-[0.14em] text-cyan">{item.part.brand}</p>
           <h3 className="text-sm font-medium text-white">{item.part.model}</h3>
         </div>
-        <p className="nums shrink-0 font-mono text-sm text-white">
-          {item.part.lowest_price == null ? "—" : formatMoney(item.part.lowest_price)}
-        </p>
+        <div className="flex shrink-0 items-start gap-2">
+          <p className="nums font-mono text-sm text-white">
+            {item.part.lowest_price == null ? "—" : formatMoney(item.part.lowest_price)}
+          </p>
+          <button
+            type="button"
+            aria-label={`Remove ${item.part.model}`}
+            onClick={onRemove}
+            className="grid h-7 w-7 place-items-center rounded-md border border-line text-mute hover:border-bad hover:text-bad"
+          >
+            ×
+          </button>
+        </div>
       </div>
       <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
         <p className="truncate text-xs text-mute">{item.part.retailer_name ?? "Retailer"}</p>

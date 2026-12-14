@@ -1,7 +1,7 @@
 import { Check, ExternalLink } from "lucide-react"
-import { useEffect, useState, type CSSProperties } from "react"
+import { useEffect, useRef, useState, type CSSProperties } from "react"
 import { ALL_CATEGORIES, CAT, CORE_GROUPS, SECTIONS, extraCategories } from "../categories"
-import { hiddenCategories, isDirectThreadSuppressor, muzzleFitsSuppressor } from "../compatibility"
+import { hiddenCategories, isCompleteLower, isDirectThreadSuppressor, muzzleFitsSuppressor } from "../compatibility"
 import { isQdMountSystem } from "../data/parts"
 import { PartThumb } from "./PartThumb"
 import { RifleDiagram, ZONES } from "./RifleDiagram"
@@ -43,19 +43,28 @@ const SUBGROUPS: Record<string, { id: string; title: string; categories: string[
 
 function SuppressorShortcut({ onClick }: { onClick: () => void }) {
   return (
-    <p className="text-center text-xs text-slate-400">
-      Looking for a suppressor?{" "}
+    <p className="text-center text-xs">
       <button type="button" onClick={onClick} className="font-semibold text-sky-300 transition hover:text-sky-200">
-        Optics & Suppressors →
+        Suppressors →
       </button>
     </p>
   )
+}
+
+function statusPill(tone: "error" | "warning" | "ok" | "idle") {
+  if (tone === "error") return "border-red-400/70 bg-red-500/15 text-red-200"
+  if (tone === "warning") return "border-amber-400/70 bg-amber-500/15 text-amber-200"
+  if (tone === "ok") return "border-emerald-400/70 bg-emerald-500/15 text-emerald-200"
+  return "border-sky-400/40 bg-sky-500/10 text-sky-200"
 }
 
 function SlotRow({
   category,
   loadout,
   issues,
+  collapsed,
+  includedUpgrade,
+  onToggle,
   onChoose,
   onBuy,
   onToggleOwned,
@@ -66,6 +75,9 @@ function SlotRow({
   category: string
   loadout: Loadout
   issues: Issue[]
+  collapsed: boolean
+  includedUpgrade: boolean
+  onToggle: () => void
   onChoose: (category: string) => void
   onBuy: (category: string) => void
   onToggleOwned: (category: string) => void
@@ -76,10 +88,40 @@ function SlotRow({
   const selection = loadout[category]
   const slotIssues = issues.filter((issue) => issue.slots.includes(category) && issue.id !== "nfa-can")
   const tone = selection ? slotTone(slotIssues) : "idle"
+  const factoryInstalled = !!selection?.part.isOemStock && tone !== "error" && tone !== "warning"
   const dot =
     tone === "error" ? "bg-red-400" : tone === "warning" ? "bg-amber-400" : selection ? "bg-sky-400" : "bg-slate-600"
   const sidebarAccent =
     tone === "error" ? "border-l-red-400" : tone === "warning" ? "border-l-amber-400" : selection ? "border-l-sky-400" : "border-l-transparent"
+
+  const summary = (
+    <div className="flex items-center gap-2 bg-slate-950/55 px-3 py-2">
+      <button type="button" onClick={onToggle} className="flex min-w-0 flex-1 items-center gap-2 text-left" aria-expanded={!collapsed}>
+        <Chevron open={!collapsed} />
+        <span className="shrink-0 text-[11px] font-bold tracking-wider text-slate-200 uppercase">{category}</span>
+        {selection && <span className="min-w-0 truncate text-sm text-white">{selection.part.model}</span>}
+        <span className={cx("shrink-0 rounded-full border px-2 py-0.5 text-[10px] font-semibold", factoryInstalled ? "border-teal-400/70 bg-teal-500/15 text-teal-200" : statusPill(tone))}>
+          {tone === "error" ? "Conflict" : tone === "warning" ? "Warning" : factoryInstalled ? "Factory" : selection ? "Compatible" : "Empty"}
+        </span>
+      </button>
+      {selection && (
+        <button
+          type="button"
+          aria-label={`Remove ${category}`}
+          onClick={() => onRemove(category)}
+          className="grid h-7 w-7 shrink-0 place-items-center rounded-md border border-line text-mute hover:border-bad hover:text-bad"
+        >
+          ×
+        </button>
+      )}
+    </div>
+  )
+
+  const upgradeNote = includedUpgrade ? (
+    <p className="border-t border-emerald-500/20 bg-emerald-500/10 px-4 py-1.5 text-[11px] font-medium text-emerald-200">
+      Included with Complete Lower — Optional Upgrade
+    </p>
+  ) : null
 
   const sidebar = (
     <div
@@ -93,9 +135,21 @@ function SlotRow({
     </div>
   )
 
+  if (collapsed) {
+    return (
+      <div data-slot={category}>
+        {summary}
+        {upgradeNote}
+      </div>
+    )
+  }
+
   if (!selection) {
     return (
-      <div className="grid grid-cols-1 sm:grid-cols-[220px_minmax(0,1fr)]" data-slot={category}>
+      <div data-slot={category}>
+        {summary}
+        {upgradeNote}
+        <div className="grid grid-cols-1 sm:grid-cols-[220px_minmax(0,1fr)]">
         {sidebar}
         <div className="flex flex-col items-center justify-center gap-3 px-4 py-4">
           <button
@@ -107,6 +161,7 @@ function SlotRow({
             Choose {category}
           </button>
           {category === CAT.muzzle && <SuppressorShortcut onClick={onBrowseOptics} />}
+        </div>
         </div>
       </div>
     )
@@ -122,7 +177,10 @@ function SlotRow({
     (!muzzle || !muzzleFitsSuppressor(muzzle, selection.part, mount))
 
   return (
-    <div className="grid grid-cols-1 bg-slate-800/40 sm:grid-cols-[220px_minmax(0,1fr)]" data-slot={category}>
+    <div data-slot={category}>
+      {summary}
+      {upgradeNote}
+      <div className="grid grid-cols-1 bg-slate-800/40 sm:grid-cols-[220px_minmax(0,1fr)]">
       {sidebar}
       <div className="min-w-0 px-4 py-3">
         <div className="flex min-w-0 flex-col gap-3 md:flex-row md:items-center md:justify-between">
@@ -133,6 +191,11 @@ function SlotRow({
                 <p className="text-[11px] uppercase tracking-[0.14em] text-cyan">{selection.part.brand}</p>
                 <p className="text-sm font-medium text-white">
                   {selection.part.model}
+                  {includedUpgrade && (
+                    <span className="ml-2 align-middle rounded-full border border-emerald-400/40 bg-emerald-500/10 px-1.5 py-0.5 text-[10px] font-semibold tracking-normal text-emerald-300 normal-case">
+                      Included with Complete Lower — Optional Upgrade
+                    </span>
+                  )}
                   {selection.owned && selection.part.isOemStock && (
                     <span className="ml-2 align-middle rounded-full border border-emerald-400/40 bg-emerald-500/10 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-emerald-300">
                       Factory
@@ -245,6 +308,7 @@ function SlotRow({
           </div>
         )}
       </div>
+      </div>
     </div>
   )
 }
@@ -278,8 +342,44 @@ export function BuildSheet({
     "gear-cleaning": true,
     other: true,
   })
+  const [collapsed, setCollapsed] = useState<Record<string, boolean>>({})
   const [pulse, setPulse] = useState<{ token: number; scroll: string; cards: readonly string[] } | null>(null)
   const hidden = hiddenCategories(loadout)
+  const previousFactory = useRef("")
+  const factoryKey = Object.values(loadout)
+    .flatMap((slot) => (slot?.owned && slot.part.isOemStock ? [slot.part.part_id] : []))
+    .sort()
+    .join(",")
+
+  useEffect(() => {
+    const previous = previousFactory.current ? previousFactory.current.split(",") : []
+    previousFactory.current = factoryKey
+    const currentIds = factoryKey ? factoryKey.split(",") : []
+    const removedOnly = currentIds.length > 0 && currentIds.every((id) => previous.includes(id))
+    if (currentIds.length < 4 || removedOnly) return
+    setCollapsed((state) => {
+      const next = { ...state }
+      for (const [category, slot] of Object.entries(loadout)) {
+        next[category] = !!(slot?.owned && slot.part.isOemStock)
+      }
+      return next
+    })
+    setOpen({ core: true, optics: true, gear: true, "gear-cleaning": true, other: true })
+  }, [factoryKey, loadout])
+
+  useEffect(() => {
+    setCollapsed((state) => {
+      let changed = false
+      const next = { ...state }
+      for (const category of Object.keys(state)) {
+        if (!loadout[category] && state[category]) {
+          next[category] = false
+          changed = true
+        }
+      }
+      return changed ? next : state
+    })
+  }, [loadout])
 
   useEffect(() => {
     if (!pulse) return
@@ -297,6 +397,16 @@ export function BuildSheet({
     const zone = ZONES.find((item) => item.id === zoneId)
     if (!zone) return
     setOpen((current) => ({ ...current, [zone.section]: true }))
+    setCollapsed((state) => {
+      const next = { ...state }
+      const defined: { id: string; categories: string[] }[] =
+        zone.section === "core" ? CORE_GROUPS : SUBGROUPS[zone.section] ?? []
+      for (const group of defined) {
+        if (!(zone.cards as readonly string[]).includes(group.id)) continue
+        for (const category of group.categories) next[category] = false
+      }
+      return next
+    })
     setPulse({ token: Date.now(), scroll: zone.scroll, cards: zone.cards })
   }
 
@@ -371,12 +481,21 @@ export function BuildSheet({
                             {group.title}
                           </h3>
                         )}
-                        {group.categories.map((category) => (
+                        {group.categories.map((category) => {
+                          const lower = loadout[CAT.lower]?.part
+                          const completeLower = !!lower && isCompleteLower(lower)
+                          return (
                           <SlotRow
                             key={category}
                             category={category}
                             loadout={loadout}
                             issues={issues}
+                            collapsed={collapsed[category] === true}
+                            includedUpgrade={completeLower && (category === CAT.trigger || category === CAT.lpk || category === CAT.lower)}
+                            onToggle={() => {
+                              setOpen((current) => ({ ...current, [section.id]: true }))
+                              setCollapsed((state) => ({ ...state, [category]: !state[category] }))
+                            }}
                             onChoose={onChoose}
                             onBuy={onBuy}
                             onToggleOwned={onToggleOwned}
@@ -387,7 +506,8 @@ export function BuildSheet({
                               onChoose(CAT.muzzle)
                             }}
                           />
-                        ))}
+                          )
+                        })}
                       </div>
                     </div>
                   )
