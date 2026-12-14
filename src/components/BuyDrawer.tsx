@@ -2,6 +2,7 @@ import { Check, ExternalLink } from "lucide-react"
 import { useEffect, type ReactNode } from "react"
 import { formatMoney } from "../format"
 import type { Part } from "../types"
+import { buildAffiliateUrl, partBuyUrl, partStreetPrice, percentOffMsrp, visibleMsrp } from "../utils/links"
 
 export interface CartItem {
   category: string
@@ -10,7 +11,7 @@ export interface CartItem {
 }
 
 function lineTotal(items: CartItem[]) {
-  return items.reduce((sum, item) => sum + (item.part.lowest_price ?? 0), 0)
+  return items.reduce((sum, item) => sum + (partStreetPrice(item.part) ?? 0), 0)
 }
 
 export function BuyDrawer({
@@ -96,12 +97,13 @@ export function BuyDrawer({
                     <Check className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
                     Bought
                   </button>
-                ) : item.part.retailer_url ? (
+                ) : partBuyUrl(item.part) ? (
                   <button
                     type="button"
                     onClick={() => {
-                      if (item.part.retailer_url) {
-                        window.open(item.part.retailer_url, "_blank", "noopener,noreferrer")
+                      const buyUrl = partBuyUrl(item.part)
+                      if (buyUrl) {
+                        window.open(buildAffiliateUrl(buyUrl), "_blank", "noopener,noreferrer")
                       }
                       onToggleBought(item)
                     }}
@@ -162,11 +164,22 @@ function CartCard({
           <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-mute">{item.category}</p>
           <p className="mt-1 text-[11px] uppercase tracking-[0.14em] text-cyan">{item.part.brand}</p>
           <h3 className="text-sm font-medium text-white">{item.part.model}</h3>
+          {item.part.priceUpdatedAt && item.part.bestRetailer && (
+            <p className="mt-1 text-[11px] text-mute">Updated daily • Best price via {item.part.bestRetailer}</p>
+          )}
         </div>
         <div className="flex shrink-0 items-start gap-2">
-          <p className="nums font-mono text-sm text-white">
-            {item.part.lowest_price == null ? "—" : formatMoney(item.part.lowest_price)}
-          </p>
+          <div className="text-right">
+            <p className="nums font-mono text-sm text-white">
+              {partStreetPrice(item.part) == null ? "—" : formatMoney(partStreetPrice(item.part) ?? 0)}
+            </p>
+            {percentOffMsrp(item.part) != null && (
+              <p className="text-[11px] font-semibold text-emerald-300">{percentOffMsrp(item.part)}% off MSRP</p>
+            )}
+            {visibleMsrp(item.part) != null && (
+              <p className="nums font-mono text-[11px] text-mute line-through">MSRP {formatMoney(visibleMsrp(item.part) ?? 0)}</p>
+            )}
+          </div>
           <button
             type="button"
             aria-label={`Remove ${item.part.model}`}
@@ -178,7 +191,7 @@ function CartCard({
         </div>
       </div>
       <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
-        <p className="truncate text-xs text-mute">{item.part.retailer_name ?? "Retailer"}</p>
+        <p className="truncate text-xs text-mute">{item.part.bestRetailer ?? item.part.retailer_name ?? "Retailer"}</p>
         <div className="flex items-center gap-2">{children}</div>
       </div>
     </article>

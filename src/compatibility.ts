@@ -414,8 +414,8 @@ export function evaluate(loadout: Loadout): Evaluation {
     weightOz += partWeightOz(selection.part)
     if (selection.owned) ownedCount += 1
     else {
-      price += selection.part.lowest_price ?? 0
-      msrp += selection.part.msrp ?? selection.part.lowest_price ?? 0
+      price += selection.part.price ?? selection.part.lowest_price ?? 0
+      msrp += selection.part.msrp ?? selection.part.price ?? selection.part.lowest_price ?? 0
     }
   }
 

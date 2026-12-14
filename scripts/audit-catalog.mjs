@@ -10,6 +10,7 @@
 import { readFile, readdir, stat } from "node:fs/promises"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
+import { inspectProductPage } from "./catalog-pages.mjs"
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
 const SUPABASE_URL = "https://wqaeedcaryihtnlyeezg.supabase.co"
@@ -17,10 +18,6 @@ const SUPABASE_KEY = "sb_publishable_8A6dTVmKxDAU65Xi5wbN1A_nFLHO02f"
 const headers = {
   apikey: SUPABASE_KEY,
   Authorization: `Bearer ${SUPABASE_KEY}`,
-}
-const browserHeaders = {
-  "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36",
-  Accept: "text/html,application/xhtml+xml",
 }
 
 const GAS = new Set(["pistol", "carbine", "mid-length", "midlength", "rifle"])
@@ -245,34 +242,13 @@ async function checkLink(part) {
   const replacement = retailerUrls.get(part.part_id)
   const url = replacement || part.retailer_url
   const replaced = Boolean(replacement)
-  if (!url) return { id: part.part_id, state: "dead", status: "missing", url: "", replaced }
-  try {
-    let result = await request(url, "HEAD")
-    if (result.status === 405 || result.status === 403 || result.status === 501) result = await request(url, "GET")
-    const finalPath = new URL(result.finalUrl || url).pathname
-    const home = finalPath === "/" || finalPath === ""
-    if ([404, 410].includes(result.status) || result.status >= 500 || home) {
-      return { id: part.part_id, state: "dead", status: home ? "homepage" : result.status, url, replaced }
-    }
-    if (result.status === 401 || result.status === 403 || result.status === 429) {
-      return { id: part.part_id, state: "blocked", status: result.status, url, replaced }
-    }
-    if (result.status >= 200 && result.status < 400) return { id: part.part_id, state: "ok", status: result.status, url, replaced }
-    return { id: part.part_id, state: "dead", status: result.status, url, replaced }
-  } catch {
-    return { id: part.part_id, state: "dead", status: "network", url, replaced }
-  }
-}
-
-async function request(url, method) {
-  const response = await fetch(url, {
-    method,
-    headers: browserHeaders,
-    redirect: "follow",
-    signal: AbortSignal.timeout(12000),
-  })
-  await response.body?.cancel().catch(() => {})
-  return { status: response.status, finalUrl: response.url }
+  const page = await inspectProductPage(
+    { id: part.part_id, brand: part.brand ?? "", model: part.model ?? "", url },
+    url,
+  )
+  if (page.ok) return { id: part.part_id, state: "ok", status: page.status, url: page.url, replaced }
+  if (page.reason === "blocked") return { id: part.part_id, state: "blocked", status: page.status, url, replaced }
+  return { id: part.part_id, state: "dead", status: page.reason || page.status, url, replaced }
 }
 
 async function mapPool(items, limit, worker) {

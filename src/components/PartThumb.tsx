@@ -7,7 +7,7 @@ const BOX = "h-12 w-12 shrink-0 rounded-lg border border-slate-800 bg-slate-950/
 export function PartThumb({ part }: { part: Part }) {
   const [stage, setStage] = useState<"photo" | "placeholder" | "glyph">("photo")
   const placeholder = placeholderForCategory(part.category)
-  const src = stage === "photo" ? getPartImageSrc(part) : placeholder
+  const src = stage === "photo" ? getPartImageSrc(part) : stage === "placeholder" ? getPartImageSrc(part, true) : placeholder
 
   if (stage === "glyph") {
     return (
@@ -26,7 +26,7 @@ export function PartThumb({ part }: { part: Part }) {
       alt=""
       loading="lazy"
       className={BOX}
-      onError={() => setStage(src === placeholder ? "glyph" : "placeholder")}
+      onError={() => setStage(stage === "photo" && part.photoVerified ? "placeholder" : "glyph")}
     />
   )
 }

@@ -43,7 +43,7 @@ export function generateBudgetBuild(parts: Part[]): Build {
     byCategory.set(part.category, list)
   }
   for (const list of byCategory.values()) {
-    list.sort((left, right) => (left.lowest_price ?? Number.POSITIVE_INFINITY) - (right.lowest_price ?? Number.POSITIVE_INFINITY))
+    list.sort((left, right) => (left.price ?? left.lowest_price ?? Number.POSITIVE_INFINITY) - (right.price ?? right.lowest_price ?? Number.POSITIVE_INFINITY))
   }
 
   const loadout: Loadout = {}

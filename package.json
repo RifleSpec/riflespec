@@ -10,6 +10,9 @@
     "preview": "vite preview",
     "test": "vitest run",
     "fetch-images": "node scripts/fetch-part-images.mjs",
+    "verify-links": "node scripts/verify-links.mjs",
+    "sync-catalog": "node scripts/sync-catalog.mjs",
+    "daily-prices": "node scripts/update-daily-prices.mjs",
     "audit": "node scripts/audit-catalog.mjs"
   },
   "dependencies": {

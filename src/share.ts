@@ -1,6 +1,7 @@
 import { ALL_CATEGORIES, SECTIONS } from "./categories"
 import { formatMoney, formatOz, formatWeightPair, inlineSpecs, partWeightOz } from "./format"
 import type { Build, Evaluation, Loadout, SlotSelection } from "./types"
+import { buildAffiliateUrl, partBuyUrl } from "./utils/links"
 
 const STATUS_LABEL = {
   compatible: "Compatible",
@@ -78,13 +79,11 @@ export function formatBuildList(loadout: Loadout, evaluation: Evaluation): strin
       const selection = loadout[category]
       if (!selection) return []
       const specs = inlineSpecs(selection.part)
-      const price = selection.owned
-        ? "Owned"
-        : selection.part.lowest_price == null
-          ? "No price"
-          : formatMoney(selection.part.lowest_price)
-      const retailer = selection.part.retailer_url
-        ? `[${selection.part.retailer_name ?? "Retailer"}](${selection.part.retailer_url})`
+      const street = selection.part.price ?? selection.part.lowest_price
+      const price = selection.owned ? "Owned" : street == null ? "No price" : formatMoney(street)
+      const buyUrl = buildAffiliateUrl(partBuyUrl(selection.part))
+      const retailer = buyUrl
+        ? `[${selection.part.bestRetailer ?? selection.part.retailer_name ?? "Retailer"}](${buyUrl})`
         : selection.part.retailer_name
       const bits = [
         `**${category}:** ${selection.part.brand} ${selection.part.model}`,

@@ -1,3 +1,8 @@
+export interface RetailerLink {
+  retailer: string
+  url: string
+}
+
 export interface Part {
   part_id: string
   category: string
@@ -32,11 +37,22 @@ export interface Part {
   retailer_name: string | null
   retailer_url: string | null
   price_updated_at: string | null
+  /** Verified product pages used for the daily price check. */
+  retailerUrls?: RetailerLink[]
+  /** Lowest verified in-stock price. Falls back to lowest_price before the first daily run. */
+  price?: number | null
+  bestRetailer?: string | null
+  /** Direct product URL for the current lowest price. */
+  buyUrl?: string | null
+  inStock?: boolean | null
+  priceUpdatedAt?: string | null
   rating: number | null
   review_count: number | null
   image_url: string | null
   /** Optional photo. image_url remains the catalog column when both are set. */
   image?: string | null
+  /** True only after the vision check accepts a single studio cutout. */
+  photoVerified?: boolean
   notes: string | null
 }
 

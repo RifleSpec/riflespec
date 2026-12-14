@@ -5,6 +5,7 @@ import { PartThumb } from "./PartThumb"
 import { cx } from "../cx"
 import { formatMoney, formatOz, inlineSpecs, partWeightOz } from "../format"
 import type { Loadout, Part } from "../types"
+import { buildAffiliateUrl, partBuyUrl, partStreetPrice, percentOffMsrp, visibleMsrp } from "../utils/links"
 
 type SortKey = "price-asc" | "price-desc" | "weight-asc" | "weight-desc" | "rating-desc" | "brand-asc"
 
@@ -350,10 +351,13 @@ export function PartDrawer({
                       </div>
                       <div className="text-right">
                         <p className="nums font-mono text-base text-white">
-                          {part.lowest_price == null ? "—" : formatMoney(part.lowest_price)}
+                          {partStreetPrice(part) == null ? "—" : formatMoney(partStreetPrice(part) ?? 0)}
                         </p>
-                        {part.msrp != null && (
-                          <p className="nums font-mono text-[11px] text-mute">MSRP {formatMoney(part.msrp)}</p>
+                        {percentOffMsrp(part) != null && (
+                          <p className="text-[11px] font-semibold text-emerald-300">{percentOffMsrp(part)}% off MSRP</p>
+                        )}
+                        {visibleMsrp(part) != null && (
+                          <p className="nums font-mono text-[11px] text-mute line-through">MSRP {formatMoney(visibleMsrp(part) ?? 0)}</p>
                         )}
                         <p className="nums font-mono text-xs text-steel">{formatOz(partWeightOz(part))} oz</p>
                       </div>
@@ -376,14 +380,16 @@ export function PartDrawer({
                             {part.rating.toFixed(1)} · {part.review_count ?? 0} reviews
                           </span>
                         )}
-                        {part.retailer_url ? (
-                          <a href={part.retailer_url} target="_blank" rel="noreferrer" className="text-cyan hover:text-flare">
-                            {part.retailer_name ?? "Retailer"}
+                        {partBuyUrl(part) ? (
+                          <a href={buildAffiliateUrl(partBuyUrl(part))} target="_blank" rel="noreferrer" className="text-cyan hover:text-flare">
+                            {part.bestRetailer ?? part.retailer_name ?? "Retailer"}
                           </a>
                         ) : (
-                          part.retailer_name
+                          part.bestRetailer ?? part.retailer_name
                         )}
-                        {part.price_updated_at && <span className="ml-2">Updated {part.price_updated_at}</span>}
+                        {part.priceUpdatedAt && part.bestRetailer && (
+                          <span className="ml-2">Updated daily • Best price via {part.bestRetailer}</span>
+                        )}
                       </div>
                       <button
                         type="button"

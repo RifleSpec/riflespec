@@ -8,6 +8,7 @@ import { RifleDiagram, ZONES } from "./RifleDiagram"
 import { cx } from "../cx"
 import { formatMoney, formatOz, inlineSpecs, partWeightOz } from "../format"
 import type { Build, Issue, Loadout, Part, Severity } from "../types"
+import { buildAffiliateUrl, partBuyUrl, partStreetPrice } from "../utils/links"
 
 function Chevron({ open }: { open: boolean }) {
   return (
@@ -222,32 +223,35 @@ function SlotRow({
                   {selection.part.rating.toFixed(1)} · {selection.part.review_count ?? 0}
                 </span>
               )}
-              {selection.part.retailer_url ? (
-                <a href={selection.part.retailer_url} target="_blank" rel="noreferrer" className="text-cyan hover:text-flare">
-                  {selection.part.retailer_name ?? "Retailer"}
+              {partBuyUrl(selection.part) ? (
+                <a href={buildAffiliateUrl(partBuyUrl(selection.part))} target="_blank" rel="noreferrer" className="text-cyan hover:text-flare">
+                  {selection.part.bestRetailer ?? selection.part.retailer_name ?? "Retailer"}
                 </a>
               ) : (
                 selection.part.retailer_name
               )}
             </p>
+            {selection.part.priceUpdatedAt && selection.part.bestRetailer && (
+              <p className="mt-1 text-[11px] text-mute">Updated daily • Best price via {selection.part.bestRetailer}</p>
+            )}
           </div>
           <div className="flex flex-wrap items-center gap-x-3 gap-y-2 md:justify-end">
             <div className="nums text-right font-mono text-sm text-steel">{formatOz(partWeightOz(selection.part))} oz</div>
             <div className="text-right">
               <div className="nums font-mono text-sm text-white">
-                {selection.owned ? "Owned" : selection.part.lowest_price == null ? "—" : formatMoney(selection.part.lowest_price)}
+                {selection.owned ? "Owned" : partStreetPrice(selection.part) == null ? "—" : formatMoney(partStreetPrice(selection.part) ?? 0)}
               </div>
-              {selection.owned && selection.part.lowest_price != null && (
-                <div className="nums font-mono text-[11px] text-mute line-through">{formatMoney(selection.part.lowest_price)}</div>
+              {selection.owned && partStreetPrice(selection.part) != null && (
+                <div className="nums font-mono text-[11px] text-mute line-through">{formatMoney(partStreetPrice(selection.part) ?? 0)}</div>
               )}
             </div>
-            {!selection.owned && selection.part.retailer_url && (
+            {!selection.owned && partBuyUrl(selection.part) && (
               <button
                 type="button"
                 onClick={() => {
-                  const url = selection.part.retailer_url
+                  const url = partBuyUrl(selection.part)
                   if (!url) return
-                  window.open(url, "_blank", "noopener,noreferrer")
+                  window.open(buildAffiliateUrl(url), "_blank", "noopener,noreferrer")
                   onBuy(category)
                 }}
                 className="inline-flex items-center gap-1 rounded-md border border-cyan-500/40 bg-cyan-500/10 px-2.5 py-1 text-xs font-semibold text-cyan-300 transition hover:bg-cyan-500/20 hover:text-white"

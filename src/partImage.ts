@@ -1,4 +1,5 @@
 import { CAT } from "./categories"
+import { studioRenderPath } from "./studioRender"
 
 const PLACEHOLDER_SLUG: Record<string, string> = {
   [CAT.lower]: "lower",
@@ -48,14 +49,22 @@ function safeImageUrl(value: string | null | undefined): string | null {
   return null
 }
 
-/** Photo URL when the part has one. Otherwise a category placeholder that cannot render as a broken image. */
+/** Verified photo, otherwise a single-part studio render. */
 export function getPartImageSrc(
-  part: { image?: string | null; image_url?: string | null; category: string },
+  part: {
+    image?: string | null
+    image_url?: string | null
+    category: string
+    brand?: string | null
+    model?: string | null
+    photoVerified?: boolean | null
+  },
   failed = false,
 ): string {
-  if (!failed) {
+  if (!failed && part.photoVerified === true) {
     const photo = safeImageUrl(part.image) ?? safeImageUrl(part.image_url)
-    if (photo) return photo
+    if (photo && !photo.includes("/parts/renders/")) return photo
   }
-  return placeholderForCategory(part.category)
+  if (part.image?.startsWith("/parts/renders/")) return part.image
+  return studioRenderPath(part)
 }
