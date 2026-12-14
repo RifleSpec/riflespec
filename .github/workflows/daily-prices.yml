@@ -2,11 +2,8 @@ name: Daily prices
 
 on:
   schedule:
-    - cron: "0 9 * * *"
-  push:
-    branches: [main]
-    paths:
-      - "src/data/**"
+    # 11:00 UTC is 6:00 AM EST
+    - cron: "0 11 * * *"
   workflow_dispatch:
 
 permissions:
@@ -14,30 +11,11 @@ permissions:
 
 jobs:
   prices:
-    if: github.event_name != 'push'
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-      - run: npm ci
-      - run: node scripts/update-daily-prices.mjs
-      - name: Commit price updates
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add src/data/offers.ts
-          git diff --staged --quiet && exit 0
-          git commit -m "Update daily part prices [skip ci]"
-          git push
-
-  photos:
-    if: github.event_name == 'push'
     runs-on: ubuntu-latest
     env:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
+      BRAVE_SEARCH_API_KEY: ${{ secrets.BRAVE_SEARCH_API_KEY }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -45,12 +23,17 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: node scripts/sync-catalog.mjs
-      - name: Commit catalog photos
+      - run: npx playwright install --with-deps chromium
+      - run: node scripts/update-daily-prices.mjs
+      - run: npm run build
+      - name: Commit price, link, and photo updates
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public/parts src/data/offers.ts src/data/parts.ts
+          if [ -z "$(git status --porcelain)" ]; then
+            exit 0
+          fi
+          git add src/data/offers.ts src/data/parts.ts public/parts
           git diff --staged --quiet && exit 0
-          git commit -m "Add photos for new catalog parts [skip ci]"
+          git commit -m "Update daily prices, retailer links, and part photos [skip ci]"
           git push

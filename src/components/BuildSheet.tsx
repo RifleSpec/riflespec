@@ -8,7 +8,7 @@ import { RifleDiagram, ZONES } from "./RifleDiagram"
 import { cx } from "../cx"
 import { formatMoney, formatOz, inlineSpecs, partWeightOz } from "../format"
 import type { Build, Issue, Loadout, Part, Severity } from "../types"
-import { buildAffiliateUrl, partBuyUrl, partStreetPrice } from "../utils/links"
+import { buildAffiliateUrl, partBuyUrl, partRetailerLabel, partStreetPrice, retailerFromUrl } from "../utils/links"
 
 function Chevron({ open }: { open: boolean }) {
   return (
@@ -225,14 +225,14 @@ function SlotRow({
               )}
               {partBuyUrl(selection.part) ? (
                 <a href={buildAffiliateUrl(partBuyUrl(selection.part))} target="_blank" rel="noreferrer" className="text-cyan hover:text-flare">
-                  {selection.part.bestRetailer ?? selection.part.retailer_name ?? "Retailer"}
+                  {retailerFromUrl(partBuyUrl(selection.part)) ? `at ${partRetailerLabel(selection.part)}` : partRetailerLabel(selection.part)}
                 </a>
               ) : (
-                selection.part.retailer_name
+                partRetailerLabel(selection.part)
               )}
             </p>
-            {selection.part.priceUpdatedAt && selection.part.bestRetailer && (
-              <p className="mt-1 text-[11px] text-mute">Updated daily • Best price via {selection.part.bestRetailer}</p>
+            {selection.part.priceUpdatedAt && retailerFromUrl(partBuyUrl(selection.part)) && (
+              <p className="mt-1 text-[11px] text-mute">Updated daily • Best price at {partRetailerLabel(selection.part)}</p>
             )}
           </div>
           <div className="flex flex-wrap items-center gap-x-3 gap-y-2 md:justify-end">

@@ -2,7 +2,7 @@ import { Check, ExternalLink } from "lucide-react"
 import { useEffect, type ReactNode } from "react"
 import { formatMoney } from "../format"
 import type { Part } from "../types"
-import { buildAffiliateUrl, partBuyUrl, partStreetPrice, percentOffMsrp, visibleMsrp } from "../utils/links"
+import { buildAffiliateUrl, partBuyUrl, partRetailerLabel, partStreetPrice, percentOffMsrp, retailerFromUrl, visibleMsrp } from "../utils/links"
 
 export interface CartItem {
   category: string
@@ -164,8 +164,8 @@ function CartCard({
           <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-mute">{item.category}</p>
           <p className="mt-1 text-[11px] uppercase tracking-[0.14em] text-cyan">{item.part.brand}</p>
           <h3 className="text-sm font-medium text-white">{item.part.model}</h3>
-          {item.part.priceUpdatedAt && item.part.bestRetailer && (
-            <p className="mt-1 text-[11px] text-mute">Updated daily • Best price via {item.part.bestRetailer}</p>
+          {item.part.priceUpdatedAt && retailerFromUrl(partBuyUrl(item.part)) && (
+            <p className="mt-1 text-[11px] text-mute">Updated daily • Best price at {partRetailerLabel(item.part)}</p>
           )}
         </div>
         <div className="flex shrink-0 items-start gap-2">
@@ -177,7 +177,7 @@ function CartCard({
               <p className="text-[11px] font-semibold text-emerald-300">{percentOffMsrp(item.part)}% off MSRP</p>
             )}
             {visibleMsrp(item.part) != null && (
-              <p className="nums font-mono text-[11px] text-mute line-through">MSRP {formatMoney(visibleMsrp(item.part) ?? 0)}</p>
+              <p className="nums font-mono text-[11px] text-mute">MSRP {formatMoney(visibleMsrp(item.part) ?? 0)}</p>
             )}
           </div>
           <button
@@ -191,7 +191,15 @@ function CartCard({
         </div>
       </div>
       <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
-        <p className="truncate text-xs text-mute">{item.part.bestRetailer ?? item.part.retailer_name ?? "Retailer"}</p>
+        <p className="truncate text-xs text-mute">
+          {partBuyUrl(item.part) ? (
+            <a href={buildAffiliateUrl(partBuyUrl(item.part))} target="_blank" rel="noreferrer" className="text-cyan hover:text-flare">
+              {retailerFromUrl(partBuyUrl(item.part)) ? `at ${partRetailerLabel(item.part)}` : partRetailerLabel(item.part)}
+            </a>
+          ) : (
+            partRetailerLabel(item.part)
+          )}
+        </p>
         <div className="flex items-center gap-2">{children}</div>
       </div>
     </article>

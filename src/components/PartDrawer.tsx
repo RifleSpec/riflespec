@@ -5,7 +5,7 @@ import { PartThumb } from "./PartThumb"
 import { cx } from "../cx"
 import { formatMoney, formatOz, inlineSpecs, partWeightOz } from "../format"
 import type { Loadout, Part } from "../types"
-import { buildAffiliateUrl, partBuyUrl, partStreetPrice, percentOffMsrp, visibleMsrp } from "../utils/links"
+import { buildAffiliateUrl, partBuyUrl, partRetailerLabel, partStreetPrice, percentOffMsrp, retailerFromUrl, visibleMsrp } from "../utils/links"
 
 type SortKey = "price-asc" | "price-desc" | "weight-asc" | "weight-desc" | "rating-desc" | "brand-asc"
 
@@ -357,7 +357,7 @@ export function PartDrawer({
                           <p className="text-[11px] font-semibold text-emerald-300">{percentOffMsrp(part)}% off MSRP</p>
                         )}
                         {visibleMsrp(part) != null && (
-                          <p className="nums font-mono text-[11px] text-mute line-through">MSRP {formatMoney(visibleMsrp(part) ?? 0)}</p>
+                          <p className="nums font-mono text-[11px] text-mute">MSRP {formatMoney(visibleMsrp(part) ?? 0)}</p>
                         )}
                         <p className="nums font-mono text-xs text-steel">{formatOz(partWeightOz(part))} oz</p>
                       </div>
@@ -382,13 +382,13 @@ export function PartDrawer({
                         )}
                         {partBuyUrl(part) ? (
                           <a href={buildAffiliateUrl(partBuyUrl(part))} target="_blank" rel="noreferrer" className="text-cyan hover:text-flare">
-                            {part.bestRetailer ?? part.retailer_name ?? "Retailer"}
+                            {retailerFromUrl(partBuyUrl(part)) ? `at ${partRetailerLabel(part)}` : partRetailerLabel(part)}
                           </a>
                         ) : (
-                          part.bestRetailer ?? part.retailer_name
+                          partRetailerLabel(part)
                         )}
-                        {part.priceUpdatedAt && part.bestRetailer && (
-                          <span className="ml-2">Updated daily • Best price via {part.bestRetailer}</span>
+                        {part.priceUpdatedAt && retailerFromUrl(partBuyUrl(part)) && (
+                          <span className="ml-2">Updated daily • Best price at {partRetailerLabel(part)}</span>
                         )}
                       </div>
                       <button

@@ -12,7 +12,7 @@
     "fetch-images": "node scripts/fetch-part-images.mjs",
     "verify-links": "node scripts/verify-links.mjs",
     "sync-catalog": "node scripts/sync-catalog.mjs",
-    "sync:auto": "node scripts/sync-catalog.mjs && node scripts/update-daily-prices.mjs",
+    "sync:auto": "node scripts/update-daily-prices.mjs",
     "daily-prices": "node scripts/update-daily-prices.mjs",
     "audit": "node scripts/audit-catalog.mjs"
   },
@@ -29,6 +29,7 @@
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.0",
     "oxlint": "^1.94.0",
+    "playwright": "^1.66.0",
     "tailwindcss": "^4.3.5",
     "typescript": "~7.0.2",
     "vite": "^8.4.0",

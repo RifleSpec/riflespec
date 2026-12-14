@@ -412,63 +412,63 @@ function firstUrl(value) {
   return ""
 }
 
-async function searchLinks(query) {
-  const fromDuck = await duckLinks(query)
-  if (fromDuck.length) return fromDuck
-  return bingLinks(query)
+let envLoaded = false
+export async function loadLocalEnv() {
+  if (envLoaded) return
+  envLoaded = true
+  try {
+    const text = await readFile(path.join(root, ".env"), "utf8")
+    for (const line of text.split(/\r?\n/)) {
+      const trimmed = line.trim()
+      if (!trimmed || trimmed.startsWith("#")) continue
+      const eq = trimmed.indexOf("=")
+      if (eq < 1) continue
+      const name = trimmed.slice(0, eq).trim()
+      if (!/^[A-Z0-9_]+$/.test(name) || process.env[name]) continue
+      let value = trimmed.slice(eq + 1).trim()
+      if ((value.startsWith('"') && value.endsWith('"')) || (value.startsWith("'") && value.endsWith("'"))) value = value.slice(1, -1)
+      process.env[name] = value
+    }
+  } catch {
+    /* local runs can rely on the CI environment */
+  }
 }
 
-async function duckLinks(query) {
-  const response = await fetch("https://html.duckduckgo.com/html/?q=" + encodeURIComponent(query), {
-    headers: browserHeaders,
-    signal: AbortSignal.timeout(12000),
-  }).catch(() => null)
-  if (!response || response.status === 202 || !response.ok) return []
-  const html = await response.text()
-  const links = []
-  for (const match of html.matchAll(/href="([^"]+)"/g)) {
-    const href = unwrapSearchHref(match[1])
-    if (href) links.push(href)
-  }
+export async function searchLinks(query) {
+  await loadLocalEnv()
+  const fromSerp = await serpLinks(query)
+  if (fromSerp.length) return fromSerp
+  return braveLinks(query)
+}
+
+async function serpLinks(query) {
+  const key = process.env.SERPAPI_KEY
+  if (!key) return []
+  const url = new URL("https://serpapi.com/search.json")
+  url.searchParams.set("engine", "google")
+  url.searchParams.set("q", query)
+  url.searchParams.set("api_key", key)
+  const response = await fetch(url, { signal: AbortSignal.timeout(12000) }).catch(() => null)
+  if (!response?.ok) return []
+  const body = await response.json().catch(() => null)
+  const links = (body?.organic_results ?? []).map((row) => row?.link).filter((link) => typeof link === "string")
   return unique(links)
 }
 
-async function bingLinks(query) {
-  const response = await fetch("https://www.bing.com/search?q=" + encodeURIComponent(query), {
-    headers: browserHeaders,
+async function braveLinks(query) {
+  const key = process.env.BRAVE_SEARCH_API_KEY
+  if (!key) return []
+  const url = new URL("https://api.search.brave.com/res/v1/web/search")
+  url.searchParams.set("q", query)
+  url.searchParams.set("count", "8")
+  const response = await fetch(url, {
+    headers: { Accept: "application/json", "X-Subscription-Token": key },
     signal: AbortSignal.timeout(12000),
   }).catch(() => null)
-  if (!response || !response.ok) return []
-  const html = await response.text()
-  const links = []
-  for (const match of html.matchAll(/<a[^>]+href="(https?:\/\/[^"]+)"/g)) links.push(decodeHref(match[1]))
+  if (!response?.ok) return []
+  const body = await response.json().catch(() => null)
+  const links = (body?.web?.results ?? []).map((row) => row?.url).filter((link) => typeof link === "string")
   return unique(links)
-}
-
-function unwrapSearchHref(value) {
-  const href = decodeHref(value)
-  try {
-    const url = new URL(href, "https://duckduckgo.com")
-    const embedded = url.searchParams.get("uddg")
-    if (embedded) return embedded
-    if (/duckduckgo\.com$/i.test(url.hostname)) return ""
-    if (url.protocol === "http:" || url.protocol === "https:") return url.toString()
-  } catch {
-    return ""
-  }
-  return ""
-}
-
-function decodeHref(value) {
-  const decoded = value.replace(/&amp;/g, "&")
-  try {
-    const url = new URL(decoded, "https://duckduckgo.com")
-    const target = url.searchParams.get("uddg")
-    if (target) return target
-  } catch {
-    return decoded
-  }
-  return decoded
 }
 
 function unique(links) {
@@ -476,11 +476,12 @@ function unique(links) {
 }
 
 export const PRICE_RETAILERS = [
-  { name: "Primary Arms", host: "primaryarms.com" },
-  { name: "Brownells", host: "brownells.com" },
-  { name: "MidwayUSA", host: "midwayusa.com" },
-  { name: "EuroOptic", host: "eurooptic.com" },
-  { name: "PSA", host: "palmettostatearmory.com" },
+  { name: "Primary Arms", host: "primaryarms.com", search: "https://www.primaryarms.com/search?q=" },
+  { name: "Brownells", host: "brownells.com", search: "https://www.brownells.com/search/search-results/?q=" },
+  { name: "MidwayUSA", host: "midwayusa.com", search: "https://www.midwayusa.com/search?searchTerm=" },
+  { name: "AR15Discounts", host: "ar15discounts.com", search: "https://ar15discounts.com/search?type=product&q=" },
+  { name: "EuroOptic", host: "eurooptic.com", search: "https://www.eurooptic.com/search?q=" },
+  { name: "Palmetto State Armory", host: "palmettostatearmory.com", search: "https://palmettostatearmory.com/catalogsearch/result/?q=" },
 ]
 
 const OEM_HOSTS = [
