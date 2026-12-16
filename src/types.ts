@@ -27,6 +27,8 @@ export interface Part {
   tubeType?: "Mil-Spec" | "Commercial" | null
   /** Factory component shipped on a complete rifle. Hidden from upgrade browsing unless it is already selected. */
   isOemStock?: boolean
+  /** Not sold on its own. Smart builds and Today's Best Deal skip these parts. */
+  oemOnly?: boolean
   /** 1.375x24 HUB rear thread. A matching adapter or direct-thread cap mounts the can. */
   hubCompatible?: boolean
   buffer_system: string | null

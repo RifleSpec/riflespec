@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest"
 import { generateBudgetBuild } from "./budget"
+import { bestDealId, buildSavings, generateRequestedBuild, generateSmartBuild, parseBuildRequest } from "./smartBuilds"
 import { CAT } from "./categories"
 import { evaluate, hiddenCategories, muzzleFitsSuppressor, selectionConflict, suppressorFitsMuzzle } from "./compatibility"
 import { CATALOG_PARTS, MOUNT, applyMountMetadata } from "./data/parts"
@@ -430,8 +431,156 @@ describe("share links", () => {
     const text = formatBuildList(loadout([grip], new Set(["grip"])), evaluate(loadout([grip], new Set(["grip"]))))
     expect(text).toContain("**Pistol Grip:** Magpul MOE Grip")
     expect(text).toContain("Owned")
-    expect(text).toContain("[Primary Arms](https://example.com/grip)")
+    expect(text).toContain("[at Example](https://example.com/grip)")
     expect(text).toContain("Status: Compatible")
+  })
+})
+
+describe("smart builds", () => {
+  const barrel = part({
+    part_id: "barrel",
+    category: CAT.barrel,
+    barrel_length_in: 16,
+    gas_length: "mid-length",
+    thread_pitch: "1/2x28",
+    lowest_price: 180,
+    msrp: 200,
+    weight_oz: 24,
+  })
+  const shortRail = part({
+    part_id: "rail-short",
+    category: CAT.handguard,
+    handguard_length_in: 9,
+    lowest_price: 40,
+    msrp: 80,
+    weight_oz: 8,
+  })
+  const coveringRail = part({
+    part_id: "rail-cover",
+    category: CAT.handguard,
+    handguard_length_in: 13,
+    lowest_price: 90,
+    msrp: 100,
+    weight_oz: 12,
+    rating: 4.8,
+    review_count: 20,
+  })
+  const midTube = part({
+    part_id: "tube-mid",
+    category: CAT.gasTube,
+    gas_length: "mid-length",
+    lowest_price: 15,
+    msrp: 18,
+    weight_oz: 1,
+  })
+  const carbineTube = part({
+    part_id: "tube-carbine",
+    category: CAT.gasTube,
+    gas_length: "carbine",
+    lowest_price: 8,
+    msrp: 40,
+    weight_oz: 1,
+  })
+  const factoryBarrel = part({
+    part_id: "factory-barrel",
+    category: CAT.barrel,
+    isOemStock: true,
+    lowest_price: 1,
+    msrp: 400,
+    weight_oz: 10,
+  })
+
+  it("pins the steepest buyable discount and ignores factory-only parts", () => {
+    const deals = [factoryBarrel, barrel, shortRail, coveringRail]
+    expect(bestDealId(deals)).toBe("rail-short")
+    expect(bestDealId(deals.filter((item) => item.category === CAT.handguard))).toBe("rail-short")
+    expect(bestDealId([factoryBarrel])).toBeNull()
+  })
+
+  it("keeps a deal build on a matching gas tube instead of a bigger discount", () => {
+    const build = generateSmartBuild([barrel, midTube, carbineTube, coveringRail, shortRail], "deal")
+    expect(build[CAT.gasTube]?.partId).toBe("tube-mid")
+    expect(build[CAT.handguard]?.partId).toBe("rail-cover")
+    expect(build[CAT.barrel]?.partId).toBe("barrel")
+    expect(evaluate(loadout([barrel, midTube, coveringRail])).issues.filter((issue) => issue.severity === "error")).toEqual([])
+  })
+
+  it("picks the cheapest, lightest, and highest-rated compatible part", () => {
+    const heavyCheap = part({
+      part_id: "grip-cheap",
+      category: CAT.grip,
+      lowest_price: 12,
+      weight_oz: 4,
+      rating: 3,
+      review_count: 4,
+    })
+    const lightRated = part({
+      part_id: "grip-light",
+      category: CAT.grip,
+      lowest_price: 30,
+      weight_oz: 1.5,
+      rating: 4.9,
+      review_count: 40,
+    })
+    expect(generateSmartBuild([heavyCheap, lightRated], "budget")[CAT.grip]?.partId).toBe("grip-cheap")
+    expect(generateSmartBuild([heavyCheap, lightRated], "lightest")[CAT.grip]?.partId).toBe("grip-light")
+    expect(generateSmartBuild([heavyCheap, lightRated], "rated")[CAT.grip]?.partId).toBe("grip-light")
+  })
+
+  it("reads a custom request into length, suppressor, budget, and optic", () => {
+    const light = parseBuildRequest('lightweight 11.5" suppressed build under $1,400')
+    expect(light.goal).toBe("lightest")
+    expect(light.barrelLength).toBe(11.5)
+    expect(light.suppressed).toBe(true)
+    expect(light.maxPrice).toBe(1400)
+    const duty = parseBuildRequest("duty mid-length rifle with LPVO")
+    expect(duty.goal).toBe("rated")
+    expect(duty.gasLength).toBe("mid-length")
+    expect(duty.optic).toBe("lpvo")
+  })
+
+  it("keeps a requested build on buyable parts that fit the length, gas, and optic", () => {
+    const short = part({
+      part_id: "b115",
+      category: CAT.barrel,
+      barrel_length_in: 11.5,
+      gas_length: "carbine",
+      thread_pitch: "1/2x28",
+      lowest_price: 160,
+      weight_oz: 16,
+    })
+    const factoryShort = part({ ...short, part_id: "oem-115", oemOnly: true, lowest_price: 1, weight_oz: 1 })
+    const long = part({
+      part_id: "b16",
+      category: CAT.barrel,
+      barrel_length_in: 16,
+      gas_length: "mid-length",
+      thread_pitch: "1/2x28",
+      lowest_price: 40,
+      weight_oz: 8,
+    })
+    const carbineTube = part({ part_id: "tube-car", category: CAT.gasTube, gas_length: "carbine", lowest_price: 12, weight_oz: 1 })
+    const midTube = part({ part_id: "tube-mid", category: CAT.gasTube, gas_length: "mid-length", lowest_price: 8, weight_oz: 1 })
+    const rail = part({ part_id: "rail-10", category: CAT.handguard, handguard_length_in: 10.5, lowest_price: 90, weight_oz: 7 })
+    const can = part({ part_id: "hub-can", category: CAT.suppressor, hubCompatible: true, lowest_price: 500, weight_oz: 12, model: "HUB suppressor" })
+    const lpvo = part({ part_id: "lpvo", category: CAT.optic, model: "1-6 LPVO", lowest_price: 300, weight_oz: 18, rating: 4.6 })
+    const dot = part({ part_id: "dot", category: CAT.optic, model: "Red Dot", lowest_price: 100, weight_oz: 4, rating: 4.9 })
+    const light = generateRequestedBuild(
+      [short, factoryShort, long, carbineTube, midTube, rail, can],
+      'lightweight 11.5" suppressed build under $1,400',
+    )
+    expect(light[CAT.barrel]?.partId).toBe("b115")
+    expect(light[CAT.gasTube]?.partId).toBe("tube-car")
+    expect(light[CAT.suppressor]?.partId).toBe("hub-can")
+    const duty = generateRequestedBuild([long, short, carbineTube, midTube, lpvo, dot], "duty mid-length rifle with LPVO")
+    expect(duty[CAT.barrel]?.partId).toBe("b16")
+    expect(duty[CAT.gasTube]?.partId).toBe("tube-mid")
+    expect(duty[CAT.optic]?.partId).toBe("lpvo")
+  })
+
+  it("counts dollars off MSRP for the deal build", () => {
+    const build = generateSmartBuild([barrel, midTube], "deal")
+    expect(buildSavings([barrel, midTube], build)).toBeCloseTo(23)
   })
 })
 

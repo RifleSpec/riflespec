@@ -5,6 +5,7 @@ import { PartThumb } from "./PartThumb"
 import { cx } from "../cx"
 import { formatMoney, formatOz, inlineSpecs, partWeightOz } from "../format"
 import type { Loadout, Part } from "../types"
+import { bestDealId } from "../smartBuilds"
 import { buildAffiliateUrl, partBuyUrl, partRetailerLabel, partStreetPrice, percentOffMsrp, retailerFromUrl, visibleMsrp } from "../utils/links"
 
 type SortKey = "price-asc" | "price-desc" | "weight-asc" | "weight-desc" | "rating-desc" | "brand-asc"
@@ -34,6 +35,16 @@ function winnerIds(
   if (pool.length < 2) return new Set()
   const best = Math.min(...pool.map((item) => item.part[field] as number))
   return new Set(pool.filter((item) => item.part[field] === best).map((item) => item.part.part_id))
+}
+
+function pinDeal<T extends { part: Part }>(items: T[], dealId: string | null): T[] {
+  if (!dealId) return items
+  const index = items.findIndex((item) => item.part.part_id === dealId)
+  if (index <= 0) return items
+  const next = items.slice()
+  const [deal] = next.splice(index, 1)
+  next.unshift(deal)
+  return next
 }
 
 function compareNumber(a: number | null, b: number | null, direction: number): number {
@@ -187,8 +198,10 @@ export function PartDrawer({
   const visible = annotated.filter(
     (item) => !hideIncompatible || item.fit.errors.length === 0 || item.part.part_id === selectedId,
   )
-  const bestPrice = winnerIds(visible, "lowest_price")
-  const lightest = winnerIds(visible, "weight_oz")
+  const dealId = bestDealId(inCategory)
+  const ordered = pinDeal(visible, dealId)
+  const bestPrice = winnerIds(ordered, "lowest_price")
+  const lightest = winnerIds(ordered, "weight_oz")
 
   return (
     <div className="fixed inset-0 z-50 flex justify-end bg-[#02060f]/70" onClick={onClose}>
@@ -281,7 +294,7 @@ export function PartDrawer({
               Hide incompatible
             </button>
             <p className="text-xs text-mute">
-              {visible.length} shown
+              {ordered.length} shown
               {hideIncompatible && hidden > 0 ? ` · ${hidden} hidden` : ""}
             </p>
           </div>
@@ -293,16 +306,17 @@ export function PartDrawer({
               {suppressor.brand} {suppressor.model} threads directly onto the barrel. A separate muzzle device is not used with this suppressor.
             </p>
           )}
-          {visible.length === 0 && (
+          {ordered.length === 0 && (
             <p className="rounded-md border border-dashed border-line px-4 py-8 text-center text-sm text-mute">
               Nothing in this category matches. Clear the search or turn off Hide incompatible.
             </p>
           )}
-          {visible.map(({ part, fit, mount: mountFit }) => {
+          {ordered.map(({ part, fit, mount: mountFit }) => {
             const selected = part.part_id === selectedId
             const incompatible = fit.errors.length > 0
             const matched = mountFit.relation === "match"
             const mismatched = mountFit.relation === "mismatch"
+            const todaysDeal = part.part_id === dealId
             return (
               <article
                 key={part.part_id}
@@ -324,8 +338,13 @@ export function PartDrawer({
                       <div>
                         <p className="text-[11px] uppercase tracking-[0.14em] text-mute">{part.brand}</p>
                         <h3 className="text-sm font-medium text-white">{part.model}</h3>
-                        {(matched || mismatched || bestPrice.has(part.part_id) || lightest.has(part.part_id)) && (
+                        {(todaysDeal || matched || mismatched || bestPrice.has(part.part_id) || lightest.has(part.part_id)) && (
                           <div className="mt-1.5 flex flex-wrap gap-1">
+                            {todaysDeal && (
+                              <span className="rounded-full bg-amber-400 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-slate-950">
+                                Today's Best Deal
+                              </span>
+                            )}
                             {matched && mountFit.partner && (
                               <span className="rounded-full bg-emerald-500/15 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-emerald-300">
                                 Matches your {mountFit.partner}

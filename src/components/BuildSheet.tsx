@@ -1,12 +1,12 @@
 import { Check, ExternalLink } from "lucide-react"
-import { useEffect, useRef, useState, type CSSProperties } from "react"
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react"
 import { ALL_CATEGORIES, CAT, CORE_GROUPS, SECTIONS, extraCategories } from "../categories"
 import { hiddenCategories, isCompleteLower, isDirectThreadSuppressor, muzzleFitsSuppressor } from "../compatibility"
 import { isQdMountSystem } from "../data/parts"
 import { PartThumb } from "./PartThumb"
-import { RifleDiagram, ZONES } from "./RifleDiagram"
 import { cx } from "../cx"
-import { formatMoney, formatOz, inlineSpecs, partWeightOz } from "../format"
+import { formatMoney, formatOz, formatWeightPair, inlineSpecs, partWeightOz } from "../format"
+import { buildPrice, buildSavings, buildWeightOz, generateRequestedBuild, generateSmartBuild, type SmartGoal } from "../smartBuilds"
 import type { Build, Issue, Loadout, Part, Severity } from "../types"
 import { buildAffiliateUrl, partBuyUrl, partRetailerLabel, partStreetPrice, retailerFromUrl } from "../utils/links"
 
@@ -52,20 +52,11 @@ function SuppressorShortcut({ onClick }: { onClick: () => void }) {
   )
 }
 
-function statusPill(tone: "error" | "warning" | "ok" | "idle") {
-  if (tone === "error") return "border-red-400/70 bg-red-500/15 text-red-200"
-  if (tone === "warning") return "border-amber-400/70 bg-amber-500/15 text-amber-200"
-  if (tone === "ok") return "border-emerald-400/70 bg-emerald-500/15 text-emerald-200"
-  return "border-sky-400/40 bg-sky-500/10 text-sky-200"
-}
-
 function SlotRow({
   category,
   loadout,
   issues,
-  collapsed,
   includedUpgrade,
-  onToggle,
   onChoose,
   onBuy,
   onToggleOwned,
@@ -76,9 +67,7 @@ function SlotRow({
   category: string
   loadout: Loadout
   issues: Issue[]
-  collapsed: boolean
   includedUpgrade: boolean
-  onToggle: () => void
   onChoose: (category: string) => void
   onBuy: (category: string) => void
   onToggleOwned: (category: string) => void
@@ -89,34 +78,10 @@ function SlotRow({
   const selection = loadout[category]
   const slotIssues = issues.filter((issue) => issue.slots.includes(category) && issue.id !== "nfa-can")
   const tone = selection ? slotTone(slotIssues) : "idle"
-  const factoryInstalled = !!selection?.part.isOemStock && tone !== "error" && tone !== "warning"
   const dot =
     tone === "error" ? "bg-red-400" : tone === "warning" ? "bg-amber-400" : selection ? "bg-sky-400" : "bg-slate-600"
   const sidebarAccent =
     tone === "error" ? "border-l-red-400" : tone === "warning" ? "border-l-amber-400" : selection ? "border-l-sky-400" : "border-l-transparent"
-
-  const summary = (
-    <div className="flex items-center gap-2 bg-slate-950/55 px-3 py-2">
-      <button type="button" onClick={onToggle} className="flex min-w-0 flex-1 items-center gap-2 text-left" aria-expanded={!collapsed}>
-        <Chevron open={!collapsed} />
-        <span className="shrink-0 text-[11px] font-bold tracking-wider text-slate-200 uppercase">{category}</span>
-        {selection && <span className="min-w-0 truncate text-sm text-white">{selection.part.model}</span>}
-        <span className={cx("shrink-0 rounded-full border px-2 py-0.5 text-[10px] font-semibold", factoryInstalled ? "border-teal-400/70 bg-teal-500/15 text-teal-200" : statusPill(tone))}>
-          {tone === "error" ? "Conflict" : tone === "warning" ? "Warning" : factoryInstalled ? "Factory" : selection ? "Compatible" : "Empty"}
-        </span>
-      </button>
-      {selection && (
-        <button
-          type="button"
-          aria-label={`Remove ${category}`}
-          onClick={() => onRemove(category)}
-          className="grid h-7 w-7 shrink-0 place-items-center rounded-md border border-line text-mute hover:border-bad hover:text-bad"
-        >
-          ×
-        </button>
-      )}
-    </div>
-  )
 
   const upgradeNote = includedUpgrade ? (
     <p className="border-t border-emerald-500/20 bg-emerald-500/10 px-4 py-1.5 text-[11px] font-medium text-emerald-200">
@@ -136,19 +101,9 @@ function SlotRow({
     </div>
   )
 
-  if (collapsed) {
-    return (
-      <div data-slot={category}>
-        {summary}
-        {upgradeNote}
-      </div>
-    )
-  }
-
   if (!selection) {
     return (
       <div data-slot={category}>
-        {summary}
         {upgradeNote}
         <div className="grid grid-cols-1 sm:grid-cols-[220px_minmax(0,1fr)]">
         {sidebar}
@@ -179,7 +134,6 @@ function SlotRow({
 
   return (
     <div data-slot={category}>
-      {summary}
       {upgradeNote}
       <div className="grid grid-cols-1 bg-slate-800/40 sm:grid-cols-[220px_minmax(0,1fr)]">
       {sidebar}
@@ -325,6 +279,7 @@ export function BuildSheet({
   onBuy,
   onToggleOwned,
   onRemove,
+  onApplyBuild,
 }: {
   parts: Part[]
   build: Build
@@ -334,6 +289,7 @@ export function BuildSheet({
   onBuy: (category: string) => void
   onToggleOwned: (category: string) => void
   onRemove: (category: string) => void
+  onApplyBuild: (build: Build) => void
 }) {
   const extras = extraCategories(parts.map((part) => part.category))
   const sections = extras.length
@@ -346,8 +302,10 @@ export function BuildSheet({
     "gear-cleaning": true,
     other: true,
   })
-  const [collapsed, setCollapsed] = useState<Record<string, boolean>>({})
+  const [groupsOpen, setGroupsOpen] = useState<Record<string, boolean>>({})
   const [pulse, setPulse] = useState<{ token: number; scroll: string; cards: readonly string[] } | null>(null)
+  const [request, setRequest] = useState("")
+  const [requestNote, setRequestNote] = useState<string | null>(null)
   const hidden = hiddenCategories(loadout)
   const previousFactory = useRef("")
   const factoryKey = Object.values(loadout)
@@ -361,29 +319,9 @@ export function BuildSheet({
     const currentIds = factoryKey ? factoryKey.split(",") : []
     const removedOnly = currentIds.length > 0 && currentIds.every((id) => previous.includes(id))
     if (currentIds.length < 4 || removedOnly) return
-    setCollapsed((state) => {
-      const next = { ...state }
-      for (const [category, slot] of Object.entries(loadout)) {
-        next[category] = !!(slot?.owned && slot.part.isOemStock)
-      }
-      return next
-    })
     setOpen({ core: true, optics: true, gear: true, "gear-cleaning": true, other: true })
-  }, [factoryKey, loadout])
-
-  useEffect(() => {
-    setCollapsed((state) => {
-      let changed = false
-      const next = { ...state }
-      for (const category of Object.keys(state)) {
-        if (!loadout[category] && state[category]) {
-          next[category] = false
-          changed = true
-        }
-      }
-      return changed ? next : state
-    })
-  }, [loadout])
+    setGroupsOpen({})
+  }, [factoryKey])
 
   useEffect(() => {
     if (!pulse) return
@@ -397,31 +335,88 @@ export function BuildSheet({
     }
   }, [pulse])
 
-  function focusZone(zoneId: (typeof ZONES)[number]["id"]) {
-    const zone = ZONES.find((item) => item.id === zoneId)
-    if (!zone) return
-    setOpen((current) => ({ ...current, [zone.section]: true }))
-    setCollapsed((state) => {
-      const next = { ...state }
-      const defined: { id: string; categories: string[] }[] =
-        zone.section === "core" ? CORE_GROUPS : SUBGROUPS[zone.section] ?? []
-      for (const group of defined) {
-        if (!(zone.cards as readonly string[]).includes(group.id)) continue
-        for (const category of group.categories) next[category] = false
-      }
-      return next
-    })
-    setPulse({ token: Date.now(), scroll: zone.scroll, cards: zone.cards })
-  }
-
   function highlightGroup(sectionId: string, groupId: string) {
     setOpen((current) => ({ ...current, [sectionId]: true }))
+    setGroupsOpen((current) => ({ ...current, [groupId]: true }))
     setPulse({ token: Date.now(), scroll: `build-group-${groupId}`, cards: [groupId] })
+  }
+
+  const quickBuilds = useMemo(() => {
+    const recipes: { goal: SmartGoal; title: string }[] = [
+      { goal: "deal", title: "Today's Best Deal Build" },
+      { goal: "budget", title: "Budget Build" },
+      { goal: "lightest", title: "Lightest Build" },
+      { goal: "rated", title: "Highest-Rated Build" },
+    ]
+    return recipes.map((recipe) => {
+      const next = generateSmartBuild(parts, recipe.goal)
+      const detail =
+        recipe.goal === "deal"
+          ? `Save ${formatMoney(buildSavings(parts, next))} today`
+          : recipe.goal === "lightest"
+            ? formatWeightPair(buildWeightOz(parts, next))
+            : recipe.goal === "budget"
+              ? formatMoney(buildPrice(parts, next))
+              : ""
+      return { ...recipe, next, detail }
+    })
+  }, [parts])
+
+  function runRequest(prompt: string) {
+    const next = generateRequestedBuild(parts, prompt)
+    if (Object.keys(next).length === 0) {
+      setRequestNote("No buyable parts matched that request.")
+      return
+    }
+    setRequestNote(null)
+    onApplyBuild(next)
   }
 
   return (
     <div className="space-y-4">
-      <RifleDiagram loadout={loadout} issues={issues} hidden={hidden} onFocus={focusZone} />
+      <section aria-label="Build Generator" className="rounded-2xl border border-slate-800 bg-slate-950/70 p-4">
+        <h2 className="font-display text-lg tracking-[0.12em] text-white">BUILD GENERATOR</h2>
+        <p className="mt-1 whitespace-normal text-xs leading-relaxed text-slate-400">
+          Describe a rifle, or use a quick build. Every part is buyable and checked for fitment.
+        </p>
+        <form
+          className="mt-3 flex flex-col gap-2 sm:flex-row"
+          onSubmit={(event) => {
+            event.preventDefault()
+            const prompt = request.trim()
+            if (!prompt) return
+            runRequest(prompt)
+          }}
+        >
+          <input
+            value={request}
+            onChange={(event) => setRequest(event.target.value)}
+            placeholder='e.g., Lightweight 11.5" suppressed build under $1,400...'
+            aria-label="Describe the rifle you want"
+            className="h-10 min-w-0 flex-1 rounded-md border border-line bg-bg px-3 text-sm text-white outline-none placeholder:text-mute focus:border-cyan"
+          />
+          <button
+            type="submit"
+            className="inline-flex h-10 shrink-0 items-center justify-center rounded-md bg-cyan px-4 text-sm font-semibold text-slate-950 hover:bg-cyan-300"
+          >
+            Build It
+          </button>
+        </form>
+        {requestNote && <p className="mt-2 text-xs text-amber-200">{requestNote}</p>}
+        <div className="mt-3 grid grid-cols-1 gap-2 md:grid-cols-4">
+          {quickBuilds.map((recipe) => (
+            <button
+              key={recipe.goal}
+              type="button"
+              onClick={() => onApplyBuild(recipe.next)}
+              className="rounded-full border border-slate-700 bg-slate-900 px-3 py-1.5 text-center text-xs font-semibold text-slate-200 hover:border-cyan-500/50"
+            >
+              {recipe.title}
+              {recipe.detail ? <span className="ml-1.5 font-normal text-slate-400">{recipe.detail}</span> : null}
+            </button>
+          ))}
+        </div>
+      </section>
       {sections.map((section) => {
         const visible = section.categories.filter((category) => !hidden.has(category))
         const picked = visible.filter((category) => loadout[category]).length
@@ -481,11 +476,29 @@ export function BuildSheet({
                     >
                       <div className="divide-y divide-slate-800/90 overflow-hidden rounded-[14.5px] bg-slate-900">
                         {group.title && (
-                          <h3 className="px-4 pt-3 pb-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-500">
-                            {group.title}
-                          </h3>
+                          <button
+                            type="button"
+                            className="flex w-full items-center justify-between gap-3 px-4 py-2.5 text-left"
+                            aria-expanded={groupsOpen[group.id] !== false}
+                            onClick={() =>
+                              setGroupsOpen((current) => ({
+                                ...current,
+                                [group.id]: current[group.id] === false,
+                              }))
+                            }
+                          >
+                            <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-300">
+                              {group.title}
+                            </span>
+                            <span className="flex items-center gap-3">
+                              <span className="nums font-mono text-[11px] text-slate-400">
+                                {picked.length} / {group.categories.length}
+                              </span>
+                              <Chevron open={groupsOpen[group.id] !== false} />
+                            </span>
+                          </button>
                         )}
-                        {group.categories.map((category) => {
+                        {(groupsOpen[group.id] !== false || !group.title) && group.categories.map((category) => {
                           const lower = loadout[CAT.lower]?.part
                           const completeLower = !!lower && isCompleteLower(lower)
                           return (
@@ -494,12 +507,7 @@ export function BuildSheet({
                             category={category}
                             loadout={loadout}
                             issues={issues}
-                            collapsed={collapsed[category] === true}
                             includedUpgrade={completeLower && (category === CAT.trigger || category === CAT.lpk || category === CAT.lower)}
-                            onToggle={() => {
-                              setOpen((current) => ({ ...current, [section.id]: true }))
-                              setCollapsed((state) => ({ ...state, [category]: !state[category] }))
-                            }}
                             onChoose={onChoose}
                             onBuy={onBuy}
                             onToggleOwned={onToggleOwned}

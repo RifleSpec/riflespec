@@ -267,9 +267,9 @@ export default function App() {
         onHelp={() => setGuideOpen(true)}
       />
       {guideOpen && <GuideModal onClose={() => setGuideOpen(false)} />}
-      <main className="mx-auto max-w-6xl px-4 pt-6 pb-10">
-        <div className="mb-5 max-w-3xl">
-          <p className="text-sm leading-relaxed text-slate-300">
+      <main className="mx-auto w-full min-w-0 max-w-6xl px-4 pt-6 pb-10">
+        <div className="mb-5 w-full min-w-0 max-w-full">
+          <p className="max-w-3xl whitespace-normal break-words text-sm leading-relaxed text-slate-300">
             Pick your parts below to track live weight, cost, and fitment. Toggle{" "}
             <strong className="font-semibold text-white">Owned</strong> on parts you already have to exclude their
             price, then hit <strong className="font-semibold text-white">Share Build</strong> to copy a link.
@@ -342,6 +342,12 @@ export default function App() {
                 return next
               })
             }
+            onApplyBuild={(next) => {
+              if (selectedCount && !window.confirm("Replace this build with the smart quick-build?")) return
+              entry.current = "blank"
+              setBuild(next)
+              stripShareParam()
+            }}
           />
         )}
 
