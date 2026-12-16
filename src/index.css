@@ -13,9 +13,9 @@
   --color-ok: #10b981;
   --color-warn: #f59e0b;
   --color-bad: #ef4444;
-  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Chakra Petch", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
 }
 
 html {
@@ -47,6 +47,11 @@ select {
   color: #0a111f;
 }
 
+.font-display {
+  letter-spacing: 0.04em;
+}
+
+.font-mono,
 .nums {
   font-variant-numeric: tabular-nums;
 }
