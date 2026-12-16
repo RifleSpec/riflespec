@@ -1,11 +1,14 @@
 ﻿import fs from 'node:fs';
 
 const partsSrc = fs.readFileSync('src/data/parts.ts', 'utf8');
-const catalogMatch = partsSrc.match(/export const CATALOG_IMAGES: Record<string, string> = \{([\s\S]*?)\r?\n\};\r?\n\/\/ catalog-images:end/);
-if (!catalogMatch) throw new Error('Could not find CATALOG_IMAGES block');
+const startIdx = partsSrc.indexOf('export const CATALOG_IMAGES');
+const endMarker = '// catalog-images:end';
+const endIdx = partsSrc.indexOf(endMarker, startIdx);
+if (startIdx === -1 || endIdx === -1) throw new Error('Could not locate CATALOG_IMAGES bounds');
 
+const block = partsSrc.slice(startIdx, endIdx);
 const catalogMap = new Map();
-for (const line of catalogMatch[1].split(/\r?\n/)) {
+for (const line of block.split(/\r?\n/)) {
   const m = line.match(/^\s*"([^"]+)":\s*"([^"]+)"/);
   if (m) catalogMap.set(m[1], m[2]);
 }
