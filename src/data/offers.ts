@@ -54,7 +54,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
         "retailer": "ar15discounts",
         "url": "https://ar15discounts.com/?s=Ballistic%20Advantage%2016%205.56%20Government%20Profile%20Mid-Length&post_type=product",
     photoVerified: true,
-    image: "/parts/brl-ba-16-mid.jpg"
+    image: "/parts/brl-ba-16-mid.jpg",
       }
     ],
     "price": null,
@@ -72,7 +72,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
         "retailer": "bravocompanyusa",
         "url": "https://bravocompanyusa.com/bcm-standard-14-5-mid-length-enhanced-light-weight-barrel-stripped-625/",
     photoVerified: true,
-    image: "/parts/brl-bcm-145-elw.jpg"
+    image: "/parts/brl-bcm-145-elw.jpg",
       }
     ],
     "price": null,
@@ -90,7 +90,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
         "retailer": "ar15discounts",
         "url": "https://ar15discounts.com/?s=Criterion%20Barrels%2013.9%20.223%20Wylde%20CORE%20Series&post_type=product",
     photoVerified: true,
-    image: "/parts/brl-criterion-139-core.jpg"
+    image: "/parts/brl-criterion-139-core.jpg",
       }
     ],
     "price": null,
@@ -108,7 +108,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
         "retailer": "ar15discounts",
         "url": "https://ar15discounts.com/?s=Criterion%20Barrels%2016%20.223%20Wylde%20CORE%20Series&post_type=product",
     photoVerified: true,
-    image: "/parts/brl-criterion-16-core.jpg"
+    image: "/parts/brl-criterion-16-core.jpg",
       }
     ],
     "price": null,
@@ -158,7 +158,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
         "retailer": "Primary Arms",
         "url": "https://www.primaryarms.com/search?keywords=B%26T%20Industries%20Atlas%20BT46-LW17%20PSR%20Atlas%20Bipod",
     photoVerified: true,
-    image: "/parts/bip-atlas-bt46.jpg"
+    image: "/parts/bip-atlas-bt46.jpg",
       }
     ],
     "price": null,
@@ -192,7 +192,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
         "retailer": "doubledhunting",
         "url": "https://doubledhunting.com/shooting/firearm-accessories/rifle-bipods/precision-bipods/",
     photoVerified: true,
-    image: "/parts/bip-sportridge-comp.webp"
+    image: "/parts/bip-sportridge-comp.webp",
       }
     ],
     "price": null,
@@ -258,7 +258,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
         "retailer": "ar15discounts",
         "url": "https://ar15discounts.com/?s=Microbest%205.56%20All-Chrome%20C158%20HPT%20MPI%20Full-Auto&post_type=product",
     photoVerified: true,
-    image: "/parts/bcg-microbest-chrome.jpg"
+    image: "/parts/bcg-microbest-chrome.jpg",
       }
     ],
     "price": null,
@@ -340,7 +340,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
         "retailer": "ar15discounts",
         "url": "https://ar15discounts.com/?s=Aero%20Precision%20AR-15%20Carbine%20Buffer%203.0%20oz&post_type=product",
     photoVerified: true,
-    image: "/parts/buf-aero-carbine-kit.webp"
+    image: "/parts/buf-aero-carbine-kit.webp",
       }
     ],
     "price": null,
@@ -374,7 +374,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
         "retailer": "Primary Arms",
         "url": "https://www.primaryarms.com/search?keywords=Armaspec%20Stealth%20Recoil%20Spring%20SRS-H%20Gen%204",
     photoVerified: true,
-    image: "/parts/buf-armaspec-srs-h.jpg"
+    image: "/parts/buf-armaspec-srs-h.jpg",
       }
     ],
     "price": null,
@@ -392,7 +392,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
         "retailer": "Primary Arms",
         "url": "https://www.primaryarms.com/search?keywords=Armaspec%20Stealth%20Recoil%20Spring%20SRS-H2%20Gen%204",
     photoVerified: true,
-    image: "/parts/buf-armaspec-srs-h2.jpg"
+    image: "/parts/buf-armaspec-srs-h2.jpg",
       }
     ],
     "price": null,
@@ -410,7 +410,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
         "retailer": "MidwayUSA",
         "url": "https://www.midwayusa.com/s?userSearchQuery=102597809",
     photoVerified: true,
-    image: "/parts/buf-armaspec-srs-h3.jpg"
+    image: "/parts/buf-armaspec-srs-h3.jpg",
       }
     ],
     "price": null,
@@ -476,7 +476,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
         "retailer": "Primary Arms",
         "url": "https://www.primaryarms.com/search?keywords=JP%20Enterprises%20Silent%20Captured%20Spring%20SCS%20Gen",
     photoVerified: true,
-    image: "/parts/buf-jp-scs2-std.jpg"
+    image: "/parts/buf-jp-scs2-std.jpg",
       }
     ],
     "price": null,
@@ -558,7 +558,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
         "retailer": "ar15discounts",
         "url": "https://ar15discounts.com/?s=Aero%20Precision%20AR-15%20Enhanced%20Carbine%20Buffer%20Tube&post_type=product",
     photoVerified: true,
-    image: "/parts/bt-aero-milspec.jpg"
+    image: "/parts/bt-aero-milspec.jpg",
       }
     ],
     "price": null,
@@ -640,7 +640,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
         "retailer": "ar15discounts",
         "url": "https://ar15discounts.com/?s=Aero%20Precision%20AR-15%20Standard%20Mil-Spec%20Charging%20Handle&post_type=product",
     photoVerified: true,
-    image: "/parts/ch-aero-milspec.jpg"
+    image: "/parts/ch-aero-milspec.jpg",
       }
     ],
     "price": null,
@@ -658,7 +658,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
         "retailer": "ar15discounts",
         "url": "https://ar15discounts.com/?s=Aero%20Precision%20BREACH%20Ambidextrous%20Charging%20Handle%20Large&post_type=product",
     photoVerified: true,
-    image: "/parts/ch-aero-breach-lrg.jpg"
+    image: "/parts/ch-aero-breach-lrg.jpg",
       }
     ],
     "price": null,
@@ -836,7 +836,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
         "retailer": "ar15discounts",
         "url": "https://ar15discounts.com/?s=Aero%20Precision%20.750%20Low%20Profile%20Gas%20Block&post_type=product",
     photoVerified: true,
-    image: "/parts/gb-aero-lopro-750.jpg"
+    image: "/parts/gb-aero-lopro-750.jpg",
       }
     ],
     "price": null,
@@ -886,7 +886,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
         "retailer": "riflespeed",
         "url": "https://www.riflespeed.com/RIFLESPEED-Gas-Controls-750_p_12.html",
     photoVerified: true,
-    image: "/parts/gb-riflespeed-750.jpg"
+    image: "/parts/gb-riflespeed-750.jpg",
       }
     ],
     "price": null,
@@ -936,7 +936,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
         "retailer": "Primary Arms",
         "url": "https://www.primaryarms.com/search?keywords=Superlative%20Arms%20.750%20Adjustable%20Gas%20Block%20-",
     photoVerified: true,
-    image: "/parts/gb-superlative-750.jpg"
+    image: "/parts/gb-superlative-750.jpg",
       }
     ],
     "price": null,
@@ -1018,7 +1018,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
         "retailer": "ar15discounts",
         "url": "https://ar15discounts.com/?s=Aero%20Precision%20ATLAS%20R-ONE%2015%20M-LOK%20Handguard&post_type=product",
     photoVerified: true,
-    image: "/parts/hg-aero-atlas-r15.jpg"
+    image: "/parts/hg-aero-atlas-r15.jpg",
       }
     ],
     "price": null,
@@ -1260,7 +1260,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
         "retailer": "ar15discounts",
         "url": "https://ar15discounts.com/?s=Aero%20Precision%20AR-15%20Gen%202%20Stripped%20Lower&post_type=product",
     photoVerified: true,
-    image: "/parts/lwr-aero-gen2-blk.jpg"
+    image: "/parts/lwr-aero-gen2-blk.jpg",
       }
     ],
     "price": null,
@@ -1294,7 +1294,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
         "retailer": "Primary Arms",
         "url": "https://www.primaryarms.com/search?keywords=CMMG%20AR-15%20Gunbuilder's%20Lower%20Parts%20Kit%20No's%20Lower%20Parts%20Kit%20No's%20Lower%20Parts%20Kit%20No",
     photoVerified: true,
-    image: "/parts/lpk-cmmg-nofcg.webp"
+    image: "/parts/lpk-cmmg-nofcg.webp",
       }
     ],
     "price": null,
@@ -1312,7 +1312,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
         "retailer": "ar15discounts",
         "url": "https://ar15discounts.com/?s=Aero%20Precision%20AR-15%20Standard%20Lower%20Parts%20Kit&post_type=product",
     photoVerified: true,
-    image: "/parts/lpk-aero-complete.jpg"
+    image: "/parts/lpk-aero-complete.jpg",
       }
     ],
     "price": null,
@@ -1330,7 +1330,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
         "retailer": "ar15discounts",
         "url": "https://ar15discounts.com/?s=Aero%20Precision%20M4E1%20Stripped%20Lower%20Receiver&post_type=product",
     photoVerified: true,
-    image: "/parts/lwr-aero-m4e1-blk.jpg"
+    image: "/parts/lwr-aero-m4e1-blk.jpg",
       }
     ],
     "price": null,
@@ -1460,7 +1460,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
         "retailer": "magpul",
         "url": "https://magpul.com/pmag-30-ar-m4-gen-m3.html",
     photoVerified: true,
-    image: "/parts/mag-magpul-pmag-m3.jpg"
+    image: "/parts/mag-magpul-pmag-m3.jpg",
       }
     ],
     "price": null,
@@ -1526,7 +1526,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
         "retailer": "ar15discounts",
         "url": "https://ar15discounts.com/?s=Duramag%20Speed%2030-Round%205.56x45mm%20Aluminum%20Magazine%20Teflon&post_type=product",
     photoVerified: true,
-    image: "/parts/mag-duramag-ss30.jpg"
+    image: "/parts/mag-duramag-ss30.jpg",
       }
     ],
     "price": null,
@@ -1672,7 +1672,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
         "retailer": "ar15discounts",
         "url": "https://ar15discounts.com/?s=Anderson%20Manufacturing%20AM-15%20Stripped%20Lower%20Receiver&post_type=product",
     photoVerified: true,
-    image: "/parts/lwr-anderson-am15-str.webp"
+    image: "/parts/lwr-anderson-am15-str.webp",
       }
     ],
     "price": null,
@@ -1770,7 +1770,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
         "retailer": "Primary Arms",
         "url": "https://www.primaryarms.com/search?keywords=Primary%20Arms%20SLx%201-6x24mm%20SFP%20Rifle%20Scope",
     photoVerified: true,
-    image: "/parts/opt-pa-slx-1-6.webp"
+    image: "/parts/opt-pa-slx-1-6.webp",
       }
     ],
     "price": null,
@@ -1788,7 +1788,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
         "retailer": "ar15discounts",
         "url": "https://ar15discounts.com/?s=VG6%20Precision%20Gamma%20556%20Muzzle%20Brake%20-&post_type=product",
     photoVerified: true,
-    image: "/parts/muz-vg6-gamma556.jpg"
+    image: "/parts/muz-vg6-gamma556.jpg",
       }
     ],
     "price": null,
@@ -1966,7 +1966,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
         "retailer": "blueforcegear",
         "url": "https://blueforcegear.com/vickers-sling",
     photoVerified: true,
-    image: "/parts/slg-bfg-vickers.jpg"
+    image: "/parts/slg-bfg-vickers.jpg",
       }
     ],
     "price": null,
@@ -1984,7 +1984,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
         "retailer": "sportridge",
         "url": "https://www.sportridge.com/product-page/1-2-point-rifle-sling-qd",
     photoVerified: true,
-    image: "/parts/slg-sportridge-qd.jpg"
+    image: "/parts/slg-sportridge-qd.jpg",
       }
     ],
     "price": 32.99,
@@ -2034,7 +2034,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
         "retailer": "sportridge",
         "url": "https://www.sportridge.com/shop",
     photoVerified: true,
-    image: "/parts/hw-sportridge-qd-mlok.webp"
+    image: "/parts/hw-sportridge-qd-mlok.webp",
       }
     ],
     "price": null,
@@ -2068,7 +2068,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
         "retailer": "lockedloaded",
         "url": "https://www.lockedloaded.com/tacshield-sport-ridge-2-point-rifle-sling-1-wide-hk-snap-hooks-coyote-brown",
     photoVerified: true,
-    image: "/parts/slg-sportridge-hk.jpg"
+    image: "/parts/slg-sportridge-hk.jpg",
       }
     ],
     "price": 14.29,
@@ -2086,7 +2086,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
         "retailer": "drivenarmsco",
         "url": "https://drivenarmsco.com/product/vertical-crossover-grip-vcg/",
     photoVerified: true,
-    image: "/parts/grp-driven-vcg.webp"
+    image: "/parts/grp-driven-vcg.webp",
       }
     ],
     "price": 39.95,
@@ -2120,7 +2120,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
         "retailer": "Primary Arms",
         "url": "https://www.primaryarms.com/search?keywords=Magpul%20M-LOK%20QD%20Sling%20Mount",
     photoVerified: true,
-    image: "/parts/hw-magpul-mlok-qd.webp"
+    image: "/parts/hw-magpul-mlok-qd.webp",
       }
     ],
     "price": null,
@@ -2170,7 +2170,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
         "retailer": "Primary Arms",
         "url": "https://www.primaryarms.com/search?keywords=Magpul%20CTR%20Carbine%20Stock%20-%20Mil-Spec%20Black",
     photoVerified: true,
-    image: "/parts/stk-magpul-ctr.webp"
+    image: "/parts/stk-magpul-ctr.webp",
       }
     ],
     "price": null,
@@ -2220,7 +2220,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
         "retailer": "silencershop",
         "url": "https://www.silencershop.com/q-trash-panda-2.html",
     photoVerified: true,
-    image: "/parts/sup-q-trashpanda.webp"
+    image: "/parts/sup-q-trashpanda.webp",
       }
     ],
     "price": null,
@@ -2238,7 +2238,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
         "retailer": "silencershop",
         "url": "https://www.silencershop.com/dead-air-sandman-s.html",
     photoVerified: true,
-    image: "/parts/sup-deadair-sandman-s.webp"
+    image: "/parts/sup-deadair-sandman-s.webp",
       }
     ],
     "price": 849,
@@ -2256,7 +2256,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
         "retailer": "silencershop",
         "url": "https://www.silencershop.com/otter-creek-labs-polonium.html",
     photoVerified: true,
-    image: "/parts/sup-ocl-polonium-556.jpg"
+    image: "/parts/sup-ocl-polonium-556.jpg",
       }
     ],
     "price": 532,
@@ -2274,7 +2274,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
         "retailer": "silencershop",
         "url": "https://www.silencershop.com/huxwrx-flow-556k.html",
     photoVerified: true,
-    image: "/parts/sup-huxwrx-flow556k.jpg"
+    image: "/parts/sup-huxwrx-flow556k.jpg",
       }
     ],
     "price": 1099,
@@ -2420,7 +2420,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
         "retailer": "silencershop",
         "url": "https://www.silencershop.com/surefire-socom556-rc2-1.html",
     photoVerified: true,
-    image: "/parts/sup-surefire-rc2-556.webp"
+    image: "/parts/sup-surefire-rc2-556.webp",
       }
     ],
     "price": 1196,
@@ -2454,7 +2454,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
         "retailer": "silencershop",
         "url": "https://www.silencershop.com/yhm-turbo-t3.html",
     photoVerified: true,
-    image: "/parts/sup-yhm-turbo-t3.webp"
+    image: "/parts/sup-yhm-turbo-t3.webp",
       }
     ],
     "price": 569,
@@ -2520,7 +2520,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
         "retailer": "Primary Arms",
         "url": "https://www.primaryarms.com/search?keywords=Geissele%20Super%20Semi-Automatic%20Enhanced%20SSA-E%20Two-Stage%20Trigger",
     photoVerified: true,
-    image: "/parts/trg-geissele-ssa-e.webp"
+    image: "/parts/trg-geissele-ssa-e.webp",
       }
     ],
     "price": null,
@@ -2538,7 +2538,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
         "retailer": "Primary Arms",
         "url": "https://www.primaryarms.com/search?keywords=LaRue%20Tactical%20MBT-2S%20Two-Stage%20Straight%20Bow%20Trigger",
     photoVerified: true,
-    image: "/parts/trg-larue-mbt2s.webp"
+    image: "/parts/trg-larue-mbt2s.webp",
       }
     ],
     "price": null,
@@ -2588,7 +2588,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
         "retailer": "ar15discounts",
         "url": "https://ar15discounts.com/?s=Aero%20Precision%20AR-15%20Assembled%20Upper%20Receiver&post_type=product",
     photoVerified: true,
-    image: "/parts/upr-aero-std-asm.webp"
+    image: "/parts/upr-aero-std-asm.webp",
       }
     ],
     "price": null,
@@ -2606,7 +2606,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
         "retailer": "bravocompanyusa",
         "url": "https://bravocompanyusa.com/bcm-m4-upper-receiver-assembly-w-laser-t-markings/",
     photoVerified: true,
-    image: "/parts/upr-bcm-bcm4-str.jpg"
+    image: "/parts/upr-bcm-bcm4-str.jpg",
       }
     ],
     "price": null,
@@ -2881,7 +2881,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
         "retailer": "arisakadefense",
         "url": "https://arisakadefense.com/600-series-light/",
     photoVerified: true,
-    image: "/parts/lgt-arisaka-600.jpg"
+    image: "/parts/lgt-arisaka-600.jpg",
       }
     ],
     "price": null,
@@ -2979,7 +2979,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
         "retailer": "Primary Arms",
         "url": "https://www.primaryarms.com/search?keywords=Streamlight%20ProTac%20Rail%20Mount%20HL-X%201000%20Lumen",
     photoVerified: true,
-    image: "/parts/lgt-streamlight-hlx.webp"
+    image: "/parts/lgt-streamlight-hlx.webp",
       }
     ],
     "price": null,
@@ -3797,7 +3797,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
         "retailer": "bravocompanyusa",
         "url": "https://bravocompanyusa.com/bcm-pnt-trigger-assembly-ar15/",
     photoVerified: true,
-    image: "/parts/oem-bravo-company-bcm-pnt-trigger.jpg"
+    image: "/parts/oem-bravo-company-bcm-pnt-trigger.jpg",
       }
     ],
     "price": null,
@@ -3895,7 +3895,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
         "retailer": "ruger",
         "url": "https://ruger.com/errorPages/404.html",
     photoVerified: true,
-    image: "/parts/ruger-ar556-upper.png"
+    image: "/parts/ruger-ar556-upper.png",
       }
     ],
     "price": null,
@@ -3913,7 +3913,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
         "retailer": "ruger",
         "url": "https://ruger.com/errorPages/404.html",
     photoVerified: true,
-    image: "/parts/ruger-ar556-barrel.png"
+    image: "/parts/ruger-ar556-barrel.png",
       }
     ],
     "price": null,
@@ -3931,7 +3931,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
         "retailer": "ruger",
         "url": "https://ruger.com/errorPages/404.html",
     photoVerified: true,
-    image: "/parts/ruger-ar556-lower.png"
+    image: "/parts/ruger-ar556-lower.png",
       }
     ],
     "price": null,
@@ -3949,7 +3949,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
         "retailer": "ruger",
         "url": "https://ruger.com/errorPages/404.html",
     photoVerified: true,
-    image: "/parts/ruger-ar556-rail.png"
+    image: "/parts/ruger-ar556-rail.png",
       }
     ],
     "price": null,
@@ -3967,7 +3967,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
         "retailer": "ruger",
         "url": "https://ruger.com/errorPages/404.html",
     photoVerified: true,
-    image: "/parts/oem-ruger-ruger-single-stage-trigger.png"
+    image: "/parts/oem-ruger-ruger-single-stage-trigger.png",
       }
     ],
     "price": null,
@@ -3985,7 +3985,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
         "retailer": "ruger",
         "url": "https://ruger.com/errorPages/404.html",
     photoVerified: true,
-    image: "/parts/oem-ruger-ruger-a2-grip.png"
+    image: "/parts/oem-ruger-ruger-a2-grip.png",
       }
     ],
     "price": null,
@@ -4019,7 +4019,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
         "retailer": "ruger",
         "url": "https://ruger.com/errorPages/404.html",
     photoVerified: true,
-    image: "/parts/oem-ruger-ruger-6-position-stock.png"
+    image: "/parts/oem-ruger-ruger-6-position-stock.png",
       }
     ],
     "price": null,
@@ -4037,7 +4037,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
         "retailer": "ruger",
         "url": "https://ruger.com/errorPages/404.html",
     photoVerified: true,
-    image: "/parts/ruger-ar556-mpr-upper.png"
+    image: "/parts/ruger-ar556-mpr-upper.png",
       }
     ],
     "price": null,
@@ -4055,7 +4055,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
         "retailer": "ruger",
         "url": "https://ruger.com/errorPages/404.html",
     photoVerified: true,
-    image: "/parts/ruger-ar556-sights.png"
+    image: "/parts/ruger-ar556-sights.png",
       }
     ],
     "price": null,
@@ -4073,7 +4073,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
         "retailer": "ruger",
         "url": "https://ruger.com/errorPages/404.html",
     photoVerified: true,
-    image: "/parts/ruger-ar556-mpr-barrel.png"
+    image: "/parts/ruger-ar556-mpr-barrel.png",
       }
     ],
     "price": null,
@@ -4091,7 +4091,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
         "retailer": "ruger",
         "url": "https://ruger.com/errorPages/404.html",
     photoVerified: true,
-    image: "/parts/ruger-ar556-mpr-rail.png"
+    image: "/parts/ruger-ar556-mpr-rail.png",
       }
     ],
     "price": null,
@@ -4109,7 +4109,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
         "retailer": "ruger",
         "url": "https://ruger.com/errorPages/404.html",
     photoVerified: true,
-    image: "/parts/ruger-ar556-mpr-lower.png"
+    image: "/parts/ruger-ar556-mpr-lower.png",
       }
     ],
     "price": null,
@@ -4127,7 +4127,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
         "retailer": "ruger",
         "url": "https://ruger.com/errorPages/404.html",
     photoVerified: true,
-    image: "/parts/oem-ruger-magpul-moe-sl-grip.png"
+    image: "/parts/oem-ruger-magpul-moe-sl-grip.png",
       }
     ],
     "price": null,
@@ -4145,7 +4145,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
         "retailer": "ruger",
         "url": "https://ruger.com/errorPages/404.html",
     photoVerified: true,
-    image: "/parts/oem-ruger-ruger-elite-452-2-stage-trigger.png"
+    image: "/parts/oem-ruger-ruger-elite-452-2-stage-trigger.png",
       }
     ],
     "price": null,
@@ -4163,7 +4163,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
         "retailer": "ruger",
         "url": "https://ruger.com/errorPages/404.html",
     photoVerified: true,
-    image: "/parts/oem-ruger-magpul-moe-sl-stock.png"
+    image: "/parts/oem-ruger-magpul-moe-sl-stock.png",
       }
     ],
     "price": null,
@@ -4181,7 +4181,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
         "retailer": "ruger",
         "url": "https://ruger.com/errorPages/404.html",
     photoVerified: true,
-    image: "/parts/oem-ruger-ruger-radial-port-muzzle-brake.png"
+    image: "/parts/oem-ruger-ruger-radial-port-muzzle-brake.png",
       }
     ],
     "price": null,
@@ -4727,7 +4727,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
         "retailer": "colt",
         "url": "https://www.colt.com/detail-page/msr/?attribute_pa_variant=carbine-cr6920",
     photoVerified: true,
-    image: "/parts/colt-cr6920-rail.webp"
+    image: "/parts/colt-cr6920-rail.webp",
       }
     ],
     "price": null,
@@ -4745,7 +4745,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
         "retailer": "colt",
         "url": "https://www.colt.com/detail-page/msr/?attribute_pa_variant=carbine-cr6920",
     photoVerified: true,
-    image: "/parts/colt-cr6920-barrel.webp"
+    image: "/parts/colt-cr6920-barrel.webp",
       }
     ],
     "price": null,
@@ -4763,7 +4763,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
         "retailer": "colt",
         "url": "https://www.colt.com/detail-page/msr/?attribute_pa_variant=carbine-cr6920",
     photoVerified: true,
-    image: "/parts/colt-cr6920-lower.webp"
+    image: "/parts/colt-cr6920-lower.webp",
       }
     ],
     "price": null,
@@ -4781,7 +4781,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
         "retailer": "colt",
         "url": "https://www.colt.com/detail-page/msr/?attribute_pa_variant=carbine-cr6920",
     photoVerified: true,
-    image: "/parts/colt-cr6920-upper.webp"
+    image: "/parts/colt-cr6920-upper.webp",
       }
     ],
     "price": null,
@@ -4799,7 +4799,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
         "retailer": "colt",
         "url": "https://www.colt.com/detail-page/msr/?attribute_pa_variant=carbine-cr6920",
     photoVerified: true,
-    image: "/parts/oem-colt-colt-single-stage-trigger.webp"
+    image: "/parts/oem-colt-colt-single-stage-trigger.webp",
       }
     ],
     "price": null,
@@ -4817,7 +4817,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
         "retailer": "colt",
         "url": "https://www.colt.com/detail-page/msr/?attribute_pa_variant=carbine-cr6920",
     photoVerified: true,
-    image: "/parts/oem-colt-colt-a2-grip.webp"
+    image: "/parts/oem-colt-colt-a2-grip.webp",
       }
     ],
     "price": null,
@@ -4835,7 +4835,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
         "retailer": "colt",
         "url": "https://www.colt.com/detail-page/msr/?attribute_pa_variant=carbine-cr6920",
     photoVerified: true,
-    image: "/parts/oem-colt-colt-6-position-stock.webp"
+    image: "/parts/oem-colt-colt-6-position-stock.webp",
       }
     ],
     "price": null,
@@ -4853,7 +4853,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
         "retailer": "iwi",
         "url": "https://iwi.us/firearms/zion-15/rifle-5-56-nato/",
     photoVerified: true,
-    image: "/parts/iwi-zion-15-lower.jpg"
+    image: "/parts/iwi-zion-15-lower.jpg",
       }
     ],
     "price": null,
@@ -4871,7 +4871,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
         "retailer": "iwi",
         "url": "https://iwi.us/firearms/zion-15/rifle-5-56-nato/",
     photoVerified: true,
-    image: "/parts/iwi-zion-15-upper.jpg"
+    image: "/parts/iwi-zion-15-upper.jpg",
       }
     ],
     "price": null,
@@ -4889,7 +4889,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
         "retailer": "iwi",
         "url": "https://iwi.us/firearms/zion-15/rifle-5-56-nato/",
     photoVerified: true,
-    image: "/parts/iwi-zion-15-barrel.jpg"
+    image: "/parts/iwi-zion-15-barrel.jpg",
       }
     ],
     "price": null,
@@ -4907,7 +4907,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
         "retailer": "iwi",
         "url": "https://iwi.us/firearms/zion-15/rifle-5-56-nato/",
     photoVerified: true,
-    image: "/parts/iwi-zion-15-rail.jpg"
+    image: "/parts/iwi-zion-15-rail.jpg",
       }
     ],
     "price": null,
@@ -4925,7 +4925,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
         "retailer": "iwi",
         "url": "https://iwi.us/firearms/zion-15/rifle-5-56-nato/",
     photoVerified: true,
-    image: "/parts/oem-iwi-b5-p-grip.jpg"
+    image: "/parts/oem-iwi-b5-p-grip.jpg",
       }
     ],
     "price": null,
@@ -4943,7 +4943,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
         "retailer": "iwi",
         "url": "https://iwi.us/firearms/zion-15/rifle-5-56-nato/",
     photoVerified: true,
-    image: "/parts/oem-iwi-iwi-single-stage-trigger.jpg"
+    image: "/parts/oem-iwi-iwi-single-stage-trigger.jpg",
       }
     ],
     "price": null,
@@ -5009,7 +5009,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
         "retailer": "iwi",
         "url": "https://iwi.us/firearms/zion-15/rifle-5-56-nato/",
     photoVerified: true,
-    image: "/parts/oem-iwi-b5-bravo-stock.jpg"
+    image: "/parts/oem-iwi-b5-bravo-stock.jpg",
       }
     ],
     "price": null,
@@ -5267,7 +5267,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
         "retailer": "fnamerica",
         "url": "https://fnamerica.com/products/fn-15-series/fn-15-srp-g2/",
     photoVerified: true,
-    image: "/parts/fn-15-srp-g2-upper.png"
+    image: "/parts/fn-15-srp-g2-upper.png",
       }
     ],
     "price": null,
@@ -5285,7 +5285,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
         "retailer": "fnamerica",
         "url": "https://fnamerica.com/products/fn-15-series/fn-15-srp-g2/",
     photoVerified: true,
-    image: "/parts/fn-15-srp-g2-lower.png"
+    image: "/parts/fn-15-srp-g2-lower.png",
       }
     ],
     "price": null,
@@ -5303,7 +5303,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
         "retailer": "fnamerica",
         "url": "https://fnamerica.com/products/fn-15-series/fn-15-srp-g2/",
     photoVerified: true,
-    image: "/parts/fn-15-srp-g2-barrel.png"
+    image: "/parts/fn-15-srp-g2-barrel.png",
       }
     ],
     "price": null,
@@ -5321,7 +5321,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
         "retailer": "fnamerica",
         "url": "https://fnamerica.com/products/fn-15-series/fn-15-srp-g2/",
     photoVerified: true,
-    image: "/parts/fn-15-srp-g2-rail.png"
+    image: "/parts/fn-15-srp-g2-rail.png",
       }
     ],
     "price": null,
@@ -5339,7 +5339,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
         "retailer": "fnamerica",
         "url": "https://fnamerica.com/products/fn-15-series/fn-15-srp-g2/",
     photoVerified: true,
-    image: "/parts/oem-fn-america-fn-single-stage-trigger.png"
+    image: "/parts/oem-fn-america-fn-single-stage-trigger.png",
       }
     ],
     "price": null,
@@ -5357,7 +5357,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
         "retailer": "fnamerica",
         "url": "https://fnamerica.com/products/fn-15-series/fn-15-srp-g2/",
     photoVerified: true,
-    image: "/parts/oem-fn-america-fn-collapsible-stock.png"
+    image: "/parts/oem-fn-america-fn-collapsible-stock.png",
       }
     ],
     "price": null,
@@ -5375,7 +5375,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
         "retailer": "fnamerica",
         "url": "https://fnamerica.com/products/fn-15-series/fn-15-srp-g2/",
     photoVerified: true,
-    image: "/parts/oem-fn-america-fn-pistol-grip.png"
+    image: "/parts/oem-fn-america-fn-pistol-grip.png",
       }
     ],
     "price": null,
