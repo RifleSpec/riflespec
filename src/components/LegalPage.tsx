@@ -1,6 +1,44 @@
-import { FIREARM_DISCLAIMER, FULL_AFFILIATE_DISCLOSURE, LEGAL_UPDATED, NON_AFFILIATION, RETAILER_LINK_TERMS } from "../legal"
+import { useEffect } from "react"
+import { FULL_AFFILIATE_DISCLOSURE, LEGAL_UPDATED, RETAILER_LINK_TERMS } from "../legal"
+import { LogoLink, MethodLink } from "./LogoLink"
 
-type LegalPath = "/disclosure" | "/privacy" | "/terms" | "/guides"
+const methodPage = {
+  kicker: "Build method",
+  title: "How the builder checks your list",
+  sections: [
+    {
+      heading: "Weight total",
+      body: [
+        "Each part has a weight in ounces. The builder adds them up and shows pounds and ounces.",
+        "Factory parts you already own stay at $0. They still count in the weight.",
+      ],
+    },
+    {
+      heading: "Gas and buffer",
+      body: [
+        "The gas tube has to match the barrel’s gas length. Mid-length barrel, carbine tube: that gets flagged. The tube will not reach the block.",
+        "Carbine, A5, and rifle buffers do not swap. A Mil-Spec stock will not clamp a commercial tube. An A5 tube will take a Mil-Spec carbine stock.",
+        "A complete carbine lower already has the grip, tube, buffer, and stock. Those rows stay up so you can see what came on the gun.",
+      ],
+    },
+    {
+      heading: "Rails, muzzles, and cans",
+      body: [
+        "A Picatinny light or grip will not clamp M-LOK or KeyMod unless the part has that mount, or you add a rail section.",
+        "Direct-thread can replaces the muzzle device. A HUB can needs a mount that matches the muzzle device you kept.",
+        "Short barrel on a rifle stock, and any suppressor, gets an NFA flag. That is a reminder. It is not an ATF call.",
+      ],
+    },
+    {
+      heading: "Price check",
+      body: [
+        "Start blank, or load a factory gun. Factory parts are marked Factory and Owned. Their price stays $0. Only parts you add change the total.",
+        "Green means the stored specs agree. Amber means read the note before you buy. Red means those specs fight.",
+        "Share Build copies the list. Buy Build opens each store in a new tab. You buy on their site.",
+      ],
+    },
+  ],
+}
 
 const PAGES: Record<LegalPath, { title: string; kicker: string; sections: { heading: string; body: string[] }[] }> = {
   "/disclosure": {
@@ -27,7 +65,7 @@ const PAGES: Record<LegalPath, { title: string; kicker: string; sections: { head
     ],
   },
   "/privacy": {
-    kicker: "Privacy",
+    kicker: "Data & privacy",
     title: "Privacy Policy",
     sections: [
       {
@@ -66,8 +104,6 @@ const PAGES: Record<LegalPath, { title: string; kicker: string; sections: { head
         heading: "The tool",
         body: [
           "RifleSpec lets you plan an AR-15 build, total the stored weights and listed prices, and read fitment notes that compare specs saved on each part. It is a planning aid. It is not a retailer, a gunsmith, an FFL, or a law firm.",
-          FIREARM_DISCLAIMER,
-          NON_AFFILIATION,
         ],
       },
       {
@@ -91,67 +127,97 @@ const PAGES: Record<LegalPath, { title: string; kicker: string; sections: { head
       },
     ],
   },
-  "/guides": {
-    kicker: "Build method",
-    title: "How RifleSpec plans a build",
-    sections: [
-      {
-        heading: "Weight is a running total, not a catalog sort",
-        body: [
-          "Every part in the catalog carries a stored weight in ounces. As you add, swap, or mark a part owned, RifleSpec adds those weights into one rifle total and shows both pounds and ounces. Owned factory parts still count toward weight. They drop out of the price only. That is how a loaded factory rifle and a stripped custom build stay comparable on the same scale.",
-        ],
-      },
-      {
-        heading: "Gas system and buffer checks",
-        body: [
-          "The gas tube has to match the barrel’s gas length. A mid-length barrel with a carbine gas tube is flagged because the tube will not reach the gas block. Buffer tubes, buffers, and stocks are checked as a system: carbine, A5, and rifle lengths are not interchangeable, and a Mil-Spec stock does not clamp a commercial tube. A5 tubes are the exception that still accept a Mil-Spec carbine stock. A complete carbine lower already includes the grip, tube, buffer, and stock, so those slots stay visible as what the rifle shipped with rather than as extra parts you must buy again.",
-        ],
-      },
-      {
-        heading: "Rails, muzzles, and suppressors",
-        body: [
-          "Picatinny parts do not mount on an M-LOK or KeyMod handguard unless the part includes the matching interface or you add a rail section that does. A direct-thread suppressor takes the place of the muzzle device. A HUB suppressor needs a mount that matches the muzzle device you kept. Short barrels on a rifle-length stock, and any suppressor, stay marked as NFA items so the legal status is visible in the plan. Those flags are reminders. They are not an ATF determination.",
-        ],
-      },
-      {
-        heading: "How to use it",
-        body: [
-          "Start empty, or load a factory rifle you already own. Factory parts are marked Factory and Owned, so their price is $0 and only parts you add increase the total. Green means the stored specs agree. Amber is a warning to read before you buy. Red is a hard conflict between those specs. Share Build copies the selection. Buy Build opens each retailer’s page in a new tab. The purchase happens at that retailer, under that retailer’s rules.",
-        ],
-      },
-    ],
-  },
+  "/method": methodPage,
+  "/guides": methodPage,
 }
 
 export function isLegalPath(path: string): path is LegalPath {
   return path in PAGES
 }
 
-export function LegalPage({ path }: { path: LegalPath }) {
+export type LegalPath = "/disclosure" | "/privacy" | "/terms" | "/method" | "/guides"
+
+function LegalCopy({ path, titleId }: { path: LegalPath; titleId?: string }) {
   const page = PAGES[path]
   return (
+    <>
+      <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-sky-300">{page.kicker}</p>
+      <h1 id={titleId} className="mt-2 pr-10 font-display text-3xl tracking-[0.06em] text-white sm:text-4xl">{page.title}</h1>
+      <p className="mt-2 text-xs text-slate-400">Updated {LEGAL_UPDATED}</p>
+      <div className="mt-8 space-y-8 text-sm leading-relaxed text-slate-300">
+        {page.sections.map((section) => (
+          <section key={section.heading}>
+            <h2 className="font-display text-xl tracking-[0.06em] text-white">{section.heading}</h2>
+            {section.body.map((paragraph) => (
+              <p key={paragraph.slice(0, 48)} className="mt-3">
+                {paragraph}
+              </p>
+            ))}
+          </section>
+        ))}
+      </div>
+    </>
+  )
+}
+
+export function LegalModal({ path, onClose }: { path: LegalPath; onClose: () => void }) {
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") onClose()
+    }
+    window.addEventListener("keydown", onKey)
+    const previous = document.body.style.overflow
+    document.body.style.overflow = "hidden"
+    return () => {
+      window.removeEventListener("keydown", onKey)
+      document.body.style.overflow = previous
+    }
+  }, [onClose])
+
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 p-4" onClick={onClose}>
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="legal-modal-title"
+        className="max-h-[85vh] w-full max-w-2xl overflow-y-auto rounded-xl border border-slate-800 bg-[#0b131e] p-6 text-slate-200 shadow-2xl"
+        onClick={(event) => event.stopPropagation()}
+      >
+        <div className="relative">
+          <button
+            type="button"
+            aria-label="Close"
+            onClick={onClose}
+            className="absolute top-0 right-0 grid h-9 w-9 place-items-center rounded-md border border-slate-700 text-xl leading-none text-slate-200 transition hover:border-cyan-400/60 hover:text-white"
+          >
+            ×
+          </button>
+          <div>
+            <LegalCopy path={path} titleId="legal-modal-title" />
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+export function LegalPage({ path }: { path: LegalPath }) {
+  return (
     <div className="min-h-screen bg-[#070d1a] text-slate-200">
-      <header className="border-b border-slate-800 px-4 py-4">
-        <a href="/" className="font-display text-lg tracking-[0.08em] text-white">
-          RifleSpec
-        </a>
+      <header className="z-30 w-full border-b border-slate-800/90 bg-slate-950/95 px-4 py-3.5 backdrop-blur-md sm:px-6">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+          <LogoLink />
+          <MethodLink current={path === "/method" || path === "/guides"} className="ml-auto" />
+        </div>
       </header>
       <main className="mx-auto max-w-3xl px-4 py-8">
-        <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-sky-300">{page.kicker}</p>
-        <h1 className="mt-2 font-display text-4xl tracking-[0.06em] text-white">{page.title}</h1>
-        <p className="mt-2 text-xs text-slate-400">Updated {LEGAL_UPDATED}</p>
-        <div className="mt-8 space-y-8 text-sm leading-relaxed text-slate-300">
-          {page.sections.map((section) => (
-            <section key={section.heading}>
-              <h2 className="font-display text-xl tracking-[0.06em] text-white">{section.heading}</h2>
-              {section.body.map((paragraph) => (
-                <p key={paragraph.slice(0, 48)} className="mt-3">
-                  {paragraph}
-                </p>
-              ))}
-            </section>
-          ))}
-        </div>
+        <a
+          href="/"
+          className="mb-4 inline-flex items-center gap-1.5 text-sm text-slate-400 transition hover:text-cyan-300"
+        >
+          Close / Go to Builder
+        </a>
+        <LegalCopy path={path} />
       </main>
     </div>
   )

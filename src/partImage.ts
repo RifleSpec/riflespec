@@ -1,70 +1,59 @@
 import { CAT } from "./categories"
-import { studioRenderPath } from "./studioRender"
 
-const PLACEHOLDER_SLUG: Record<string, string> = {
-  [CAT.lower]: "lower",
-  [CAT.upper]: "upper",
-  [CAT.barrel]: "barrel",
-  [CAT.gasBlock]: "gas-block",
-  [CAT.gasTube]: "gas-tube",
-  [CAT.handguard]: "handguard",
-  [CAT.muzzle]: "muzzle",
-  [CAT.bcg]: "bcg",
-  [CAT.charging]: "charging",
-  [CAT.trigger]: "trigger",
-  [CAT.lpk]: "lpk",
-  [CAT.grip]: "grip",
-  [CAT.bufferTube]: "buffer-tube",
-  [CAT.buffer]: "buffer",
-  [CAT.stock]: "stock",
-  [CAT.optic]: "optic",
-  [CAT.opticMount]: "optic-mount",
-  [CAT.irons]: "irons",
-  [CAT.suppressor]: "suppressor",
-  [CAT.suppressorMount]: "suppressor-mount",
-  [CAT.light]: "light",
-  [CAT.sling]: "sling",
-  [CAT.slingHw]: "sling-hw",
-  [CAT.bipod]: "bipod",
-  [CAT.magazine]: "magazine",
-  [CAT.rail]: "rail",
-  [CAT.foregrip]: "foregrip",
-  [CAT.cleaning]: "cleaning",
+const CATEGORY_ART: Record<string, string> = {
+  [CAT.lower]: "/parts/cat-lower.jpg",
+  [CAT.upper]: "/parts/cat-upper.jpg",
+  [CAT.barrel]: "/parts/cat-barrel.jpg",
+  [CAT.gasBlock]: "/parts/cat-gas.jpg",
+  [CAT.gasTube]: "/parts/cat-gas.jpg",
+  [CAT.handguard]: "/parts/cat-handguard.jpg",
+  [CAT.muzzle]: "/parts/cat-muzzle.jpg",
+  [CAT.bcg]: "/parts/cat-bcg.jpg",
+  [CAT.charging]: "/parts/cat-charging-handle.jpg",
+  [CAT.trigger]: "/parts/cat-trigger.jpg",
+  [CAT.lpk]: "/parts/cat-lower.jpg",
+  [CAT.grip]: "/parts/cat-grip.jpg",
+  [CAT.bufferTube]: "/parts/cat-buffer.jpg",
+  [CAT.buffer]: "/parts/cat-buffer.jpg",
+  [CAT.stock]: "/parts/cat-stock.jpg",
+  [CAT.optic]: "/parts/cat-optic.jpg",
+  [CAT.opticMount]: "/parts/cat-optic.jpg",
+  [CAT.irons]: "/parts/cat-optic.jpg",
+  [CAT.suppressor]: "/parts/cat-suppressor.jpg",
+  [CAT.suppressorMount]: "/parts/cat-suppressor.jpg",
+  [CAT.light]: "/parts/cat-accessory.jpg",
+  [CAT.sling]: "/parts/cat-accessory.jpg",
+  [CAT.slingHw]: "/parts/cat-accessory.jpg",
+  [CAT.bipod]: "/parts/cat-accessory.jpg",
+  [CAT.magazine]: "/parts/cat-magazine.jpg",
+  [CAT.rail]: "/parts/cat-accessory.jpg",
+  [CAT.foregrip]: "/parts/cat-accessory.jpg",
+  [CAT.cleaning]: "/parts/cat-accessory.jpg",
 }
 
+type ImagePart = {
+  category: string
+  brand?: string | null
+  model?: string | null
+  notes?: string | null
+}
+
+/** Blueprint plate for a slot. Sights and mounts share the optic plate; gear shares the accessory plate. */
 export function placeholderForCategory(category: string): string {
-  return `/placeholders/${PLACEHOLDER_SLUG[category] ?? "part"}.svg`
+  return CATEGORY_ART[category] ?? "/parts/cat-accessory.jpg"
 }
 
-function safeImageUrl(value: string | null | undefined): string | null {
-  const raw = value?.trim() ?? ""
-  if (!raw) return null
-  if (raw.startsWith("/") && !raw.startsWith("//")) return raw
-  try {
-    const url = new URL(raw)
-    if (url.protocol === "https:" || url.protocol === "http:") return url.toString()
-  } catch {
-    return null
-  }
-  return null
+function isBarrel(category: string): boolean {
+  return category === CAT.barrel || category.toLowerCase() === "barrel"
 }
 
-/** Verified photo, otherwise a single-part studio render. */
-export function getPartImageSrc(
-  part: {
-    image?: string | null
-    image_url?: string | null
-    category: string
-    brand?: string | null
-    model?: string | null
-    photoVerified?: boolean | null
-  },
-  failed = false,
-): string {
-  if (!failed && part.photoVerified === true) {
-    const photo = safeImageUrl(part.image) ?? safeImageUrl(part.image_url)
-    if (photo && !photo.includes("/parts/renders/")) return photo
+/** Every part renders its category blueprint. Stored photo URLs and photoVerified are not used. */
+export function getPartImageSrc(part: ImagePart): string {
+  if (isBarrel(part.category)) return "/parts/cat-barrel.jpg"
+  const text = `${part.brand ?? ""} ${part.model ?? ""} ${part.notes ?? ""}`
+  const ownsItsPlate = part.category in CATEGORY_ART && part.category !== CAT.upper
+  if (!ownsItsPlate && /complete\s+rifle(?!\s+lower)|barreled\s+upper|complete\s+upper/i.test(text) && part.category !== CAT.lower) {
+    return "/parts/cat-upper.jpg"
   }
-  if (part.image?.startsWith("/parts/renders/")) return part.image
-  return studioRenderPath(part)
+  return placeholderForCategory(part.category)
 }

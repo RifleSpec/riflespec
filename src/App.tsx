@@ -5,7 +5,7 @@ import { BuyDrawer } from "./components/BuyDrawer"
 import { PartDrawer } from "./components/PartDrawer"
 import { LandingPage } from "./components/LandingPage"
 import { GuideModal } from "./components/GuideModal"
-import { isLegalPath, LegalPage } from "./components/LegalPage"
+import { isLegalPath, LegalModal, LegalPage, type LegalPath } from "./components/LegalPage"
 import { SiteFooter } from "./components/SiteFooter"
 import { SummaryBar } from "./components/SummaryBar"
 import { PRESET_RIFLES, slotsFor, type FactoryRifle } from "./data/presetRifles"
@@ -78,7 +78,31 @@ export default function App() {
   const [toast, setToast] = useState<string | null>(null)
   const [showLanding, setShowLanding] = useState(() => entryToken() === "pending")
   const [guideOpen, setGuideOpen] = useState(false)
+  const [legalOpen, setLegalOpen] = useState<LegalPath | null>(null)
   const entry = useRef<string>(entryToken())
+
+  useEffect(() => {
+    const onClick = (event: MouseEvent) => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+      const anchor = (event.target as Element | null)?.closest("a")
+      if (!anchor || anchor.target === "_blank") return
+      const href = anchor.getAttribute("href")
+      if (!href || href.startsWith("#") || href.startsWith("mailto:")) return
+      let url: URL
+      try {
+        url = new URL(href, window.location.origin)
+      } catch {
+        return
+      }
+      if (url.origin !== window.location.origin) return
+      const next = url.pathname.replace(/\/+$/, "") || "/"
+      if (!isLegalPath(next)) return
+      event.preventDefault()
+      setLegalOpen(next)
+    }
+    document.addEventListener("click", onClick)
+    return () => document.removeEventListener("click", onClick)
+  }, [])
 
   useEffect(() => {
     let cancel = false
@@ -268,12 +292,18 @@ export default function App() {
       <div className="min-h-screen">
         <LegalPage path={path} />
         <SiteFooter />
+        {legalOpen && <LegalModal path={legalOpen} onClose={() => setLegalOpen(null)} />}
       </div>
     )
   }
 
   if (showLanding) {
-    return <LandingPage onCustom={startCustom} onSelectRifle={loadRifle} />
+    return (
+      <>
+        <LandingPage onCustom={startCustom} onSelectRifle={loadRifle} />
+        {legalOpen && <LegalModal path={legalOpen} onClose={() => setLegalOpen(null)} />}
+      </>
+    )
   }
 
   return (
@@ -286,33 +316,9 @@ export default function App() {
         onShare={() => void share()}
         onClear={clear}
         onHome={() => setShowLanding(true)}
-        onHelp={() => setGuideOpen(true)}
       />
       {guideOpen && <GuideModal onClose={() => setGuideOpen(false)} />}
       <main className="mx-auto w-full min-w-0 max-w-6xl px-4 pt-6 pb-10">
-        <div className="mb-5 w-full min-w-0 max-w-full">
-          <p className="max-w-3xl whitespace-normal break-words text-sm leading-relaxed text-slate-300">
-            Pick your parts below to track live weight, cost, and fitment. Toggle{" "}
-            <strong className="font-semibold text-white">Owned</strong> on parts you already have to exclude their
-            price, then hit <strong className="font-semibold text-white">Share Build</strong> to copy a link.
-          </p>
-          <div className="my-3 border-t border-slate-800" />
-          <p className="flex flex-wrap items-center gap-2 text-xs text-slate-400">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-2.5 py-0.5 font-medium text-cyan-300">
-              Work in Progress
-            </span>
-            <span>
-              Send any feedback or part requests to{" "}
-              <a
-                href="mailto:help@riflespec.com"
-                className="font-semibold text-amber-400 underline-offset-2 hover:text-amber-300 hover:underline"
-              >
-                help@riflespec.com
-              </a>.
-            </span>
-          </p>
-        </div>
-
         {error && (
           <div className="rounded-lg border border-bad/40 bg-bad/10 px-4 py-4 text-sm text-white">
             <p className="font-medium">The Parts catalog did not load.</p>
@@ -356,6 +362,7 @@ export default function App() {
                 return { ...current, [category]: { ...slot, owned, bought: owned ? false : slot.bought } }
               })
             }
+            onHelp={() => setGuideOpen(true)}
             onRemove={(category) =>
               commit((current) => {
                 const next = { ...current }
@@ -373,6 +380,7 @@ export default function App() {
       </main>
 
       <SiteFooter />
+      {legalOpen && <LegalModal path={legalOpen} onClose={() => setLegalOpen(null)} />}
 
       {active && parts && (
         <PartDrawer

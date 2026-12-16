@@ -4,7 +4,7 @@ const LINKS = [
   { href: "/disclosure", label: "Affiliate Disclosure" },
   { href: "/privacy", label: "Privacy Policy" },
   { href: "/terms", label: "Terms of Use" },
-  { href: "/guides", label: "Build Method" },
+  { href: "/method", label: "Build Method" },
 ]
 
 export function SiteFooter() {

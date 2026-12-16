@@ -3,7 +3,6 @@ import { useEffect, useRef, useState, type CSSProperties } from "react"
 import { ALL_CATEGORIES, CAT, CORE_GROUPS, SECTIONS, extraCategories } from "../categories"
 import { hiddenCategories, isCompleteLower, isDirectThreadSuppressor, muzzleFitsSuppressor } from "../compatibility"
 import { isQdMountSystem } from "../data/parts"
-import { PartThumb } from "./PartThumb"
 import { cx } from "../cx"
 import { formatMoney, formatOz, inlineSpecs, partWeightOz } from "../format"
 import type { Issue, Loadout, Part, Severity } from "../types"
@@ -141,8 +140,7 @@ function SlotRow({
       <div className="min-w-0 px-4 py-3">
         <div className="flex min-w-0 flex-col gap-3 md:flex-row md:items-center md:justify-between">
           <div className="min-w-0">
-            <button type="button" className="flex items-center gap-3 text-left" onClick={() => onChoose(category)}>
-              <PartThumb key={selection.part.part_id} part={selection.part} />
+            <button type="button" className="text-left" onClick={() => onChoose(category)}>
               <span className="min-w-0">
                 <p className="text-[11px] uppercase tracking-[0.14em] text-cyan">{selection.part.brand}</p>
                 <p className="text-sm font-medium text-white">
@@ -275,6 +273,7 @@ export function BuildSheet({
   onBuy,
   onToggleOwned,
   onRemove,
+  onHelp,
 }: {
   parts: Part[]
   loadout: Loadout
@@ -283,6 +282,7 @@ export function BuildSheet({
   onBuy: (category: string) => void
   onToggleOwned: (category: string) => void
   onRemove: (category: string) => void
+  onHelp: () => void
 }) {
   const extras = extraCategories(parts.map((part) => part.category))
   const sections = extras.length
@@ -334,7 +334,16 @@ export function BuildSheet({
 
   return (
     <div className="space-y-4">
-      <AffiliateNotice />
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <AffiliateNotice compact />
+        <button
+          type="button"
+          onClick={onHelp}
+          className="rounded-md border border-emerald-500/60 bg-emerald-500/15 px-4 py-1.5 text-sm font-medium text-emerald-300 transition hover:bg-emerald-500/25 hover:text-emerald-200"
+        >
+          Need Help?
+        </button>
+      </div>
       {sections.map((section) => {
         const visible = section.categories.filter((category) => !hidden.has(category))
         const picked = visible.filter((category) => loadout[category]).length
