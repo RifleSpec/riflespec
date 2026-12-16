@@ -1,0 +1,128 @@
+﻿import fs from 'node:fs';
+import path from 'node:path';
+import { chromium } from 'playwright';
+
+const SUPABASE_URL = 'https://wqaeedcaryihtnlyeezg.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_8A6dTVmKxDAU65Xi5wbN1A_nFLHO02f';
+
+const res = await fetch(`${SUPABASE_URL}/rest/v1/Parts?select=part_id,category,brand,model`, {
+  headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}` }
+});
+const remoteParts = res.ok ? await res.json() : [];
+const partMap = new Map();
+for (const row of remoteParts) {
+  if (row.part_id) partMap.set(row.part_id, { id: row.part_id, brand: row.brand || '', model: row.model || '' });
+}
+
+const partsPath = 'src/data/parts.ts';
+const partsRaw = fs.readFileSync(partsPath, 'utf8');
+const callRegex = /listedPart\(\s*["']([^"']+)["']\s*,\s*CAT\.\w+\s*,\s*["']([^"']+)["']\s*,\s*["']([^"']+)["']/g;
+let m;
+while ((m = callRegex.exec(partsRaw)) !== null) {
+  if (!partMap.has(m[1])) partMap.set(m[1], { id: m[1], brand: m[2], model: m[3] });
+}
+
+fs.mkdirSync('public/parts', { recursive: true });
+const existingFiles = new Map();
+for (const file of fs.readdirSync('public/parts')) {
+  const full = path.join('public/parts', file);
+  if (fs.statSync(full).size >= 3000) {
+    existingFiles.set(path.parse(file).name, `/parts/${file}`);
+  }
+}
+
+const missing = [...partMap.values()].filter(p => !existingFiles.has(p.id) && !p.id.startsWith('oem-'));
+console.log(`Already have: ${existingFiles.size} | Searching Bing Images for remaining: ${missing.length}`);
+
+function buildCleanQuery(part) {
+  const fullName = part.model.toLowerCase().startsWith(part.brand.toLowerCase())
+    ? part.model
+    : `${part.brand} ${part.model}`;
+  return fullName
+    .replace(/\s*-\s*(Anodized Black|Black|FDE|Flat Dark Earth|ODG|OD Green|Burnt Bronze|Tungsten|Sniper Grey|Gray|Coyote|Tan)\b/gi, '')
+    .replace(/[()"/]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+const browser = await chromium.launch({ headless: true });
+const context = await browser.newContext({
+  userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36'
+});
+
+let downloaded = 0;
+let processed = 0;
+const queue = [...missing];
+
+async function worker() {
+  const page = await context.newPage();
+  while (queue.length > 0) {
+    const part = queue.shift();
+    const query = `${buildCleanQuery(part)} ar15`;
+    const searchUrl = `https://www.bing.com/images/search?q=${encodeURIComponent(query)}&first=1`;
+
+    try {
+      await Promise.race([
+        (async () => {
+          await page.goto(searchUrl, { waitUntil: 'domcontentloaded', timeout: 8000 });
+          await page.waitForSelector('a.iusc', { timeout: 4000 }).catch(() => {});
+
+          const imgUrls = await page.evaluate(() => {
+            const urls = [];
+            for (const a of document.querySelectorAll('a.iusc')) {
+              try {
+                const meta = JSON.parse(a.getAttribute('m') || '{}');
+                if (meta.murl && meta.murl.startsWith('http') && !meta.murl.endsWith('.svg')) {
+                  urls.push(meta.murl);
+                }
+              } catch {}
+              if (urls.length >= 4) break;
+            }
+            return urls;
+          });
+
+          for (const imgUrl of imgUrls) {
+            try {
+              const imgRes = await context.request.get(imgUrl, { timeout: 5000 });
+              if (!imgRes.ok()) continue;
+              const ctype = (imgRes.headers()['content-type'] || '').toLowerCase();
+              if (!ctype.startsWith('image/') || ctype.includes('svg')) continue;
+              const buf = await imgRes.body();
+              if (buf.length >= 3000) {
+                const ext = ctype.includes('png') ? 'png' : ctype.includes('webp') ? 'webp' : 'jpg';
+                const outName = `${part.id}.${ext}`;
+                fs.writeFileSync(path.join('public/parts', outName), buf);
+                existingFiles.set(part.id, `/parts/${outName}`);
+                downloaded++;
+                break;
+              }
+            } catch {}
+          }
+        })(),
+        new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), 11000))
+      ]);
+    } catch {}
+
+    processed++;
+    if (processed % 15 === 0 || processed === missing.length) {
+      console.log(`Progress: ${processed}/${missing.length} searched | Downloaded: ${downloaded}`);
+    }
+  }
+  await page.close();
+}
+
+await Promise.all(Array.from({ length: 5 }, () => worker()));
+await browser.close();
+
+const sortedEntries = [...existingFiles.entries()]
+  .sort((a, b) => a[0].localeCompare(b[0]))
+  .map(([id, rel]) => `  "${id}": "${rel}",`)
+  .join('\n');
+
+const updatedParts = partsRaw.replace(
+  /(\/\/ catalog-images:start\r?\nexport const CATALOG_IMAGES: Record<string, string> = \{)[\s\S]*?(\r?\n\};\r?\n\/\/ catalog-images:end)/,
+  `$1\n${sortedEntries}$2`
+);
+
+fs.writeFileSync(partsPath, updatedParts, 'utf8');
+console.log(`\nDone! Downloaded ${downloaded} fallback photos. Total wired into CATALOG_IMAGES: ${existingFiles.size}`);

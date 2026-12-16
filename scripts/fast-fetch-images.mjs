@@ -5,7 +5,6 @@ import { chromium } from 'playwright';
 const SUPABASE_URL = 'https://wqaeedcaryihtnlyeezg.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_8A6dTVmKxDAU65Xi5wbN1A_nFLHO02f';
 
-// 1. Load parts from Supabase + parts.ts
 const res = await fetch(`${SUPABASE_URL}/rest/v1/Parts?select=part_id,category,brand,model`, {
   headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}` }
 });
@@ -23,7 +22,6 @@ while ((m = callRegex.exec(partsRaw)) !== null) {
   if (!partMap.has(m[1])) partMap.set(m[1], { id: m[1], brand: m[2], model: m[3] });
 }
 
-// 2. Check existing files in public/parts/
 fs.mkdirSync('public/parts', { recursive: true });
 const existingFiles = new Map();
 for (const file of fs.readdirSync('public/parts')) {
@@ -55,7 +53,6 @@ const context = await browser.newContext({
   userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36'
 });
 
-// Block heavy fonts/stylesheets/analytics so search pages load in <1s
 await context.route('**/*', route => {
   const type = route.request().resourceType();
   if (type === 'font' || type === 'stylesheet' || type === 'media') return route.abort();
@@ -76,14 +73,19 @@ async function worker() {
     try {
       await Promise.race([
         (async () => {
-          await page.goto(searchUrl, { waitUntil: 'commit', timeout: 7000 });
-          await page.waitForSelector('ul.products li.product img, .woocommerce-info', { timeout: 5000 }).catch(() => {});
+          await page.goto(searchUrl, { waitUntil: 'domcontentloaded', timeout: 8000 });
           const imgUrl = await page.evaluate(() => {
-            const imgs = Array.from(document.querySelectorAll('ul.products li.product img, .product-small img, .woocommerce-LoopProduct-link img'));
+            const imgs = Array.from(document.querySelectorAll('img[src*="wp-content/uploads/"]'));
             for (const img of imgs) {
-              const src = img.getAttribute('data-src') || img.getAttribute('src') || '';
-              if (src.startsWith('http') && !src.includes('placeholder') && !src.endsWith('.svg')) {
-                return src.replace(/-\d+x\d+(?=\.[a-z]+$)/i, '');
+              const src = img.getAttribute('src') || '';
+              if (
+                src.startsWith('http') &&
+                !src.includes('logo') &&
+                !src.includes('banner') &&
+                !src.includes('icon') &&
+                !src.endsWith('.svg')
+              ) {
+                return src;
               }
             }
             return null;
@@ -103,7 +105,7 @@ async function worker() {
             }
           }
         })(),
-        new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), 9000))
+        new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), 9500))
       ]);
     } catch {}
 
@@ -118,7 +120,6 @@ async function worker() {
 await Promise.all(Array.from({ length: 6 }, () => worker()));
 await browser.close();
 
-// 3. Rewrite CATALOG_IMAGES in src/data/parts.ts
 const sortedEntries = [...existingFiles.entries()]
   .sort((a, b) => a[0].localeCompare(b[0]))
   .map(([id, rel]) => `  "${id}": "${rel}",`)
