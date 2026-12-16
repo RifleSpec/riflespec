@@ -1,7 +1,7 @@
 ﻿import fs from 'node:fs';
 
 const partsSrc = fs.readFileSync('src/data/parts.ts', 'utf8');
-const catalogMatch = partsSrc.match(/\/\/ catalog-images:start\r?\nexport const CATALOG_IMAGES: Record<string, string> = \{([\s\S]*?)\r?\n\};\r?\n\/\/ catalog-images:end/);
+const catalogMatch = partsSrc.match(/export const CATALOG_IMAGES: Record<string, string> = \{([\s\S]*?)\r?\n\};\r?\n\/\/ catalog-images:end/);
 if (!catalogMatch) throw new Error('Could not find CATALOG_IMAGES block');
 
 const catalogMap = new Map();
@@ -13,7 +13,6 @@ for (const line of catalogMatch[1].split(/\r?\n/)) {
 let offersSrc = fs.readFileSync('src/data/offers.ts', 'utf8');
 let updatedOffers = 0;
 
-// Update existing PART_OFFERS entries that have a CATALOG_IMAGES photo
 offersSrc = offersSrc.replace(/("([a-zA-Z0-9_-]+)"\s*:\s*\{)([\s\S]*?)(\n\s*\},?)/g, (full, head, id, body, tail) => {
   const img = catalogMap.get(id);
   if (!img) return full;
