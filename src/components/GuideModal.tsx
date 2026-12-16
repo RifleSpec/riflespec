@@ -62,7 +62,11 @@ export function GuideModal({ onClose }: { onClose: () => void }) {
           <section>
             <h3 className="text-xs font-semibold uppercase tracking-[0.16em] text-emerald-300">4. Tools along the top</h3>
             <p className="mt-2">
-              <strong className="font-semibold text-white">Need Help?</strong> opens this guide without clearing your build. Percent-off badges compare street price against MSRP. Part photos open in a click-to-zoom lightbox.{" "}
+              <strong className="font-semibold text-white">Need Help?</strong> opens this guide without clearing your build. This site is a prototype. Send feedback to{" "}
+              <a href="mailto:info@riflespec.com" className="font-semibold text-emerald-200 underline underline-offset-2 hover:text-white">
+                info@riflespec.com
+              </a>
+              . Percent-off badges compare street price against MSRP. Part photos open in a click-to-zoom lightbox.{" "}
               <strong className="font-semibold text-white">Share Build</strong> copies a link to your current configuration.{" "}
               <strong className="font-semibold text-white">Buy Build</strong> opens each selected retailer in a new tab and marks those parts as{" "}
               <strong className="font-semibold text-white">Bought</strong> in your list. RifleSpec does not sell firearms or parts; age verification and local legal compliance are handled by the retailer at checkout.

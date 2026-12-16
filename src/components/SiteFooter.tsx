@@ -19,6 +19,12 @@ export function SiteFooter() {
           ))}
         </nav>
         <p>
+          Prototype · Feedback:{" "}
+          <a href="mailto:info@riflespec.com" className="text-slate-300 underline-offset-2 hover:text-white hover:underline">
+            info@riflespec.com
+          </a>
+        </p>
+        <p>
           <strong className="font-semibold text-slate-200">FTC Affiliate Disclosure. </strong>
           {FULL_AFFILIATE_DISCLOSURE}
         </p>

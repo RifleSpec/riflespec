@@ -318,7 +318,7 @@ export default function App() {
         onHome={() => setShowLanding(true)}
       />
       {guideOpen && <GuideModal onClose={() => setGuideOpen(false)} />}
-      <main className="mx-auto w-full min-w-0 max-w-6xl px-4 pt-6 pb-10">
+      <main className="mx-auto w-full min-w-0 max-w-6xl px-4 pt-3 pb-10">
         {error && (
           <div className="rounded-lg border border-bad/40 bg-bad/10 px-4 py-4 text-sm text-white">
             <p className="font-medium">The Parts catalog did not load.</p>

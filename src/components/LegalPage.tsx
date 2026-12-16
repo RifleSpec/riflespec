@@ -91,7 +91,7 @@ const PAGES: Record<LegalPath, { title: string; kicker: string; sections: { head
         heading: "Sharing",
         body: [
           "Share Build copies a link that encodes the selected part ids. Anyone with that link can open the same selection. Do not share a build if you do not want the part list to be visible.",
-          "Questions about this policy can be sent to help@riflespec.com.",
+          "Questions about this policy can be sent to info@riflespec.com.",
         ],
       },
     ],
