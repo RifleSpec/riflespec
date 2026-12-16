@@ -1,13 +1,14 @@
 import { Check, ExternalLink } from "lucide-react"
-import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react"
+import { useEffect, useRef, useState, type CSSProperties } from "react"
 import { ALL_CATEGORIES, CAT, CORE_GROUPS, SECTIONS, extraCategories } from "../categories"
 import { hiddenCategories, isCompleteLower, isDirectThreadSuppressor, muzzleFitsSuppressor } from "../compatibility"
 import { isQdMountSystem } from "../data/parts"
 import { PartThumb } from "./PartThumb"
 import { cx } from "../cx"
-import { formatMoney, formatOz, formatWeightPair, inlineSpecs, partWeightOz } from "../format"
-import { buildPrice, buildSavings, buildWeightOz, generateRequestedBuild, generateSmartBuild, type SmartGoal } from "../smartBuilds"
-import type { Build, Issue, Loadout, Part, Severity } from "../types"
+import { formatMoney, formatOz, inlineSpecs, partWeightOz } from "../format"
+import type { Issue, Loadout, Part, Severity } from "../types"
+import { AffiliateNotice } from "./AffiliateNotice"
+import { RetailerLink } from "./RetailerLink"
 import { buildAffiliateUrl, partBuyUrl, partRetailerLabel, partStreetPrice, retailerFromUrl } from "../utils/links"
 
 function Chevron({ open }: { open: boolean }) {
@@ -178,9 +179,9 @@ function SlotRow({
                 </span>
               )}
               {partBuyUrl(selection.part) ? (
-                <a href={buildAffiliateUrl(partBuyUrl(selection.part))} target="_blank" rel="noreferrer" className="text-cyan hover:text-flare">
+                <RetailerLink href={buildAffiliateUrl(partBuyUrl(selection.part))} className="text-cyan hover:text-flare">
                   {retailerFromUrl(partBuyUrl(selection.part)) ? `at ${partRetailerLabel(selection.part)}` : partRetailerLabel(selection.part)}
-                </a>
+                </RetailerLink>
               ) : (
                 partRetailerLabel(selection.part)
               )}
@@ -200,19 +201,14 @@ function SlotRow({
               )}
             </div>
             {!selection.owned && partBuyUrl(selection.part) && (
-              <button
-                type="button"
-                onClick={() => {
-                  const url = partBuyUrl(selection.part)
-                  if (!url) return
-                  window.open(buildAffiliateUrl(url), "_blank", "noopener,noreferrer")
-                  onBuy(category)
-                }}
+              <RetailerLink
+                href={buildAffiliateUrl(partBuyUrl(selection.part))}
+                onClick={() => onBuy(category)}
                 className="inline-flex items-center gap-1 rounded-md border border-cyan-500/40 bg-cyan-500/10 px-2.5 py-1 text-xs font-semibold text-cyan-300 transition hover:bg-cyan-500/20 hover:text-white"
               >
                 Buy
                 <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-              </button>
+              </RetailerLink>
             )}
             <button
               type="button"
@@ -279,17 +275,14 @@ export function BuildSheet({
   onBuy,
   onToggleOwned,
   onRemove,
-  onApplyBuild,
 }: {
   parts: Part[]
-  build: Build
   loadout: Loadout
   issues: Issue[]
   onChoose: (category: string) => void
   onBuy: (category: string) => void
   onToggleOwned: (category: string) => void
   onRemove: (category: string) => void
-  onApplyBuild: (build: Build) => void
 }) {
   const extras = extraCategories(parts.map((part) => part.category))
   const sections = extras.length
@@ -304,8 +297,6 @@ export function BuildSheet({
   })
   const [groupsOpen, setGroupsOpen] = useState<Record<string, boolean>>({})
   const [pulse, setPulse] = useState<{ token: number; scroll: string; cards: readonly string[] } | null>(null)
-  const [request, setRequest] = useState("")
-  const [requestNote, setRequestNote] = useState<string | null>(null)
   const hidden = hiddenCategories(loadout)
   const previousFactory = useRef("")
   const factoryKey = Object.values(loadout)
@@ -341,82 +332,9 @@ export function BuildSheet({
     setPulse({ token: Date.now(), scroll: `build-group-${groupId}`, cards: [groupId] })
   }
 
-  const quickBuilds = useMemo(() => {
-    const recipes: { goal: SmartGoal; title: string }[] = [
-      { goal: "deal", title: "Today's Best Deal Build" },
-      { goal: "budget", title: "Budget Build" },
-      { goal: "lightest", title: "Lightest Build" },
-      { goal: "rated", title: "Highest-Rated Build" },
-    ]
-    return recipes.map((recipe) => {
-      const next = generateSmartBuild(parts, recipe.goal)
-      const detail =
-        recipe.goal === "deal"
-          ? `Save ${formatMoney(buildSavings(parts, next))} today`
-          : recipe.goal === "lightest"
-            ? formatWeightPair(buildWeightOz(parts, next))
-            : recipe.goal === "budget"
-              ? formatMoney(buildPrice(parts, next))
-              : ""
-      return { ...recipe, next, detail }
-    })
-  }, [parts])
-
-  function runRequest(prompt: string) {
-    const next = generateRequestedBuild(parts, prompt)
-    if (Object.keys(next).length === 0) {
-      setRequestNote("No buyable parts matched that request.")
-      return
-    }
-    setRequestNote(null)
-    onApplyBuild(next)
-  }
-
   return (
     <div className="space-y-4">
-      <section aria-label="Build Generator" className="rounded-2xl border border-slate-800 bg-slate-950/70 p-4">
-        <h2 className="font-display text-lg tracking-[0.12em] text-white">BUILD GENERATOR</h2>
-        <p className="mt-1 whitespace-normal text-xs leading-relaxed text-slate-400">
-          Describe a rifle, or use a quick build. Every part is buyable and checked for fitment.
-        </p>
-        <form
-          className="mt-3 flex flex-col gap-2 sm:flex-row"
-          onSubmit={(event) => {
-            event.preventDefault()
-            const prompt = request.trim()
-            if (!prompt) return
-            runRequest(prompt)
-          }}
-        >
-          <input
-            value={request}
-            onChange={(event) => setRequest(event.target.value)}
-            placeholder='e.g., Lightweight 11.5" suppressed build under $1,400...'
-            aria-label="Describe the rifle you want"
-            className="h-10 min-w-0 flex-1 rounded-md border border-line bg-bg px-3 text-sm text-white outline-none placeholder:text-mute focus:border-cyan"
-          />
-          <button
-            type="submit"
-            className="inline-flex h-10 shrink-0 items-center justify-center rounded-md bg-cyan px-4 text-sm font-semibold text-slate-950 hover:bg-cyan-300"
-          >
-            Build It
-          </button>
-        </form>
-        {requestNote && <p className="mt-2 text-xs text-amber-200">{requestNote}</p>}
-        <div className="mt-3 grid grid-cols-1 gap-2 md:grid-cols-4">
-          {quickBuilds.map((recipe) => (
-            <button
-              key={recipe.goal}
-              type="button"
-              onClick={() => onApplyBuild(recipe.next)}
-              className="rounded-full border border-slate-700 bg-slate-900 px-3 py-1.5 text-center text-xs font-semibold text-slate-200 hover:border-cyan-500/50"
-            >
-              {recipe.title}
-              {recipe.detail ? <span className="ml-1.5 font-normal text-slate-400">{recipe.detail}</span> : null}
-            </button>
-          ))}
-        </div>
-      </section>
+      <AffiliateNotice />
       {sections.map((section) => {
         const visible = section.categories.filter((category) => !hidden.has(category))
         const picked = visible.filter((category) => loadout[category]).length

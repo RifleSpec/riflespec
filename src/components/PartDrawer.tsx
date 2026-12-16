@@ -6,6 +6,8 @@ import { cx } from "../cx"
 import { formatMoney, formatOz, inlineSpecs, partWeightOz } from "../format"
 import type { Loadout, Part } from "../types"
 import { bestDealId } from "../smartBuilds"
+import { AffiliateNotice } from "./AffiliateNotice"
+import { RetailerLink } from "./RetailerLink"
 import { buildAffiliateUrl, partBuyUrl, partRetailerLabel, partStreetPrice, percentOffMsrp, retailerFromUrl, visibleMsrp } from "../utils/links"
 
 type SortKey = "price-asc" | "price-desc" | "weight-asc" | "weight-desc" | "rating-desc" | "brand-asc"
@@ -301,6 +303,7 @@ export function PartDrawer({
         </div>
 
         <div className="flex-1 space-y-3 overflow-y-auto px-4 py-4">
+          <AffiliateNotice />
           {directThreadCan && suppressor && (
             <p className="rounded-lg border border-sky-400/40 bg-sky-500/10 px-3 py-2 text-sm text-sky-100">
               {suppressor.brand} {suppressor.model} threads directly onto the barrel. A separate muzzle device is not used with this suppressor.
@@ -400,9 +403,9 @@ export function PartDrawer({
                           </span>
                         )}
                         {partBuyUrl(part) ? (
-                          <a href={buildAffiliateUrl(partBuyUrl(part))} target="_blank" rel="noreferrer" className="text-cyan hover:text-flare">
+                          <RetailerLink href={buildAffiliateUrl(partBuyUrl(part))} className="text-cyan hover:text-flare">
                             {retailerFromUrl(partBuyUrl(part)) ? `at ${partRetailerLabel(part)}` : partRetailerLabel(part)}
-                          </a>
+                          </RetailerLink>
                         ) : (
                           partRetailerLabel(part)
                         )}

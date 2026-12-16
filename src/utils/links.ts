@@ -1,5 +1,8 @@
 import type { Part } from "../types"
 
+/** Required on every outbound retailer link. Sponsored is the FTC/affiliate relationship. */
+export const RETAILER_REL = "nofollow sponsored noopener noreferrer"
+
 /** Outbound product links. Affiliate parameters can be added here later. */
 export function buildAffiliateUrl(rawUrl: string): string {
   if (!rawUrl) return ""

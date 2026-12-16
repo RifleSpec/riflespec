@@ -2,6 +2,8 @@ import { Check, ExternalLink } from "lucide-react"
 import { useEffect, type ReactNode } from "react"
 import { formatMoney } from "../format"
 import type { Part } from "../types"
+import { AffiliateNotice } from "./AffiliateNotice"
+import { RetailerLink } from "./RetailerLink"
 import { buildAffiliateUrl, partBuyUrl, partRetailerLabel, partStreetPrice, percentOffMsrp, retailerFromUrl, visibleMsrp } from "../utils/links"
 
 export interface CartItem {
@@ -69,6 +71,7 @@ export function BuyDrawer({
         </div>
 
         <div className="flex-1 space-y-6 overflow-y-auto px-4 py-4">
+          <AffiliateNotice />
           <section className="space-y-3">
             <h3 className="text-[10px] font-semibold uppercase tracking-[0.18em] text-mute">To Buy ({rows.length})</h3>
             <p className="text-xs leading-relaxed text-slate-400">
@@ -98,20 +101,14 @@ export function BuyDrawer({
                     Bought
                   </button>
                 ) : partBuyUrl(item.part) ? (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      const buyUrl = partBuyUrl(item.part)
-                      if (buyUrl) {
-                        window.open(buildAffiliateUrl(buyUrl), "_blank", "noopener,noreferrer")
-                      }
-                      onToggleBought(item)
-                    }}
+                  <RetailerLink
+                    href={buildAffiliateUrl(partBuyUrl(item.part))}
+                    onClick={() => onToggleBought(item)}
                     className="inline-flex shrink-0 items-center gap-1 rounded-md border border-cyan-500/40 bg-cyan-500/10 px-2.5 py-1 text-xs font-semibold text-cyan-300 transition hover:bg-cyan-500/20 hover:text-white"
                   >
                     Buy
                     <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-                  </button>
+                  </RetailerLink>
                 ) : (
                   <button
                     type="button"
@@ -193,9 +190,9 @@ function CartCard({
       <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
         <p className="truncate text-xs text-mute">
           {partBuyUrl(item.part) ? (
-            <a href={buildAffiliateUrl(partBuyUrl(item.part))} target="_blank" rel="noreferrer" className="text-cyan hover:text-flare">
+            <RetailerLink href={buildAffiliateUrl(partBuyUrl(item.part))} className="text-cyan hover:text-flare">
               {retailerFromUrl(partBuyUrl(item.part)) ? `at ${partRetailerLabel(item.part)}` : partRetailerLabel(item.part)}
-            </a>
+            </RetailerLink>
           ) : (
             partRetailerLabel(item.part)
           )}

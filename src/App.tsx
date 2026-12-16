@@ -5,6 +5,8 @@ import { BuyDrawer } from "./components/BuyDrawer"
 import { PartDrawer } from "./components/PartDrawer"
 import { LandingPage } from "./components/LandingPage"
 import { GuideModal } from "./components/GuideModal"
+import { isLegalPath, LegalPage } from "./components/LegalPage"
+import { SiteFooter } from "./components/SiteFooter"
 import { SummaryBar } from "./components/SummaryBar"
 import { PRESET_RIFLES, slotsFor, type FactoryRifle } from "./data/presetRifles"
 import { ALL_CATEGORIES, CAT } from "./categories"
@@ -55,7 +57,18 @@ async function copyText(value: string): Promise<boolean> {
   }
 }
 
+function useSitePath() {
+  const [path, setPath] = useState(() => window.location.pathname.replace(/\/+$/, "") || "/")
+  useEffect(() => {
+    const sync = () => setPath(window.location.pathname.replace(/\/+$/, "") || "/")
+    window.addEventListener("popstate", sync)
+    return () => window.removeEventListener("popstate", sync)
+  }, [])
+  return path
+}
+
 export default function App() {
+  const path = useSitePath()
   const [parts, setParts] = useState<Part[] | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [build, setBuild] = useState<Build>({})
@@ -250,6 +263,15 @@ export default function App() {
     setToast("Build cleared")
   }
 
+  if (isLegalPath(path)) {
+    return (
+      <div className="min-h-screen">
+        <LegalPage path={path} />
+        <SiteFooter />
+      </div>
+    )
+  }
+
   if (showLanding) {
     return <LandingPage onCustom={startCustom} onSelectRifle={loadRifle} />
   }
@@ -322,7 +344,6 @@ export default function App() {
         {parts && hydrated && (
           <BuildSheet
             parts={parts}
-            build={build}
             loadout={loadout}
             issues={evaluation.issues}
             onChoose={setActive}
@@ -342,12 +363,6 @@ export default function App() {
                 return next
               })
             }
-            onApplyBuild={(next) => {
-              if (selectedCount && !window.confirm("Replace this build with the smart quick-build?")) return
-              entry.current = "blank"
-              setBuild(next)
-              stripShareParam()
-            }}
           />
         )}
 
@@ -357,20 +372,7 @@ export default function App() {
         </p>
       </main>
 
-      <footer className="border-t border-slate-800/80 px-4 py-8 pb-24 text-xs text-slate-400">
-        <p className="mx-auto max-w-3xl leading-relaxed">
-          RifleSpec is a build configurator and price-comparison directory and does not sell firearms, receivers, or
-          parts directly. You must be at least 18 years old (21+ for stripped lower receivers, pistol builds, and NFA
-          items such as suppressors) and legally eligible under all applicable federal, state, and local laws to
-          purchase any listed items from third-party retailers.
-        </p>
-        <p className="mx-auto mt-3 max-w-3xl leading-relaxed">
-          RifleSpec is an independent build-planning tool and is not affiliated with, endorsed by, or sponsored by any
-          firearm, optic, or parts manufacturer listed on this site. All trademarks and brand names belong to their
-          respective owners. For informational and compatibility-planning purposes only — not legal advice, compliance
-          verification, or FFL advice.
-        </p>
-      </footer>
+      <SiteFooter />
 
       {active && parts && (
         <PartDrawer

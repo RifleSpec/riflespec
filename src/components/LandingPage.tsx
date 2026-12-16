@@ -1,6 +1,7 @@
 import { useEffect, useId, useMemo, useRef, useState } from "react"
 import { PRESET_RIFLES, rifleSearchText, type FactoryRifle } from "../data/presetRifles"
 import { GuideModal } from "./GuideModal"
+import { SiteFooter } from "./SiteFooter"
 
 export function LandingPage({
   onCustom,
@@ -55,6 +56,39 @@ export function LandingPage({
           </span>
         </div>
       </header>
+      <section aria-label="What RifleSpec checks" className="border-b border-slate-800 bg-[#0b1424] px-4 py-4 sm:px-6">
+        <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-sky-300">
+          A build planner, not a parts catalog
+        </p>
+        <div className="mt-3 grid gap-3 md:grid-cols-3">
+          <article className="rounded-lg border border-slate-700/80 bg-slate-950/70 px-3 py-3">
+            <h2 className="text-sm font-semibold text-white">Running weight</h2>
+            <p className="mt-1 text-xs leading-relaxed text-slate-300">
+              Each part has a stored weight. The builder adds them into one rifle total, in pounds and ounces, including
+              factory parts you already own.
+            </p>
+          </article>
+          <article className="rounded-lg border border-slate-700/80 bg-slate-950/70 px-3 py-3">
+            <h2 className="text-sm font-semibold text-white">Gas and buffer fit</h2>
+            <p className="mt-1 text-xs leading-relaxed text-slate-300">
+              Gas tube length has to match the barrel. Carbine, A5, and rifle buffers are checked against the tube and
+              the stock, and conflicts are flagged before you buy.
+            </p>
+          </article>
+          <article className="rounded-lg border border-slate-700/80 bg-slate-950/70 px-3 py-3">
+            <h2 className="text-sm font-semibold text-white">Plan, then compare price</h2>
+            <p className="mt-1 text-xs leading-relaxed text-slate-300">
+              Start empty or load a factory rifle. Owned parts stay at $0. Retailer links are price comparisons, and the
+              purchase happens at the store.
+            </p>
+          </article>
+        </div>
+        <p className="mt-3 text-xs text-slate-400">
+          <a href="/guides" className="font-semibold text-sky-300 underline-offset-2 hover:underline">
+            Read the build method
+          </a>
+        </p>
+      </section>
       <div className="flex min-h-0 flex-1 flex-col md:flex-row">
         <button
           type="button"
@@ -145,6 +179,7 @@ export function LandingPage({
       </button>
 
       {guideOpen && <GuideModal onClose={() => setGuideOpen(false)} />}
+      <SiteFooter />
     </div>
   )
 }
