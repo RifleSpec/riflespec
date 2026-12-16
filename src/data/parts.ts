@@ -253,7 +253,7 @@ export const CATALOG_MSRP: Record<string, number> = {
 export const RETAILER_URLS: Record<string, string> = {
   "brl-bcm-145-elw": "https://bravocompanyusa.com/bcm-standard-14-5-mid-length-enhanced-light-weight-barrel-stripped-625/",
   "gb-superlative-750": "https://www.primaryarms.com/search?keywords=superlative%20arms%20bleed%20off%20adjustable%20gas%20block%20set%20screw%20750%20melonite",
-  "buis-sig-flipup-set": "https://www.sigsauer.com/sig-sauer-flip-up-iron-sights.html",
+  "buis-sig-flipup-set": "https://www.primaryarms.com/search?keywords=SIG%20Sauer%20flip-up%20iron%20sights",
   "lpk-cmmg-nofcg": "https://www.primaryarms.com/search?keywords=cmmg%20ar15%20lower%20parts%20kit%20no%20grip%20fcg",
   "slg-sportridge-qd": "https://www.sportridge.com/product-page/1-2-point-rifle-sling-qd",
   "trg-larue-mbt2s": "https://www.primaryarms.com/search?keywords=larue%20tactical%20mbt%202s%20ar%2015%20trigger%20straight%20bow",

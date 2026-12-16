@@ -50,12 +50,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "msrp": null,
     "retailerUrls": [
       {
-        "retailer": "ar15discounts",
+        "retailer": "AR15Discounts",
         "url": "https://ar15discounts.com/?s=Ballistic%20Advantage%2016%205.56%20Government%20Profile%20Mid-Length&post_type=product"
       }
     ],
     "price": null,
-    "bestRetailer": "ar15discounts",
+    "bestRetailer": "AR15Discounts",
     "buyUrl": "https://ar15discounts.com/?s=Ballistic%20Advantage%2016%205.56%20Government%20Profile%20Mid-Length&post_type=product",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
@@ -66,12 +66,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "msrp": null,
     "retailerUrls": [
       {
-        "retailer": "bravocompanyusa",
+        "retailer": "Bravo Company",
         "url": "https://bravocompanyusa.com/bcm-standard-14-5-mid-length-enhanced-light-weight-barrel-stripped-625/"
       }
     ],
     "price": null,
-    "bestRetailer": "bravocompanyusa",
+    "bestRetailer": "Bravo Company",
     "buyUrl": "https://bravocompanyusa.com/bcm-standard-14-5-mid-length-enhanced-light-weight-barrel-stripped-625/",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
@@ -82,12 +82,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "msrp": null,
     "retailerUrls": [
       {
-        "retailer": "ar15discounts",
+        "retailer": "AR15Discounts",
         "url": "https://ar15discounts.com/?s=Criterion%20Barrels%2013.9%20.223%20Wylde%20CORE%20Series&post_type=product"
       }
     ],
     "price": null,
-    "bestRetailer": "ar15discounts",
+    "bestRetailer": "AR15Discounts",
     "buyUrl": "https://ar15discounts.com/?s=Criterion%20Barrels%2013.9%20.223%20Wylde%20CORE%20Series&post_type=product",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
@@ -98,12 +98,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "msrp": null,
     "retailerUrls": [
       {
-        "retailer": "ar15discounts",
+        "retailer": "AR15Discounts",
         "url": "https://ar15discounts.com/?s=Criterion%20Barrels%2016%20.223%20Wylde%20CORE%20Series&post_type=product"
       }
     ],
     "price": null,
-    "bestRetailer": "ar15discounts",
+    "bestRetailer": "AR15Discounts",
     "buyUrl": "https://ar15discounts.com/?s=Criterion%20Barrels%2016%20.223%20Wylde%20CORE%20Series&post_type=product",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
@@ -242,12 +242,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "msrp": null,
     "retailerUrls": [
       {
-        "retailer": "ar15discounts",
+        "retailer": "AR15Discounts",
         "url": "https://ar15discounts.com/?s=Microbest%205.56%20All-Chrome%20C158%20HPT%20MPI%20Full-Auto&post_type=product"
       }
     ],
     "price": null,
-    "bestRetailer": "ar15discounts",
+    "bestRetailer": "AR15Discounts",
     "buyUrl": "https://ar15discounts.com/?s=Microbest%205.56%20All-Chrome%20C158%20HPT%20MPI%20Full-Auto&post_type=product",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
@@ -307,12 +307,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "image": "/parts/renders/bcg-black.svg",
     "retailerUrls": [
       {
-        "retailer": "PSA",
+        "retailer": "Palmetto State Armory",
         "url": "https://palmettostatearmory.com/catalogsearch/result/?q=Toolcraft%205.56%20Phosphate%20MPI%20Full-Auto%20BCG%20-"
       }
     ],
     "price": null,
-    "bestRetailer": "PSA",
+    "bestRetailer": "Palmetto State Armory",
     "buyUrl": "https://palmettostatearmory.com/catalogsearch/result/?q=Toolcraft%205.56%20Phosphate%20MPI%20Full-Auto%20BCG%20-",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
@@ -322,12 +322,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "msrp": null,
     "retailerUrls": [
       {
-        "retailer": "ar15discounts",
+        "retailer": "AR15Discounts",
         "url": "https://ar15discounts.com/?s=Aero%20Precision%20AR-15%20Carbine%20Buffer%203.0%20oz&post_type=product"
       }
     ],
     "price": null,
-    "bestRetailer": "ar15discounts",
+    "bestRetailer": "AR15Discounts",
     "buyUrl": "https://ar15discounts.com/?s=Aero%20Precision%20AR-15%20Carbine%20Buffer%203.0%20oz&post_type=product",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
@@ -530,12 +530,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "msrp": null,
     "retailerUrls": [
       {
-        "retailer": "ar15discounts",
+        "retailer": "AR15Discounts",
         "url": "https://ar15discounts.com/?s=Aero%20Precision%20AR-15%20Enhanced%20Carbine%20Buffer%20Tube&post_type=product"
       }
     ],
     "price": null,
-    "bestRetailer": "ar15discounts",
+    "bestRetailer": "AR15Discounts",
     "buyUrl": "https://ar15discounts.com/?s=Aero%20Precision%20AR-15%20Enhanced%20Carbine%20Buffer%20Tube&post_type=product",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
@@ -610,12 +610,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "msrp": null,
     "retailerUrls": [
       {
-        "retailer": "ar15discounts",
+        "retailer": "AR15Discounts",
         "url": "https://ar15discounts.com/?s=Aero%20Precision%20AR-15%20Standard%20Mil-Spec%20Charging%20Handle&post_type=product"
       }
     ],
     "price": null,
-    "bestRetailer": "ar15discounts",
+    "bestRetailer": "AR15Discounts",
     "buyUrl": "https://ar15discounts.com/?s=Aero%20Precision%20AR-15%20Standard%20Mil-Spec%20Charging%20Handle&post_type=product",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
@@ -626,12 +626,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "msrp": null,
     "retailerUrls": [
       {
-        "retailer": "ar15discounts",
+        "retailer": "AR15Discounts",
         "url": "https://ar15discounts.com/?s=Aero%20Precision%20BREACH%20Ambidextrous%20Charging%20Handle%20Large&post_type=product"
       }
     ],
     "price": null,
-    "bestRetailer": "ar15discounts",
+    "bestRetailer": "AR15Discounts",
     "buyUrl": "https://ar15discounts.com/?s=Aero%20Precision%20BREACH%20Ambidextrous%20Charging%20Handle%20Large&post_type=product",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
@@ -802,12 +802,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "msrp": null,
     "retailerUrls": [
       {
-        "retailer": "ar15discounts",
+        "retailer": "AR15Discounts",
         "url": "https://ar15discounts.com/?s=Aero%20Precision%20.750%20Low%20Profile%20Gas%20Block&post_type=product"
       }
     ],
     "price": null,
-    "bestRetailer": "ar15discounts",
+    "bestRetailer": "AR15Discounts",
     "buyUrl": "https://ar15discounts.com/?s=Aero%20Precision%20.750%20Low%20Profile%20Gas%20Block&post_type=product",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
@@ -978,12 +978,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "msrp": null,
     "retailerUrls": [
       {
-        "retailer": "ar15discounts",
+        "retailer": "AR15Discounts",
         "url": "https://ar15discounts.com/?s=Aero%20Precision%20ATLAS%20R-ONE%2015%20M-LOK%20Handguard&post_type=product"
       }
     ],
     "price": null,
-    "bestRetailer": "ar15discounts",
+    "bestRetailer": "AR15Discounts",
     "buyUrl": "https://ar15discounts.com/?s=Aero%20Precision%20ATLAS%20R-ONE%2015%20M-LOK%20Handguard&post_type=product",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
@@ -1155,13 +1155,13 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "image": "/parts/renders/irons.svg",
     "retailerUrls": [
       {
-        "retailer": "sigsauer",
-        "url": "https://www.sigsauer.com/sig-sauer-flip-up-iron-sights.html"
+        "retailer": "Primary Arms",
+        "url": "https://www.primaryarms.com/search?keywords=SIG%20Sauer%20Flip-Up%20Iron%20Sight%20Set%20-%20M1913%20Picatinny%20Rail"
       }
     ],
     "price": null,
-    "bestRetailer": "sigsauer",
-    "buyUrl": "https://www.sigsauer.com/sig-sauer-flip-up-iron-sights.html",
+    "bestRetailer": "Primary Arms",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=SIG%20Sauer%20Flip-Up%20Iron%20Sight%20Set%20-%20M1913%20Picatinny%20Rail",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -1218,12 +1218,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "msrp": null,
     "retailerUrls": [
       {
-        "retailer": "ar15discounts",
+        "retailer": "AR15Discounts",
         "url": "https://ar15discounts.com/?s=Aero%20Precision%20AR-15%20Gen%202%20Stripped%20Lower&post_type=product"
       }
     ],
     "price": null,
-    "bestRetailer": "ar15discounts",
+    "bestRetailer": "AR15Discounts",
     "buyUrl": "https://ar15discounts.com/?s=Aero%20Precision%20AR-15%20Gen%202%20Stripped%20Lower&post_type=product",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
@@ -1266,12 +1266,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "msrp": null,
     "retailerUrls": [
       {
-        "retailer": "ar15discounts",
+        "retailer": "AR15Discounts",
         "url": "https://ar15discounts.com/?s=Aero%20Precision%20AR-15%20Standard%20Lower%20Parts%20Kit&post_type=product"
       }
     ],
     "price": null,
-    "bestRetailer": "ar15discounts",
+    "bestRetailer": "AR15Discounts",
     "buyUrl": "https://ar15discounts.com/?s=Aero%20Precision%20AR-15%20Standard%20Lower%20Parts%20Kit&post_type=product",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
@@ -1282,12 +1282,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "msrp": null,
     "retailerUrls": [
       {
-        "retailer": "ar15discounts",
+        "retailer": "AR15Discounts",
         "url": "https://ar15discounts.com/?s=Aero%20Precision%20M4E1%20Stripped%20Lower%20Receiver&post_type=product"
       }
     ],
     "price": null,
-    "bestRetailer": "ar15discounts",
+    "bestRetailer": "AR15Discounts",
     "buyUrl": "https://ar15discounts.com/?s=Aero%20Precision%20M4E1%20Stripped%20Lower%20Receiver&post_type=product",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
@@ -1299,12 +1299,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "image": "/parts/renders/lower-forged.svg",
     "retailerUrls": [
       {
-        "retailer": "PSA",
+        "retailer": "Palmetto State Armory",
         "url": "https://palmettostatearmory.com/catalogsearch/result/?q=Palmetto%20State%20Armory%20PSA%20AR-15%20Complete%20Stealth"
       }
     ],
     "price": null,
-    "bestRetailer": "PSA",
+    "bestRetailer": "Palmetto State Armory",
     "buyUrl": "https://palmettostatearmory.com/catalogsearch/result/?q=Palmetto%20State%20Armory%20PSA%20AR-15%20Complete%20Stealth",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
@@ -1315,12 +1315,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "image": "/parts/renders/lower-forged.svg",
     "retailerUrls": [
       {
-        "retailer": "PSA",
+        "retailer": "Palmetto State Armory",
         "url": "https://palmettostatearmory.com/catalogsearch/result/?q=Palmetto%20State%20Armory%20PSA%20AR-15%20Stealth%20Stripped"
       }
     ],
     "price": null,
-    "bestRetailer": "PSA",
+    "bestRetailer": "Palmetto State Armory",
     "buyUrl": "https://palmettostatearmory.com/catalogsearch/result/?q=Palmetto%20State%20Armory%20PSA%20AR-15%20Stealth%20Stripped",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
@@ -1410,13 +1410,13 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "msrp": null,
     "retailerUrls": [
       {
-        "retailer": "magpul",
-        "url": "https://magpul.com/pmag-30-ar-m4-gen-m3.html"
+        "retailer": "Primary Arms",
+        "url": "https://www.primaryarms.com/search?keywords=Magpul%20PMAG%2030%20AR%2FM4%20GEN%20M3%205.56x45mm%2030-Round%20Magazine%20-%20Black"
       }
     ],
     "price": null,
-    "bestRetailer": "magpul",
-    "buyUrl": "https://magpul.com/pmag-30-ar-m4-gen-m3.html",
+    "bestRetailer": "Primary Arms",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=Magpul%20PMAG%2030%20AR%2FM4%20GEN%20M3%205.56x45mm%2030-Round%20Magazine%20-%20Black",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": true,
@@ -1474,12 +1474,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "msrp": null,
     "retailerUrls": [
       {
-        "retailer": "ar15discounts",
+        "retailer": "AR15Discounts",
         "url": "https://ar15discounts.com/?s=Duramag%20Speed%2030-Round%205.56x45mm%20Aluminum%20Magazine%20Teflon&post_type=product"
       }
     ],
     "price": null,
-    "bestRetailer": "ar15discounts",
+    "bestRetailer": "AR15Discounts",
     "buyUrl": "https://ar15discounts.com/?s=Duramag%20Speed%2030-Round%205.56x45mm%20Aluminum%20Magazine%20Teflon&post_type=product",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
@@ -1618,12 +1618,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "msrp": null,
     "retailerUrls": [
       {
-        "retailer": "ar15discounts",
+        "retailer": "AR15Discounts",
         "url": "https://ar15discounts.com/?s=Anderson%20Manufacturing%20AM-15%20Stripped%20Lower%20Receiver&post_type=product"
       }
     ],
     "price": null,
-    "bestRetailer": "ar15discounts",
+    "bestRetailer": "AR15Discounts",
     "buyUrl": "https://ar15discounts.com/?s=Anderson%20Manufacturing%20AM-15%20Stripped%20Lower%20Receiver&post_type=product",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
@@ -1730,12 +1730,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "msrp": null,
     "retailerUrls": [
       {
-        "retailer": "ar15discounts",
+        "retailer": "AR15Discounts",
         "url": "https://ar15discounts.com/?s=VG6%20Precision%20Gamma%20556%20Muzzle%20Brake%20-&post_type=product"
       }
     ],
     "price": null,
-    "bestRetailer": "ar15discounts",
+    "bestRetailer": "AR15Discounts",
     "buyUrl": "https://ar15discounts.com/?s=VG6%20Precision%20Gamma%20556%20Muzzle%20Brake%20-&post_type=product",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
@@ -2146,12 +2146,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "msrp": null,
     "retailerUrls": [
       {
-        "retailer": "silencershop",
+        "retailer": "Silencer Shop",
         "url": "https://www.silencershop.com/q-trash-panda-2.html"
       }
     ],
     "price": null,
-    "bestRetailer": "silencershop",
+    "bestRetailer": "Silencer Shop",
     "buyUrl": "https://www.silencershop.com/q-trash-panda-2.html",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
@@ -2162,12 +2162,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "msrp": null,
     "retailerUrls": [
       {
-        "retailer": "silencershop",
+        "retailer": "Silencer Shop",
         "url": "https://www.silencershop.com/dead-air-sandman-s.html"
       }
     ],
     "price": 849,
-    "bestRetailer": "silencershop",
+    "bestRetailer": "Silencer Shop",
     "buyUrl": "https://www.silencershop.com/dead-air-sandman-s.html",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
@@ -2178,12 +2178,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "msrp": null,
     "retailerUrls": [
       {
-        "retailer": "silencershop",
+        "retailer": "Silencer Shop",
         "url": "https://www.silencershop.com/otter-creek-labs-polonium.html"
       }
     ],
     "price": 532,
-    "bestRetailer": "silencershop",
+    "bestRetailer": "Silencer Shop",
     "buyUrl": "https://www.silencershop.com/otter-creek-labs-polonium.html",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
@@ -2194,12 +2194,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "msrp": null,
     "retailerUrls": [
       {
-        "retailer": "silencershop",
+        "retailer": "Silencer Shop",
         "url": "https://www.silencershop.com/huxwrx-flow-556k.html"
       }
     ],
     "price": 1099,
-    "bestRetailer": "silencershop",
+    "bestRetailer": "Silencer Shop",
     "buyUrl": "https://www.silencershop.com/huxwrx-flow-556k.html",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
@@ -2338,12 +2338,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "msrp": null,
     "retailerUrls": [
       {
-        "retailer": "silencershop",
+        "retailer": "Silencer Shop",
         "url": "https://www.silencershop.com/surefire-socom556-rc2-1.html"
       }
     ],
     "price": 1196,
-    "bestRetailer": "silencershop",
+    "bestRetailer": "Silencer Shop",
     "buyUrl": "https://www.silencershop.com/surefire-socom556-rc2-1.html",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
@@ -2370,12 +2370,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "msrp": null,
     "retailerUrls": [
       {
-        "retailer": "silencershop",
+        "retailer": "Silencer Shop",
         "url": "https://www.silencershop.com/yhm-turbo-t3.html"
       }
     ],
     "price": 569,
-    "bestRetailer": "silencershop",
+    "bestRetailer": "Silencer Shop",
     "buyUrl": "https://www.silencershop.com/yhm-turbo-t3.html",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
@@ -2419,12 +2419,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "image": "/parts/renders/upper.svg",
     "retailerUrls": [
       {
-        "retailer": "PSA",
+        "retailer": "Palmetto State Armory",
         "url": "https://palmettostatearmory.com/catalogsearch/result/?q=Bravo%20Company%20BCM%20MK2%20Standard%20Assembled%20Upper"
       }
     ],
     "price": null,
-    "bestRetailer": "PSA",
+    "bestRetailer": "Palmetto State Armory",
     "buyUrl": "https://palmettostatearmory.com/catalogsearch/result/?q=Bravo%20Company%20BCM%20MK2%20Standard%20Assembled%20Upper",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
@@ -2467,12 +2467,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "image": "/parts/renders/upper.svg",
     "retailerUrls": [
       {
-        "retailer": "PSA",
+        "retailer": "Palmetto State Armory",
         "url": "https://palmettostatearmory.com/catalogsearch/result/?q=Palmetto%20State%20Armory%20PSA%20AR-15%20Stripped%20Upper"
       }
     ],
     "price": null,
-    "bestRetailer": "PSA",
+    "bestRetailer": "Palmetto State Armory",
     "buyUrl": "https://palmettostatearmory.com/catalogsearch/result/?q=Palmetto%20State%20Armory%20PSA%20AR-15%20Stripped%20Upper",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
@@ -2498,12 +2498,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "msrp": null,
     "retailerUrls": [
       {
-        "retailer": "ar15discounts",
+        "retailer": "AR15Discounts",
         "url": "https://ar15discounts.com/?s=Aero%20Precision%20AR-15%20Assembled%20Upper%20Receiver&post_type=product"
       }
     ],
     "price": null,
-    "bestRetailer": "ar15discounts",
+    "bestRetailer": "AR15Discounts",
     "buyUrl": "https://ar15discounts.com/?s=Aero%20Precision%20AR-15%20Assembled%20Upper%20Receiver&post_type=product",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
@@ -2514,12 +2514,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "msrp": null,
     "retailerUrls": [
       {
-        "retailer": "bravocompanyusa",
+        "retailer": "Bravo Company",
         "url": "https://bravocompanyusa.com/bcm-m4-upper-receiver-assembly-w-laser-t-markings/"
       }
     ],
     "price": null,
-    "bestRetailer": "bravocompanyusa",
+    "bestRetailer": "Bravo Company",
     "buyUrl": "https://bravocompanyusa.com/bcm-m4-upper-receiver-assembly-w-laser-t-markings/",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
@@ -2772,12 +2772,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "image": "/parts/renders/gas-block.svg",
     "retailerUrls": [
       {
-        "retailer": "PSA",
+        "retailer": "Palmetto State Armory",
         "url": "https://palmettostatearmory.com/catalogsearch/result/?q=Mil-Spec%20A2%20Front%20Sight%20Base"
       }
     ],
     "price": null,
-    "bestRetailer": "PSA",
+    "bestRetailer": "Palmetto State Armory",
     "buyUrl": "https://palmettostatearmory.com/catalogsearch/result/?q=Mil-Spec%20A2%20Front%20Sight%20Base",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
@@ -2852,12 +2852,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "image": "/parts/renders/muzzle-a2.svg",
     "retailerUrls": [
       {
-        "retailer": "PSA",
+        "retailer": "Palmetto State Armory",
         "url": "https://palmettostatearmory.com/catalogsearch/result/?q=Mil-Spec%20A2%20Birdcage%20Flash%20Hider"
       }
     ],
     "price": null,
-    "bestRetailer": "PSA",
+    "bestRetailer": "Palmetto State Armory",
     "buyUrl": "https://palmettostatearmory.com/catalogsearch/result/?q=Mil-Spec%20A2%20Birdcage%20Flash%20Hider",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
@@ -3044,12 +3044,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "image": "/parts/renders/handguard-mlok.svg",
     "retailerUrls": [
       {
-        "retailer": "smith-wesson",
+        "retailer": "Smith & Wesson",
         "url": "https://www.smith-wesson.com/product/m-p-15-sport-ii"
       }
     ],
     "price": null,
-    "bestRetailer": "smith-wesson",
+    "bestRetailer": "Smith & Wesson",
     "buyUrl": "https://www.smith-wesson.com/product/m-p-15-sport-ii",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
@@ -3060,12 +3060,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "image": "/parts/renders/lower-forged.svg",
     "retailerUrls": [
       {
-        "retailer": "smith-wesson",
+        "retailer": "Smith & Wesson",
         "url": "https://www.smith-wesson.com/product/m-p-15-sport-ii"
       }
     ],
     "price": null,
-    "bestRetailer": "smith-wesson",
+    "bestRetailer": "Smith & Wesson",
     "buyUrl": "https://www.smith-wesson.com/product/m-p-15-sport-ii",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
@@ -3076,12 +3076,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "image": "/parts/renders/barrel-black.svg",
     "retailerUrls": [
       {
-        "retailer": "smith-wesson",
+        "retailer": "Smith & Wesson",
         "url": "https://www.smith-wesson.com/product/m-p-15-sport-ii"
       }
     ],
     "price": null,
-    "bestRetailer": "smith-wesson",
+    "bestRetailer": "Smith & Wesson",
     "buyUrl": "https://www.smith-wesson.com/product/m-p-15-sport-ii",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
@@ -3092,12 +3092,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "image": "/parts/renders/upper.svg",
     "retailerUrls": [
       {
-        "retailer": "smith-wesson",
+        "retailer": "Smith & Wesson",
         "url": "https://www.smith-wesson.com/product/m-p-15-sport-ii"
       }
     ],
     "price": null,
-    "bestRetailer": "smith-wesson",
+    "bestRetailer": "Smith & Wesson",
     "buyUrl": "https://www.smith-wesson.com/product/m-p-15-sport-ii",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
@@ -3108,12 +3108,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "image": "/parts/renders/trigger-curved.svg",
     "retailerUrls": [
       {
-        "retailer": "smith-wesson",
+        "retailer": "Smith & Wesson",
         "url": "https://www.smith-wesson.com/product/m-p-15-sport-ii"
       }
     ],
     "price": null,
-    "bestRetailer": "smith-wesson",
+    "bestRetailer": "Smith & Wesson",
     "buyUrl": "https://www.smith-wesson.com/product/m-p-15-sport-ii",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
@@ -3124,12 +3124,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "image": "/parts/renders/grip-magpul.svg",
     "retailerUrls": [
       {
-        "retailer": "smith-wesson",
+        "retailer": "Smith & Wesson",
         "url": "https://www.smith-wesson.com/product/m-p-15-sport-ii"
       }
     ],
     "price": null,
-    "bestRetailer": "smith-wesson",
+    "bestRetailer": "Smith & Wesson",
     "buyUrl": "https://www.smith-wesson.com/product/m-p-15-sport-ii",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
@@ -3140,12 +3140,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "image": "/parts/renders/stock-carbine.svg",
     "retailerUrls": [
       {
-        "retailer": "smith-wesson",
+        "retailer": "Smith & Wesson",
         "url": "https://www.smith-wesson.com/product/m-p-15-sport-ii"
       }
     ],
     "price": null,
-    "bestRetailer": "smith-wesson",
+    "bestRetailer": "Smith & Wesson",
     "buyUrl": "https://www.smith-wesson.com/product/m-p-15-sport-ii",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
@@ -3156,12 +3156,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "image": "/parts/renders/lower-forged.svg",
     "retailerUrls": [
       {
-        "retailer": "smith-wesson",
+        "retailer": "Smith & Wesson",
         "url": "https://www.smith-wesson.com/product/mp-15-sport-iii"
       }
     ],
     "price": null,
-    "bestRetailer": "smith-wesson",
+    "bestRetailer": "Smith & Wesson",
     "buyUrl": "https://www.smith-wesson.com/product/mp-15-sport-iii",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
@@ -3172,12 +3172,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "image": "/parts/renders/upper.svg",
     "retailerUrls": [
       {
-        "retailer": "smith-wesson",
+        "retailer": "Smith & Wesson",
         "url": "https://www.smith-wesson.com/product/mp-15-sport-iii"
       }
     ],
     "price": null,
-    "bestRetailer": "smith-wesson",
+    "bestRetailer": "Smith & Wesson",
     "buyUrl": "https://www.smith-wesson.com/product/mp-15-sport-iii",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
@@ -3188,12 +3188,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "image": "/parts/renders/barrel-black.svg",
     "retailerUrls": [
       {
-        "retailer": "smith-wesson",
+        "retailer": "Smith & Wesson",
         "url": "https://www.smith-wesson.com/product/mp-15-sport-iii"
       }
     ],
     "price": null,
-    "bestRetailer": "smith-wesson",
+    "bestRetailer": "Smith & Wesson",
     "buyUrl": "https://www.smith-wesson.com/product/mp-15-sport-iii",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
@@ -3204,13 +3204,13 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "image": "/parts/renders/lower-forged.svg",
     "retailerUrls": [
       {
-        "retailer": "danieldefense",
-        "url": "https://danieldefense.com/ddm4-v7.html"
+        "retailer": "Primary Arms",
+        "url": "https://www.primaryarms.com/search?keywords=Daniel%20Defense%20DDM4%20V7%20Lower%20Receiver"
       }
     ],
     "price": null,
-    "bestRetailer": "danieldefense",
-    "buyUrl": "https://danieldefense.com/ddm4-v7.html",
+    "bestRetailer": "Primary Arms",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=Daniel%20Defense%20DDM4%20V7%20Lower%20Receiver",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -3220,13 +3220,13 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "image": "/parts/renders/upper.svg",
     "retailerUrls": [
       {
-        "retailer": "danieldefense",
-        "url": "https://danieldefense.com/ddm4-v7.html"
+        "retailer": "Primary Arms",
+        "url": "https://www.primaryarms.com/search?keywords=Daniel%20Defense%20DDM4%20V7%20Upper%20Receiver"
       }
     ],
     "price": null,
-    "bestRetailer": "danieldefense",
-    "buyUrl": "https://danieldefense.com/ddm4-v7.html",
+    "bestRetailer": "Primary Arms",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=Daniel%20Defense%20DDM4%20V7%20Upper%20Receiver",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -3236,13 +3236,13 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "image": "/parts/renders/barrel-black.svg",
     "retailerUrls": [
       {
-        "retailer": "danieldefense",
-        "url": "https://danieldefense.com/ddm4-v7.html"
+        "retailer": "Primary Arms",
+        "url": "https://www.primaryarms.com/search?keywords=Daniel%20Defense%20DDM4%20V7%2016%22%20Barrel"
       }
     ],
     "price": null,
-    "bestRetailer": "danieldefense",
-    "buyUrl": "https://danieldefense.com/ddm4-v7.html",
+    "bestRetailer": "Primary Arms",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=Daniel%20Defense%20DDM4%20V7%2016%22%20Barrel",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -3252,12 +3252,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "image": "/parts/renders/grip-magpul.svg",
     "retailerUrls": [
       {
-        "retailer": "smith-wesson",
+        "retailer": "Smith & Wesson",
         "url": "https://www.smith-wesson.com/product/mp-15-sport-iii"
       }
     ],
     "price": null,
-    "bestRetailer": "smith-wesson",
+    "bestRetailer": "Smith & Wesson",
     "buyUrl": "https://www.smith-wesson.com/product/mp-15-sport-iii",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
@@ -3268,13 +3268,13 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "image": "/parts/renders/handguard-mlok.svg",
     "retailerUrls": [
       {
-        "retailer": "danieldefense",
-        "url": "https://danieldefense.com/ddm4-v7.html"
+        "retailer": "Primary Arms",
+        "url": "https://www.primaryarms.com/search?keywords=Daniel%20Defense%20MFR%2015.0"
       }
     ],
     "price": null,
-    "bestRetailer": "danieldefense",
-    "buyUrl": "https://danieldefense.com/ddm4-v7.html",
+    "bestRetailer": "Primary Arms",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=Daniel%20Defense%20MFR%2015.0",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -3284,12 +3284,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "image": "/parts/renders/handguard-mlok.svg",
     "retailerUrls": [
       {
-        "retailer": "smith-wesson",
+        "retailer": "Smith & Wesson",
         "url": "https://www.smith-wesson.com/product/mp-15-sport-iii"
       }
     ],
     "price": null,
-    "bestRetailer": "smith-wesson",
+    "bestRetailer": "Smith & Wesson",
     "buyUrl": "https://www.smith-wesson.com/product/mp-15-sport-iii",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
@@ -3300,13 +3300,13 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "image": "/parts/renders/trigger-curved.svg",
     "retailerUrls": [
       {
-        "retailer": "danieldefense",
-        "url": "https://danieldefense.com/ddm4-v7.html"
+        "retailer": "Primary Arms",
+        "url": "https://www.primaryarms.com/search?keywords=Daniel%20Defense%20DD%20Single-Stage%20Trigger"
       }
     ],
     "price": null,
-    "bestRetailer": "danieldefense",
-    "buyUrl": "https://danieldefense.com/ddm4-v7.html",
+    "bestRetailer": "Primary Arms",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=Daniel%20Defense%20DD%20Single-Stage%20Trigger",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -3316,13 +3316,13 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "image": "/parts/renders/stock-carbine.svg",
     "retailerUrls": [
       {
-        "retailer": "danieldefense",
-        "url": "https://danieldefense.com/ddm4-v7.html"
+        "retailer": "Primary Arms",
+        "url": "https://www.primaryarms.com/search?keywords=Daniel%20Defense%20DD%20Buttstock"
       }
     ],
     "price": null,
-    "bestRetailer": "danieldefense",
-    "buyUrl": "https://danieldefense.com/ddm4-v7.html",
+    "bestRetailer": "Primary Arms",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=Daniel%20Defense%20DD%20Buttstock",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -3332,13 +3332,13 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "image": "/parts/renders/grip-magpul.svg",
     "retailerUrls": [
       {
-        "retailer": "danieldefense",
-        "url": "https://danieldefense.com/ddm4-v7.html"
+        "retailer": "Primary Arms",
+        "url": "https://www.primaryarms.com/search?keywords=Daniel%20Defense%20DD%20Pistol%20Grip"
       }
     ],
     "price": null,
-    "bestRetailer": "danieldefense",
-    "buyUrl": "https://danieldefense.com/ddm4-v7.html",
+    "bestRetailer": "Primary Arms",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=Daniel%20Defense%20DD%20Pistol%20Grip",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -3348,13 +3348,13 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "image": "/parts/renders/bcg-black.svg",
     "retailerUrls": [
       {
-        "retailer": "danieldefense",
-        "url": "https://danieldefense.com/ddm4-v7.html"
+        "retailer": "Primary Arms",
+        "url": "https://www.primaryarms.com/search?keywords=Daniel%20Defense%20DD%20Bolt%20Carrier%20Group"
       }
     ],
     "price": null,
-    "bestRetailer": "danieldefense",
-    "buyUrl": "https://danieldefense.com/ddm4-v7.html",
+    "bestRetailer": "Primary Arms",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=Daniel%20Defense%20DD%20Bolt%20Carrier%20Group",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -3364,13 +3364,13 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "image": "/parts/renders/muzzle-a2.svg",
     "retailerUrls": [
       {
-        "retailer": "danieldefense",
-        "url": "https://danieldefense.com/ddm4-v7.html"
+        "retailer": "Primary Arms",
+        "url": "https://www.primaryarms.com/search?keywords=Daniel%20Defense%20DD%20Improved%20Flash%20Suppressor"
       }
     ],
     "price": null,
-    "bestRetailer": "danieldefense",
-    "buyUrl": "https://danieldefense.com/ddm4-v7.html",
+    "bestRetailer": "Primary Arms",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=Daniel%20Defense%20DD%20Improved%20Flash%20Suppressor",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -3380,13 +3380,13 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "image": "/parts/renders/lower-forged.svg",
     "retailerUrls": [
       {
-        "retailer": "danieldefense",
-        "url": "https://danieldefense.com/mk18.html"
+        "retailer": "Primary Arms",
+        "url": "https://www.primaryarms.com/search?keywords=Daniel%20Defense%20MK18%20Lower%20Receiver"
       }
     ],
     "price": null,
-    "bestRetailer": "danieldefense",
-    "buyUrl": "https://danieldefense.com/mk18.html",
+    "bestRetailer": "Primary Arms",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=Daniel%20Defense%20MK18%20Lower%20Receiver",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -3396,13 +3396,13 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "image": "/parts/renders/barrel-black.svg",
     "retailerUrls": [
       {
-        "retailer": "danieldefense",
-        "url": "https://danieldefense.com/mk18.html"
+        "retailer": "Primary Arms",
+        "url": "https://www.primaryarms.com/search?keywords=Daniel%20Defense%20MK18%2010.3%22%20Barrel"
       }
     ],
     "price": null,
-    "bestRetailer": "danieldefense",
-    "buyUrl": "https://danieldefense.com/mk18.html",
+    "bestRetailer": "Primary Arms",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=Daniel%20Defense%20MK18%2010.3%22%20Barrel",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -3412,13 +3412,13 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "image": "/parts/renders/upper.svg",
     "retailerUrls": [
       {
-        "retailer": "danieldefense",
-        "url": "https://danieldefense.com/mk18.html"
+        "retailer": "Primary Arms",
+        "url": "https://www.primaryarms.com/search?keywords=Daniel%20Defense%20MK18%20Upper%20Receiver"
       }
     ],
     "price": null,
-    "bestRetailer": "danieldefense",
-    "buyUrl": "https://danieldefense.com/mk18.html",
+    "bestRetailer": "Primary Arms",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=Daniel%20Defense%20MK18%20Upper%20Receiver",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -3428,13 +3428,13 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "image": "/parts/renders/charging.svg",
     "retailerUrls": [
       {
-        "retailer": "danieldefense",
-        "url": "https://danieldefense.com/grip-n-rip-ar15-charging-handle.html"
+        "retailer": "Primary Arms",
+        "url": "https://www.primaryarms.com/search?keywords=Daniel%20Defense%20GRIP-N-RIP%20Charging%20Handle"
       }
     ],
     "price": null,
-    "bestRetailer": "danieldefense",
-    "buyUrl": "https://danieldefense.com/grip-n-rip-ar15-charging-handle.html",
+    "bestRetailer": "Primary Arms",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=Daniel%20Defense%20GRIP-N-RIP%20Charging%20Handle",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -3444,13 +3444,13 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "image": "/parts/renders/handguard-quad.svg",
     "retailerUrls": [
       {
-        "retailer": "danieldefense",
-        "url": "https://danieldefense.com/mk18.html"
+        "retailer": "Primary Arms",
+        "url": "https://www.primaryarms.com/search?keywords=Daniel%20Defense%20RIS%20II%209.55%22%20Quad%20Rail"
       }
     ],
     "price": null,
-    "bestRetailer": "danieldefense",
-    "buyUrl": "https://danieldefense.com/mk18.html",
+    "bestRetailer": "Primary Arms",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=Daniel%20Defense%20RIS%20II%209.55%22%20Quad%20Rail",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -3460,13 +3460,13 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "image": "/parts/renders/stock-carbine.svg",
     "retailerUrls": [
       {
-        "retailer": "danieldefense",
-        "url": "https://danieldefense.com/mk18.html"
+        "retailer": "Primary Arms",
+        "url": "https://www.primaryarms.com/search?keywords=Daniel%20Defense%20DD%20Pistol%20Brace"
       }
     ],
     "price": null,
-    "bestRetailer": "danieldefense",
-    "buyUrl": "https://danieldefense.com/mk18.html",
+    "bestRetailer": "Primary Arms",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=Daniel%20Defense%20DD%20Pistol%20Brace",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -3699,12 +3699,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "msrp": null,
     "retailerUrls": [
       {
-        "retailer": "bravocompanyusa",
+        "retailer": "Bravo Company",
         "url": "https://bravocompanyusa.com/bcm-pnt-trigger-assembly-ar15/"
       }
     ],
     "price": null,
-    "bestRetailer": "bravocompanyusa",
+    "bestRetailer": "Bravo Company",
     "buyUrl": "https://bravocompanyusa.com/bcm-pnt-trigger-assembly-ar15/",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
@@ -3716,12 +3716,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "image": "/parts/renders/upper.svg",
     "retailerUrls": [
       {
-        "retailer": "aeroprecisionusa",
+        "retailer": "Aero Precision",
         "url": "https://www.aeroprecisionusa.com/ar15"
       }
     ],
     "price": null,
-    "bestRetailer": "aeroprecisionusa",
+    "bestRetailer": "Aero Precision",
     "buyUrl": "https://www.aeroprecisionusa.com/ar15",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
@@ -3732,12 +3732,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "image": "/parts/renders/barrel-black.svg",
     "retailerUrls": [
       {
-        "retailer": "aeroprecisionusa",
+        "retailer": "Aero Precision",
         "url": "https://www.aeroprecisionusa.com/ar15"
       }
     ],
     "price": null,
-    "bestRetailer": "aeroprecisionusa",
+    "bestRetailer": "Aero Precision",
     "buyUrl": "https://www.aeroprecisionusa.com/ar15",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
@@ -3748,12 +3748,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "image": "/parts/renders/handguard-mlok.svg",
     "retailerUrls": [
       {
-        "retailer": "aeroprecisionusa",
+        "retailer": "Aero Precision",
         "url": "https://www.aeroprecisionusa.com/ar15"
       }
     ],
     "price": null,
-    "bestRetailer": "aeroprecisionusa",
+    "bestRetailer": "Aero Precision",
     "buyUrl": "https://www.aeroprecisionusa.com/ar15",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
@@ -3764,12 +3764,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "image": "/parts/renders/trigger-curved.svg",
     "retailerUrls": [
       {
-        "retailer": "aeroprecisionusa",
+        "retailer": "Aero Precision",
         "url": "https://www.aeroprecisionusa.com/ar15"
       }
     ],
     "price": null,
-    "bestRetailer": "aeroprecisionusa",
+    "bestRetailer": "Aero Precision",
     "buyUrl": "https://www.aeroprecisionusa.com/ar15",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
@@ -3780,12 +3780,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "image": "/parts/renders/stock-carbine.svg",
     "retailerUrls": [
       {
-        "retailer": "aeroprecisionusa",
+        "retailer": "Aero Precision",
         "url": "https://www.aeroprecisionusa.com/ar15"
       }
     ],
     "price": null,
-    "bestRetailer": "aeroprecisionusa",
+    "bestRetailer": "Aero Precision",
     "buyUrl": "https://www.aeroprecisionusa.com/ar15",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
@@ -3795,13 +3795,13 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "msrp": null,
     "retailerUrls": [
       {
-        "retailer": "ruger",
-        "url": "https://ruger.com/errorPages/404.html"
+        "retailer": "Primary Arms",
+        "url": "https://www.primaryarms.com/search?keywords=Ruger%20AR-556%20Upper%20Receiver"
       }
     ],
     "price": null,
-    "bestRetailer": "ruger",
-    "buyUrl": "https://ruger.com/errorPages/404.html",
+    "bestRetailer": "Primary Arms",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=Ruger%20AR-556%20Upper%20Receiver",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": true,
@@ -3811,13 +3811,13 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "msrp": null,
     "retailerUrls": [
       {
-        "retailer": "ruger",
-        "url": "https://ruger.com/errorPages/404.html"
+        "retailer": "Primary Arms",
+        "url": "https://www.primaryarms.com/search?keywords=Ruger%20AR-556%2016.1%22%20Barrel"
       }
     ],
     "price": null,
-    "bestRetailer": "ruger",
-    "buyUrl": "https://ruger.com/errorPages/404.html",
+    "bestRetailer": "Primary Arms",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=Ruger%20AR-556%2016.1%22%20Barrel",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": true,
@@ -3827,13 +3827,13 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "msrp": null,
     "retailerUrls": [
       {
-        "retailer": "ruger",
-        "url": "https://ruger.com/errorPages/404.html"
+        "retailer": "Primary Arms",
+        "url": "https://www.primaryarms.com/search?keywords=Ruger%20AR-556%20Lower%20Receiver"
       }
     ],
     "price": null,
-    "bestRetailer": "ruger",
-    "buyUrl": "https://ruger.com/errorPages/404.html",
+    "bestRetailer": "Primary Arms",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=Ruger%20AR-556%20Lower%20Receiver",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": true,
@@ -3843,13 +3843,13 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "msrp": null,
     "retailerUrls": [
       {
-        "retailer": "ruger",
-        "url": "https://ruger.com/errorPages/404.html"
+        "retailer": "Primary Arms",
+        "url": "https://www.primaryarms.com/search?keywords=Ruger%20AR-556%20Drop-In%20Handguard"
       }
     ],
     "price": null,
-    "bestRetailer": "ruger",
-    "buyUrl": "https://ruger.com/errorPages/404.html",
+    "bestRetailer": "Primary Arms",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=Ruger%20AR-556%20Drop-In%20Handguard",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": true,
@@ -3859,13 +3859,13 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "msrp": null,
     "retailerUrls": [
       {
-        "retailer": "ruger",
-        "url": "https://ruger.com/errorPages/404.html"
+        "retailer": "Primary Arms",
+        "url": "https://www.primaryarms.com/search?keywords=Ruger%20Ruger%20Single-Stage%20Trigger"
       }
     ],
     "price": null,
-    "bestRetailer": "ruger",
-    "buyUrl": "https://ruger.com/errorPages/404.html",
+    "bestRetailer": "Primary Arms",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=Ruger%20Ruger%20Single-Stage%20Trigger",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": true,
@@ -3875,13 +3875,13 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "msrp": null,
     "retailerUrls": [
       {
-        "retailer": "ruger",
-        "url": "https://ruger.com/errorPages/404.html"
+        "retailer": "Primary Arms",
+        "url": "https://www.primaryarms.com/search?keywords=Ruger%20Ruger%20A2%20Grip"
       }
     ],
     "price": null,
-    "bestRetailer": "ruger",
-    "buyUrl": "https://ruger.com/errorPages/404.html",
+    "bestRetailer": "Primary Arms",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=Ruger%20Ruger%20A2%20Grip",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": true,
@@ -3892,12 +3892,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "image": "/parts/renders/grip-magpul.svg",
     "retailerUrls": [
       {
-        "retailer": "aeroprecisionusa",
+        "retailer": "Aero Precision",
         "url": "https://www.aeroprecisionusa.com/ar15"
       }
     ],
     "price": null,
-    "bestRetailer": "aeroprecisionusa",
+    "bestRetailer": "Aero Precision",
     "buyUrl": "https://www.aeroprecisionusa.com/ar15",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
@@ -3907,13 +3907,13 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "msrp": null,
     "retailerUrls": [
       {
-        "retailer": "ruger",
-        "url": "https://ruger.com/errorPages/404.html"
+        "retailer": "Primary Arms",
+        "url": "https://www.primaryarms.com/search?keywords=Ruger%20Ruger%206-Position%20Stock"
       }
     ],
     "price": null,
-    "bestRetailer": "ruger",
-    "buyUrl": "https://ruger.com/errorPages/404.html",
+    "bestRetailer": "Primary Arms",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=Ruger%20Ruger%206-Position%20Stock",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": true,
@@ -3923,13 +3923,13 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "msrp": null,
     "retailerUrls": [
       {
-        "retailer": "ruger",
-        "url": "https://ruger.com/errorPages/404.html"
+        "retailer": "Primary Arms",
+        "url": "https://www.primaryarms.com/search?keywords=Ruger%20AR-556%20MPR%20Upper%20Receiver"
       }
     ],
     "price": null,
-    "bestRetailer": "ruger",
-    "buyUrl": "https://ruger.com/errorPages/404.html",
+    "bestRetailer": "Primary Arms",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=Ruger%20AR-556%20MPR%20Upper%20Receiver",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": true,
@@ -3939,13 +3939,13 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "msrp": null,
     "retailerUrls": [
       {
-        "retailer": "ruger",
-        "url": "https://ruger.com/errorPages/404.html"
+        "retailer": "Primary Arms",
+        "url": "https://www.primaryarms.com/search?keywords=Ruger%20Ruger%20Rapid%20Deploy%20Rear%20Sight"
       }
     ],
     "price": null,
-    "bestRetailer": "ruger",
-    "buyUrl": "https://ruger.com/errorPages/404.html",
+    "bestRetailer": "Primary Arms",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=Ruger%20Ruger%20Rapid%20Deploy%20Rear%20Sight",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": true,
@@ -3955,13 +3955,13 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "msrp": null,
     "retailerUrls": [
       {
-        "retailer": "ruger",
-        "url": "https://ruger.com/errorPages/404.html"
+        "retailer": "Primary Arms",
+        "url": "https://www.primaryarms.com/search?keywords=Ruger%20AR-556%20MPR%2018%22%20Barrel"
       }
     ],
     "price": null,
-    "bestRetailer": "ruger",
-    "buyUrl": "https://ruger.com/errorPages/404.html",
+    "bestRetailer": "Primary Arms",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=Ruger%20AR-556%20MPR%2018%22%20Barrel",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": true,
@@ -3971,13 +3971,13 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "msrp": null,
     "retailerUrls": [
       {
-        "retailer": "ruger",
-        "url": "https://ruger.com/errorPages/404.html"
+        "retailer": "Primary Arms",
+        "url": "https://www.primaryarms.com/search?keywords=Ruger%20AR-556%20MPR%2015%22%20M-LOK%20Rail"
       }
     ],
     "price": null,
-    "bestRetailer": "ruger",
-    "buyUrl": "https://ruger.com/errorPages/404.html",
+    "bestRetailer": "Primary Arms",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=Ruger%20AR-556%20MPR%2015%22%20M-LOK%20Rail",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": true,
@@ -3987,13 +3987,13 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "msrp": null,
     "retailerUrls": [
       {
-        "retailer": "ruger",
-        "url": "https://ruger.com/errorPages/404.html"
+        "retailer": "Primary Arms",
+        "url": "https://www.primaryarms.com/search?keywords=Ruger%20AR-556%20MPR%20Lower%20Receiver"
       }
     ],
     "price": null,
-    "bestRetailer": "ruger",
-    "buyUrl": "https://ruger.com/errorPages/404.html",
+    "bestRetailer": "Primary Arms",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=Ruger%20AR-556%20MPR%20Lower%20Receiver",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": true,
@@ -4003,13 +4003,13 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "msrp": null,
     "retailerUrls": [
       {
-        "retailer": "ruger",
-        "url": "https://ruger.com/errorPages/404.html"
+        "retailer": "Primary Arms",
+        "url": "https://www.primaryarms.com/search?keywords=Ruger%20Magpul%20MOE%20SL%20Grip"
       }
     ],
     "price": null,
-    "bestRetailer": "ruger",
-    "buyUrl": "https://ruger.com/errorPages/404.html",
+    "bestRetailer": "Primary Arms",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=Ruger%20Magpul%20MOE%20SL%20Grip",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": true,
@@ -4019,13 +4019,13 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "msrp": null,
     "retailerUrls": [
       {
-        "retailer": "ruger",
-        "url": "https://ruger.com/errorPages/404.html"
+        "retailer": "Primary Arms",
+        "url": "https://www.primaryarms.com/search?keywords=Ruger%20Ruger%20Elite%20452%202-Stage%20Trigger"
       }
     ],
     "price": null,
-    "bestRetailer": "ruger",
-    "buyUrl": "https://ruger.com/errorPages/404.html",
+    "bestRetailer": "Primary Arms",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=Ruger%20Ruger%20Elite%20452%202-Stage%20Trigger",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": true,
@@ -4035,13 +4035,13 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "msrp": null,
     "retailerUrls": [
       {
-        "retailer": "ruger",
-        "url": "https://ruger.com/errorPages/404.html"
+        "retailer": "Primary Arms",
+        "url": "https://www.primaryarms.com/search?keywords=Ruger%20Magpul%20MOE%20SL%20Stock"
       }
     ],
     "price": null,
-    "bestRetailer": "ruger",
-    "buyUrl": "https://ruger.com/errorPages/404.html",
+    "bestRetailer": "Primary Arms",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=Ruger%20Magpul%20MOE%20SL%20Stock",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": true,
@@ -4051,13 +4051,13 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "msrp": null,
     "retailerUrls": [
       {
-        "retailer": "ruger",
-        "url": "https://ruger.com/errorPages/404.html"
+        "retailer": "Primary Arms",
+        "url": "https://www.primaryarms.com/search?keywords=Ruger%20Ruger%20Radial%20Port%20Muzzle%20Brake"
       }
     ],
     "price": null,
-    "bestRetailer": "ruger",
-    "buyUrl": "https://ruger.com/errorPages/404.html",
+    "bestRetailer": "Primary Arms",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=Ruger%20Ruger%20Radial%20Port%20Muzzle%20Brake",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": true,
@@ -4068,12 +4068,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "image": "/parts/renders/lower-billet.svg",
     "retailerUrls": [
       {
-        "retailer": "aeroprecisionusa",
+        "retailer": "Aero Precision",
         "url": "https://www.aeroprecisionusa.com/ar15"
       }
     ],
     "price": null,
-    "bestRetailer": "aeroprecisionusa",
+    "bestRetailer": "Aero Precision",
     "buyUrl": "https://www.aeroprecisionusa.com/ar15",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
@@ -4084,12 +4084,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "image": "/parts/renders/barrel-black.svg",
     "retailerUrls": [
       {
-        "retailer": "springfield-armory",
+        "retailer": "Springfield Armory",
         "url": "https://www.springfield-armory.com/ar-series/saint-victor-ar-15-rifles/saint-victor-556-ar-15-rifle-v2/"
       }
     ],
     "price": null,
-    "bestRetailer": "springfield-armory",
+    "bestRetailer": "Springfield Armory",
     "buyUrl": "https://www.springfield-armory.com/ar-series/saint-victor-ar-15-rifles/saint-victor-556-ar-15-rifle-v2/",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
@@ -4100,12 +4100,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "image": "/parts/renders/lower-forged.svg",
     "retailerUrls": [
       {
-        "retailer": "springfield-armory",
+        "retailer": "Springfield Armory",
         "url": "https://www.springfield-armory.com/ar-series/saint-victor-ar-15-rifles/saint-victor-556-ar-15-rifle-v2/"
       }
     ],
     "price": null,
-    "bestRetailer": "springfield-armory",
+    "bestRetailer": "Springfield Armory",
     "buyUrl": "https://www.springfield-armory.com/ar-series/saint-victor-ar-15-rifles/saint-victor-556-ar-15-rifle-v2/",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
@@ -4116,12 +4116,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "image": "/parts/renders/upper.svg",
     "retailerUrls": [
       {
-        "retailer": "springfield-armory",
+        "retailer": "Springfield Armory",
         "url": "https://www.springfield-armory.com/ar-series/saint-victor-ar-15-rifles/saint-victor-556-ar-15-rifle-v2/"
       }
     ],
     "price": null,
-    "bestRetailer": "springfield-armory",
+    "bestRetailer": "Springfield Armory",
     "buyUrl": "https://www.springfield-armory.com/ar-series/saint-victor-ar-15-rifles/saint-victor-556-ar-15-rifle-v2/",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
@@ -4132,12 +4132,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "image": "/parts/renders/handguard-mlok.svg",
     "retailerUrls": [
       {
-        "retailer": "springfield-armory",
+        "retailer": "Springfield Armory",
         "url": "https://www.springfield-armory.com/ar-series/saint-victor-ar-15-rifles/saint-victor-556-ar-15-rifle-v2/"
       }
     ],
     "price": null,
-    "bestRetailer": "springfield-armory",
+    "bestRetailer": "Springfield Armory",
     "buyUrl": "https://www.springfield-armory.com/ar-series/saint-victor-ar-15-rifles/saint-victor-556-ar-15-rifle-v2/",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
@@ -4148,12 +4148,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "image": "/parts/renders/grip-magpul.svg",
     "retailerUrls": [
       {
-        "retailer": "springfield-armory",
+        "retailer": "Springfield Armory",
         "url": "https://www.springfield-armory.com/ar-series/saint-victor-ar-15-rifles/saint-victor-556-ar-15-rifle-v2/"
       }
     ],
     "price": null,
-    "bestRetailer": "springfield-armory",
+    "bestRetailer": "Springfield Armory",
     "buyUrl": "https://www.springfield-armory.com/ar-series/saint-victor-ar-15-rifles/saint-victor-556-ar-15-rifle-v2/",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
@@ -4164,12 +4164,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "image": "/parts/renders/stock-sopmod.svg",
     "retailerUrls": [
       {
-        "retailer": "springfield-armory",
+        "retailer": "Springfield Armory",
         "url": "https://www.springfield-armory.com/ar-series/saint-victor-ar-15-rifles/saint-victor-556-ar-15-rifle-v2/"
       }
     ],
     "price": null,
-    "bestRetailer": "springfield-armory",
+    "bestRetailer": "Springfield Armory",
     "buyUrl": "https://www.springfield-armory.com/ar-series/saint-victor-ar-15-rifles/saint-victor-556-ar-15-rifle-v2/",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
@@ -4180,12 +4180,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "image": "/parts/renders/trigger-flat.svg",
     "retailerUrls": [
       {
-        "retailer": "springfield-armory",
+        "retailer": "Springfield Armory",
         "url": "https://www.springfield-armory.com/ar-series/saint-victor-ar-15-rifles/saint-victor-556-ar-15-rifle-v2/"
       }
     ],
     "price": null,
-    "bestRetailer": "springfield-armory",
+    "bestRetailer": "Springfield Armory",
     "buyUrl": "https://www.springfield-armory.com/ar-series/saint-victor-ar-15-rifles/saint-victor-556-ar-15-rifle-v2/",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
@@ -4196,12 +4196,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "image": "/parts/renders/muzzle-a2.svg",
     "retailerUrls": [
       {
-        "retailer": "springfield-armory",
+        "retailer": "Springfield Armory",
         "url": "https://www.springfield-armory.com/ar-series/saint-victor-ar-15-rifles/saint-victor-556-ar-15-rifle-v2/"
       }
     ],
     "price": null,
-    "bestRetailer": "springfield-armory",
+    "bestRetailer": "Springfield Armory",
     "buyUrl": "https://www.springfield-armory.com/ar-series/saint-victor-ar-15-rifles/saint-victor-556-ar-15-rifle-v2/",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
@@ -4212,12 +4212,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "image": "/parts/renders/lower-forged.svg",
     "retailerUrls": [
       {
-        "retailer": "PSA",
+        "retailer": "Palmetto State Armory",
         "url": "https://palmettostatearmory.com/catalogsearch/result/?q=Palmetto%20State%20Armory%20PA-15%20Classic%20M4%20Lower"
       }
     ],
     "price": null,
-    "bestRetailer": "PSA",
+    "bestRetailer": "Palmetto State Armory",
     "buyUrl": "https://palmettostatearmory.com/catalogsearch/result/?q=Palmetto%20State%20Armory%20PA-15%20Classic%20M4%20Lower",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
@@ -4228,12 +4228,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "image": "/parts/renders/upper.svg",
     "retailerUrls": [
       {
-        "retailer": "PSA",
+        "retailer": "Palmetto State Armory",
         "url": "https://palmettostatearmory.com/catalogsearch/result/?q=Palmetto%20State%20Armory%20PA-15%20Classic%20M4%20Upper"
       }
     ],
     "price": null,
-    "bestRetailer": "PSA",
+    "bestRetailer": "Palmetto State Armory",
     "buyUrl": "https://palmettostatearmory.com/catalogsearch/result/?q=Palmetto%20State%20Armory%20PA-15%20Classic%20M4%20Upper",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
@@ -4244,12 +4244,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "image": "/parts/renders/barrel-black.svg",
     "retailerUrls": [
       {
-        "retailer": "PSA",
+        "retailer": "Palmetto State Armory",
         "url": "https://palmettostatearmory.com/catalogsearch/result/?q=Palmetto%20State%20Armory%20PA-15%20Classic%20M4%2016"
       }
     ],
     "price": null,
-    "bestRetailer": "PSA",
+    "bestRetailer": "Palmetto State Armory",
     "buyUrl": "https://palmettostatearmory.com/catalogsearch/result/?q=Palmetto%20State%20Armory%20PA-15%20Classic%20M4%2016",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
@@ -4260,12 +4260,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "image": "/parts/renders/trigger-curved.svg",
     "retailerUrls": [
       {
-        "retailer": "PSA",
+        "retailer": "Palmetto State Armory",
         "url": "https://palmettostatearmory.com/catalogsearch/result/?q=Palmetto%20State%20Armory%20PSA%20Classic%20Trigger"
       }
     ],
     "price": null,
-    "bestRetailer": "PSA",
+    "bestRetailer": "Palmetto State Armory",
     "buyUrl": "https://palmettostatearmory.com/catalogsearch/result/?q=Palmetto%20State%20Armory%20PSA%20Classic%20Trigger",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
@@ -4276,12 +4276,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "image": "/parts/renders/handguard-mlok.svg",
     "retailerUrls": [
       {
-        "retailer": "PSA",
+        "retailer": "Palmetto State Armory",
         "url": "https://palmettostatearmory.com/catalogsearch/result/?q=Palmetto%20State%20Armory%20PA-15%20Classic%20M4%20Drop-In"
       }
     ],
     "price": null,
-    "bestRetailer": "PSA",
+    "bestRetailer": "Palmetto State Armory",
     "buyUrl": "https://palmettostatearmory.com/catalogsearch/result/?q=Palmetto%20State%20Armory%20PA-15%20Classic%20M4%20Drop-In",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
@@ -4292,12 +4292,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "image": "/parts/renders/grip-magpul.svg",
     "retailerUrls": [
       {
-        "retailer": "PSA",
+        "retailer": "Palmetto State Armory",
         "url": "https://palmettostatearmory.com/catalogsearch/result/?q=Palmetto%20State%20Armory%20PSA%20A2%20Grip"
       }
     ],
     "price": null,
-    "bestRetailer": "PSA",
+    "bestRetailer": "Palmetto State Armory",
     "buyUrl": "https://palmettostatearmory.com/catalogsearch/result/?q=Palmetto%20State%20Armory%20PSA%20A2%20Grip",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
@@ -4308,12 +4308,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "image": "/parts/renders/stock-carbine.svg",
     "retailerUrls": [
       {
-        "retailer": "PSA",
+        "retailer": "Palmetto State Armory",
         "url": "https://palmettostatearmory.com/catalogsearch/result/?q=Palmetto%20State%20Armory%20PSA%206-Position%20Stock"
       }
     ],
     "price": null,
-    "bestRetailer": "PSA",
+    "bestRetailer": "Palmetto State Armory",
     "buyUrl": "https://palmettostatearmory.com/catalogsearch/result/?q=Palmetto%20State%20Armory%20PSA%206-Position%20Stock",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
@@ -4324,12 +4324,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "image": "/parts/renders/charging.svg",
     "retailerUrls": [
       {
-        "retailer": "springfield-armory",
+        "retailer": "Springfield Armory",
         "url": "https://www.springfield-armory.com/ar-series/saint-victor-ar-15-rifles/saint-victor-556-ar-15-rifle-v2/"
       }
     ],
     "price": null,
-    "bestRetailer": "springfield-armory",
+    "bestRetailer": "Springfield Armory",
     "buyUrl": "https://www.springfield-armory.com/ar-series/saint-victor-ar-15-rifles/saint-victor-556-ar-15-rifle-v2/",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
@@ -4340,12 +4340,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "image": "/parts/renders/irons.svg",
     "retailerUrls": [
       {
-        "retailer": "springfield-armory",
+        "retailer": "Springfield Armory",
         "url": "https://www.springfield-armory.com/ar-series/saint-victor-ar-15-rifles/saint-victor-556-ar-15-rifle-v2/"
       }
     ],
     "price": null,
-    "bestRetailer": "springfield-armory",
+    "bestRetailer": "Springfield Armory",
     "buyUrl": "https://www.springfield-armory.com/ar-series/saint-victor-ar-15-rifles/saint-victor-556-ar-15-rifle-v2/",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
@@ -4356,12 +4356,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "image": "/parts/renders/lower-forged.svg",
     "retailerUrls": [
       {
-        "retailer": "PSA",
+        "retailer": "Palmetto State Armory",
         "url": "https://palmettostatearmory.com/catalogsearch/result/?q=Palmetto%20State%20Armory%20PA-15%20Mid-Length%20M-LOK%20Lower"
       }
     ],
     "price": null,
-    "bestRetailer": "PSA",
+    "bestRetailer": "Palmetto State Armory",
     "buyUrl": "https://palmettostatearmory.com/catalogsearch/result/?q=Palmetto%20State%20Armory%20PA-15%20Mid-Length%20M-LOK%20Lower",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
@@ -4372,12 +4372,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "image": "/parts/renders/upper.svg",
     "retailerUrls": [
       {
-        "retailer": "PSA",
+        "retailer": "Palmetto State Armory",
         "url": "https://palmettostatearmory.com/catalogsearch/result/?q=Palmetto%20State%20Armory%20PA-15%20Mid-Length%20M-LOK%20Upper"
       }
     ],
     "price": null,
-    "bestRetailer": "PSA",
+    "bestRetailer": "Palmetto State Armory",
     "buyUrl": "https://palmettostatearmory.com/catalogsearch/result/?q=Palmetto%20State%20Armory%20PA-15%20Mid-Length%20M-LOK%20Upper",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
@@ -4388,12 +4388,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "image": "/parts/renders/barrel-black.svg",
     "retailerUrls": [
       {
-        "retailer": "PSA",
+        "retailer": "Palmetto State Armory",
         "url": "https://palmettostatearmory.com/catalogsearch/result/?q=Palmetto%20State%20Armory%20PA-15%20Mid-Length%20M-LOK%2016"
       }
     ],
     "price": null,
-    "bestRetailer": "PSA",
+    "bestRetailer": "Palmetto State Armory",
     "buyUrl": "https://palmettostatearmory.com/catalogsearch/result/?q=Palmetto%20State%20Armory%20PA-15%20Mid-Length%20M-LOK%2016",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
@@ -4404,12 +4404,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "image": "/parts/renders/handguard-mlok.svg",
     "retailerUrls": [
       {
-        "retailer": "PSA",
+        "retailer": "Palmetto State Armory",
         "url": "https://palmettostatearmory.com/catalogsearch/result/?q=Palmetto%20State%20Armory%20PA-15%20Mid-Length%20M-LOK%2015"
       }
     ],
     "price": null,
-    "bestRetailer": "PSA",
+    "bestRetailer": "Palmetto State Armory",
     "buyUrl": "https://palmettostatearmory.com/catalogsearch/result/?q=Palmetto%20State%20Armory%20PA-15%20Mid-Length%20M-LOK%2015",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
@@ -4420,12 +4420,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "image": "/parts/renders/trigger-curved.svg",
     "retailerUrls": [
       {
-        "retailer": "PSA",
+        "retailer": "Palmetto State Armory",
         "url": "https://palmettostatearmory.com/catalogsearch/result/?q=Palmetto%20State%20Armory%20PSA%20EPT%20Trigger"
       }
     ],
     "price": null,
-    "bestRetailer": "PSA",
+    "bestRetailer": "Palmetto State Armory",
     "buyUrl": "https://palmettostatearmory.com/catalogsearch/result/?q=Palmetto%20State%20Armory%20PSA%20EPT%20Trigger",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
@@ -4436,12 +4436,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "image": "/parts/renders/grip-magpul.svg",
     "retailerUrls": [
       {
-        "retailer": "PSA",
+        "retailer": "Palmetto State Armory",
         "url": "https://palmettostatearmory.com/catalogsearch/result/?q=Palmetto%20State%20Armory%20Magpul%20MOE%20Grip"
       }
     ],
     "price": null,
-    "bestRetailer": "PSA",
+    "bestRetailer": "Palmetto State Armory",
     "buyUrl": "https://palmettostatearmory.com/catalogsearch/result/?q=Palmetto%20State%20Armory%20Magpul%20MOE%20Grip",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
@@ -4452,12 +4452,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "image": "/parts/renders/stock-sopmod.svg",
     "retailerUrls": [
       {
-        "retailer": "PSA",
+        "retailer": "Palmetto State Armory",
         "url": "https://palmettostatearmory.com/catalogsearch/result/?q=Palmetto%20State%20Armory%20Magpul%20MOE%20Stock"
       }
     ],
     "price": null,
-    "bestRetailer": "PSA",
+    "bestRetailer": "Palmetto State Armory",
     "buyUrl": "https://palmettostatearmory.com/catalogsearch/result/?q=Palmetto%20State%20Armory%20Magpul%20MOE%20Stock",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
@@ -4468,13 +4468,13 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "image": "/parts/renders/lower-forged.svg",
     "retailerUrls": [
       {
-        "retailer": "sigsauer",
-        "url": "https://www.sigsauer.com/m400-tread.html"
+        "retailer": "Primary Arms",
+        "url": "https://www.primaryarms.com/search?keywords=SIG%20Sauer%20M400%20Tread%20Lower%20Receiver"
       }
     ],
     "price": null,
-    "bestRetailer": "sigsauer",
-    "buyUrl": "https://www.sigsauer.com/m400-tread.html",
+    "bestRetailer": "Primary Arms",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=SIG%20Sauer%20M400%20Tread%20Lower%20Receiver",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -4484,13 +4484,13 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "image": "/parts/renders/upper.svg",
     "retailerUrls": [
       {
-        "retailer": "sigsauer",
-        "url": "https://www.sigsauer.com/m400-tread.html"
+        "retailer": "Primary Arms",
+        "url": "https://www.primaryarms.com/search?keywords=SIG%20Sauer%20M400%20Tread%20Upper%20Receiver"
       }
     ],
     "price": null,
-    "bestRetailer": "sigsauer",
-    "buyUrl": "https://www.sigsauer.com/m400-tread.html",
+    "bestRetailer": "Primary Arms",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=SIG%20Sauer%20M400%20Tread%20Upper%20Receiver",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -4500,13 +4500,13 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "image": "/parts/renders/handguard-mlok.svg",
     "retailerUrls": [
       {
-        "retailer": "sigsauer",
-        "url": "https://www.sigsauer.com/m400-tread.html"
+        "retailer": "Primary Arms",
+        "url": "https://www.primaryarms.com/search?keywords=SIG%20Sauer%20M400%20Tread%2015%22%20M-LOK%20Rail"
       }
     ],
     "price": null,
-    "bestRetailer": "sigsauer",
-    "buyUrl": "https://www.sigsauer.com/m400-tread.html",
+    "bestRetailer": "Primary Arms",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=SIG%20Sauer%20M400%20Tread%2015%22%20M-LOK%20Rail",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -4516,13 +4516,13 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "image": "/parts/renders/barrel-black.svg",
     "retailerUrls": [
       {
-        "retailer": "sigsauer",
-        "url": "https://www.sigsauer.com/m400-tread.html"
+        "retailer": "Primary Arms",
+        "url": "https://www.primaryarms.com/search?keywords=SIG%20Sauer%20M400%20Tread%2016%22%20Barrel"
       }
     ],
     "price": null,
-    "bestRetailer": "sigsauer",
-    "buyUrl": "https://www.sigsauer.com/m400-tread.html",
+    "bestRetailer": "Primary Arms",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=SIG%20Sauer%20M400%20Tread%2016%22%20Barrel",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -4532,13 +4532,13 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "image": "/parts/renders/trigger-curved.svg",
     "retailerUrls": [
       {
-        "retailer": "sigsauer",
-        "url": "https://www.sigsauer.com/m400-tread.html"
+        "retailer": "Primary Arms",
+        "url": "https://www.primaryarms.com/search?keywords=SIG%20Sauer%20SIG%20Single-Stage%20Trigger"
       }
     ],
     "price": null,
-    "bestRetailer": "sigsauer",
-    "buyUrl": "https://www.sigsauer.com/m400-tread.html",
+    "bestRetailer": "Primary Arms",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=SIG%20Sauer%20SIG%20Single-Stage%20Trigger",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -4548,13 +4548,13 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "image": "/parts/renders/grip-magpul.svg",
     "retailerUrls": [
       {
-        "retailer": "sigsauer",
-        "url": "https://www.sigsauer.com/m400-tread.html"
+        "retailer": "Primary Arms",
+        "url": "https://www.primaryarms.com/search?keywords=SIG%20Sauer%20SIG%20Pistol%20Grip"
       }
     ],
     "price": null,
-    "bestRetailer": "sigsauer",
-    "buyUrl": "https://www.sigsauer.com/m400-tread.html",
+    "bestRetailer": "Primary Arms",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=SIG%20Sauer%20SIG%20Pistol%20Grip",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -4564,13 +4564,13 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "image": "/parts/renders/stock-carbine.svg",
     "retailerUrls": [
       {
-        "retailer": "sigsauer",
-        "url": "https://www.sigsauer.com/m400-tread.html"
+        "retailer": "Primary Arms",
+        "url": "https://www.primaryarms.com/search?keywords=SIG%20Sauer%20Magpul%20SL-K%20Stock"
       }
     ],
     "price": null,
-    "bestRetailer": "sigsauer",
-    "buyUrl": "https://www.sigsauer.com/m400-tread.html",
+    "bestRetailer": "Primary Arms",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=SIG%20Sauer%20Magpul%20SL-K%20Stock",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -4580,13 +4580,13 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "image": "/parts/renders/muzzle-a2.svg",
     "retailerUrls": [
       {
-        "retailer": "sigsauer",
-        "url": "https://www.sigsauer.com/m400-tread.html"
+        "retailer": "Primary Arms",
+        "url": "https://www.primaryarms.com/search?keywords=SIG%20Sauer%20SIG%203-Prong%20Flash%20Hider"
       }
     ],
     "price": null,
-    "bestRetailer": "sigsauer",
-    "buyUrl": "https://www.sigsauer.com/m400-tread.html",
+    "bestRetailer": "Primary Arms",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=SIG%20Sauer%20SIG%203-Prong%20Flash%20Hider",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -4595,12 +4595,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "msrp": null,
     "retailerUrls": [
       {
-        "retailer": "colt",
+        "retailer": "Colt",
         "url": "https://www.colt.com/detail-page/msr/?attribute_pa_variant=carbine-cr6920"
       }
     ],
     "price": null,
-    "bestRetailer": "colt",
+    "bestRetailer": "Colt",
     "buyUrl": "https://www.colt.com/detail-page/msr/?attribute_pa_variant=carbine-cr6920",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
@@ -4611,12 +4611,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "msrp": null,
     "retailerUrls": [
       {
-        "retailer": "colt",
+        "retailer": "Colt",
         "url": "https://www.colt.com/detail-page/msr/?attribute_pa_variant=carbine-cr6920"
       }
     ],
     "price": null,
-    "bestRetailer": "colt",
+    "bestRetailer": "Colt",
     "buyUrl": "https://www.colt.com/detail-page/msr/?attribute_pa_variant=carbine-cr6920",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
@@ -4627,12 +4627,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "msrp": null,
     "retailerUrls": [
       {
-        "retailer": "colt",
+        "retailer": "Colt",
         "url": "https://www.colt.com/detail-page/msr/?attribute_pa_variant=carbine-cr6920"
       }
     ],
     "price": null,
-    "bestRetailer": "colt",
+    "bestRetailer": "Colt",
     "buyUrl": "https://www.colt.com/detail-page/msr/?attribute_pa_variant=carbine-cr6920",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
@@ -4643,12 +4643,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "msrp": null,
     "retailerUrls": [
       {
-        "retailer": "colt",
+        "retailer": "Colt",
         "url": "https://www.colt.com/detail-page/msr/?attribute_pa_variant=carbine-cr6920"
       }
     ],
     "price": null,
-    "bestRetailer": "colt",
+    "bestRetailer": "Colt",
     "buyUrl": "https://www.colt.com/detail-page/msr/?attribute_pa_variant=carbine-cr6920",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
@@ -4659,12 +4659,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "msrp": null,
     "retailerUrls": [
       {
-        "retailer": "colt",
+        "retailer": "Colt",
         "url": "https://www.colt.com/detail-page/msr/?attribute_pa_variant=carbine-cr6920"
       }
     ],
     "price": null,
-    "bestRetailer": "colt",
+    "bestRetailer": "Colt",
     "buyUrl": "https://www.colt.com/detail-page/msr/?attribute_pa_variant=carbine-cr6920",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
@@ -4675,12 +4675,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "msrp": null,
     "retailerUrls": [
       {
-        "retailer": "colt",
+        "retailer": "Colt",
         "url": "https://www.colt.com/detail-page/msr/?attribute_pa_variant=carbine-cr6920"
       }
     ],
     "price": null,
-    "bestRetailer": "colt",
+    "bestRetailer": "Colt",
     "buyUrl": "https://www.colt.com/detail-page/msr/?attribute_pa_variant=carbine-cr6920",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
@@ -4691,12 +4691,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "msrp": null,
     "retailerUrls": [
       {
-        "retailer": "colt",
+        "retailer": "Colt",
         "url": "https://www.colt.com/detail-page/msr/?attribute_pa_variant=carbine-cr6920"
       }
     ],
     "price": null,
-    "bestRetailer": "colt",
+    "bestRetailer": "Colt",
     "buyUrl": "https://www.colt.com/detail-page/msr/?attribute_pa_variant=carbine-cr6920",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
@@ -4707,12 +4707,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "msrp": null,
     "retailerUrls": [
       {
-        "retailer": "iwi",
+        "retailer": "IWI",
         "url": "https://iwi.us/firearms/zion-15/rifle-5-56-nato/"
       }
     ],
     "price": null,
-    "bestRetailer": "iwi",
+    "bestRetailer": "IWI",
     "buyUrl": "https://iwi.us/firearms/zion-15/rifle-5-56-nato/",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
@@ -4723,12 +4723,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "msrp": null,
     "retailerUrls": [
       {
-        "retailer": "iwi",
+        "retailer": "IWI",
         "url": "https://iwi.us/firearms/zion-15/rifle-5-56-nato/"
       }
     ],
     "price": null,
-    "bestRetailer": "iwi",
+    "bestRetailer": "IWI",
     "buyUrl": "https://iwi.us/firearms/zion-15/rifle-5-56-nato/",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
@@ -4739,12 +4739,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "msrp": null,
     "retailerUrls": [
       {
-        "retailer": "iwi",
+        "retailer": "IWI",
         "url": "https://iwi.us/firearms/zion-15/rifle-5-56-nato/"
       }
     ],
     "price": null,
-    "bestRetailer": "iwi",
+    "bestRetailer": "IWI",
     "buyUrl": "https://iwi.us/firearms/zion-15/rifle-5-56-nato/",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
@@ -4755,12 +4755,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "msrp": null,
     "retailerUrls": [
       {
-        "retailer": "iwi",
+        "retailer": "IWI",
         "url": "https://iwi.us/firearms/zion-15/rifle-5-56-nato/"
       }
     ],
     "price": null,
-    "bestRetailer": "iwi",
+    "bestRetailer": "IWI",
     "buyUrl": "https://iwi.us/firearms/zion-15/rifle-5-56-nato/",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
@@ -4771,12 +4771,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "msrp": null,
     "retailerUrls": [
       {
-        "retailer": "iwi",
+        "retailer": "IWI",
         "url": "https://iwi.us/firearms/zion-15/rifle-5-56-nato/"
       }
     ],
     "price": null,
-    "bestRetailer": "iwi",
+    "bestRetailer": "IWI",
     "buyUrl": "https://iwi.us/firearms/zion-15/rifle-5-56-nato/",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
@@ -4787,12 +4787,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "msrp": null,
     "retailerUrls": [
       {
-        "retailer": "iwi",
+        "retailer": "IWI",
         "url": "https://iwi.us/firearms/zion-15/rifle-5-56-nato/"
       }
     ],
     "price": null,
-    "bestRetailer": "iwi",
+    "bestRetailer": "IWI",
     "buyUrl": "https://iwi.us/firearms/zion-15/rifle-5-56-nato/",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
@@ -4804,13 +4804,13 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "image": "/parts/renders/barrel-black.svg",
     "retailerUrls": [
       {
-        "retailer": "geissele",
-        "url": "https://geissele.com/super-duty-mod1-rifle-16-5-56mm-black.html"
+        "retailer": "Primary Arms",
+        "url": "https://www.primaryarms.com/search?keywords=Geissele%20Automatics%20Super%20Duty%20Mod%201%2016%22%20Barrel"
       }
     ],
     "price": null,
-    "bestRetailer": "geissele",
-    "buyUrl": "https://geissele.com/super-duty-mod1-rifle-16-5-56mm-black.html",
+    "bestRetailer": "Primary Arms",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=Geissele%20Automatics%20Super%20Duty%20Mod%201%2016%22%20Barrel",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -4820,13 +4820,13 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "image": "/parts/renders/upper.svg",
     "retailerUrls": [
       {
-        "retailer": "geissele",
-        "url": "https://geissele.com/super-duty-mod1-rifle-16-5-56mm-black.html"
+        "retailer": "Primary Arms",
+        "url": "https://www.primaryarms.com/search?keywords=Geissele%20Automatics%20Super%20Duty%20Mod%201%20Upper%20Receiver"
       }
     ],
     "price": null,
-    "bestRetailer": "geissele",
-    "buyUrl": "https://geissele.com/super-duty-mod1-rifle-16-5-56mm-black.html",
+    "bestRetailer": "Primary Arms",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=Geissele%20Automatics%20Super%20Duty%20Mod%201%20Upper%20Receiver",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -4836,13 +4836,13 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "image": "/parts/renders/lower-forged.svg",
     "retailerUrls": [
       {
-        "retailer": "geissele",
-        "url": "https://geissele.com/super-duty-mod1-rifle-16-5-56mm-black.html"
+        "retailer": "Primary Arms",
+        "url": "https://www.primaryarms.com/search?keywords=Geissele%20Automatics%20Super%20Duty%20Mod%201%20Lower%20Receiver"
       }
     ],
     "price": null,
-    "bestRetailer": "geissele",
-    "buyUrl": "https://geissele.com/super-duty-mod1-rifle-16-5-56mm-black.html",
+    "bestRetailer": "Primary Arms",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=Geissele%20Automatics%20Super%20Duty%20Mod%201%20Lower%20Receiver",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -4851,12 +4851,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "msrp": null,
     "retailerUrls": [
       {
-        "retailer": "iwi",
+        "retailer": "IWI",
         "url": "https://iwi.us/firearms/zion-15/rifle-5-56-nato/"
       }
     ],
     "price": null,
-    "bestRetailer": "iwi",
+    "bestRetailer": "IWI",
     "buyUrl": "https://iwi.us/firearms/zion-15/rifle-5-56-nato/",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
@@ -4868,13 +4868,13 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "image": "/parts/renders/handguard-mlok.svg",
     "retailerUrls": [
       {
-        "retailer": "geissele",
-        "url": "https://geissele.com/super-duty-mod1-rifle-16-5-56mm-black.html"
+        "retailer": "Primary Arms",
+        "url": "https://www.primaryarms.com/search?keywords=Geissele%20Automatics%20MK16%2015%22%20Super%20Modular%20Rail"
       }
     ],
     "price": null,
-    "bestRetailer": "geissele",
-    "buyUrl": "https://geissele.com/super-duty-mod1-rifle-16-5-56mm-black.html",
+    "bestRetailer": "Primary Arms",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=Geissele%20Automatics%20MK16%2015%22%20Super%20Modular%20Rail",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -4884,13 +4884,13 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "image": "/parts/renders/trigger-flat.svg",
     "retailerUrls": [
       {
-        "retailer": "geissele",
-        "url": "https://geissele.com/super-duty-mod1-rifle-16-5-56mm-black.html"
+        "retailer": "Primary Arms",
+        "url": "https://www.primaryarms.com/search?keywords=Geissele%20Automatics%20SSA-E%20X%20Trigger"
       }
     ],
     "price": null,
-    "bestRetailer": "geissele",
-    "buyUrl": "https://geissele.com/super-duty-mod1-rifle-16-5-56mm-black.html",
+    "bestRetailer": "Primary Arms",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=Geissele%20Automatics%20SSA-E%20X%20Trigger",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -4900,13 +4900,13 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "image": "/parts/renders/grip-magpul.svg",
     "retailerUrls": [
       {
-        "retailer": "geissele",
-        "url": "https://geissele.com/super-duty-mod1-rifle-16-5-56mm-black.html"
+        "retailer": "Primary Arms",
+        "url": "https://www.primaryarms.com/search?keywords=Geissele%20Automatics%20A17%20Grip"
       }
     ],
     "price": null,
-    "bestRetailer": "geissele",
-    "buyUrl": "https://geissele.com/super-duty-mod1-rifle-16-5-56mm-black.html",
+    "bestRetailer": "Primary Arms",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=Geissele%20Automatics%20A17%20Grip",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -4916,13 +4916,13 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "image": "/parts/renders/muzzle-a2.svg",
     "retailerUrls": [
       {
-        "retailer": "geissele",
-        "url": "https://geissele.com/super-duty-mod1-rifle-16-5-56mm-black.html"
+        "retailer": "Primary Arms",
+        "url": "https://www.primaryarms.com/search?keywords=Geissele%20Automatics%20HUXWRX%20Flash%20Hider-QD%20556"
       }
     ],
     "price": null,
-    "bestRetailer": "geissele",
-    "buyUrl": "https://geissele.com/super-duty-mod1-rifle-16-5-56mm-black.html",
+    "bestRetailer": "Primary Arms",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=Geissele%20Automatics%20HUXWRX%20Flash%20Hider-QD%20556",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -4932,13 +4932,13 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "image": "/parts/renders/lpk.svg",
     "retailerUrls": [
       {
-        "retailer": "geissele",
-        "url": "https://geissele.com/super-duty-mod1-rifle-16-5-56mm-black.html"
+        "retailer": "Primary Arms",
+        "url": "https://www.primaryarms.com/search?keywords=Geissele%20Automatics%20Ultra%20Duty%20Lower%20Parts%20Kit"
       }
     ],
     "price": null,
-    "bestRetailer": "geissele",
-    "buyUrl": "https://geissele.com/super-duty-mod1-rifle-16-5-56mm-black.html",
+    "bestRetailer": "Primary Arms",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=Geissele%20Automatics%20Ultra%20Duty%20Lower%20Parts%20Kit",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -4948,13 +4948,13 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "image": "/parts/renders/bcg-black.svg",
     "retailerUrls": [
       {
-        "retailer": "geissele",
-        "url": "https://geissele.com/super-duty-mod1-rifle-16-5-56mm-black.html"
+        "retailer": "Primary Arms",
+        "url": "https://www.primaryarms.com/search?keywords=Geissele%20Automatics%20Geissele%20Reliability%20Enhanced%20BCG"
       }
     ],
     "price": null,
-    "bestRetailer": "geissele",
-    "buyUrl": "https://geissele.com/super-duty-mod1-rifle-16-5-56mm-black.html",
+    "bestRetailer": "Primary Arms",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=Geissele%20Automatics%20Geissele%20Reliability%20Enhanced%20BCG",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -4964,13 +4964,13 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "image": "/parts/renders/charging.svg",
     "retailerUrls": [
       {
-        "retailer": "geissele",
-        "url": "https://geissele.com/super-duty-mod1-rifle-16-5-56mm-black.html"
+        "retailer": "Primary Arms",
+        "url": "https://www.primaryarms.com/search?keywords=Geissele%20Automatics%20Geissele%20Airborne%20Charging%20Handle"
       }
     ],
     "price": null,
-    "bestRetailer": "geissele",
-    "buyUrl": "https://geissele.com/super-duty-mod1-rifle-16-5-56mm-black.html",
+    "bestRetailer": "Primary Arms",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=Geissele%20Automatics%20Geissele%20Airborne%20Charging%20Handle",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -4980,13 +4980,13 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "image": "/parts/renders/stock-sopmod.svg",
     "retailerUrls": [
       {
-        "retailer": "geissele",
-        "url": "https://geissele.com/super-duty-mod1-rifle-16-5-56mm-black.html"
+        "retailer": "Primary Arms",
+        "url": "https://www.primaryarms.com/search?keywords=Geissele%20Automatics%20B5%20Enhanced%20SOPMOD%20Stock"
       }
     ],
     "price": null,
-    "bestRetailer": "geissele",
-    "buyUrl": "https://geissele.com/super-duty-mod1-rifle-16-5-56mm-black.html",
+    "bestRetailer": "Primary Arms",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=Geissele%20Automatics%20B5%20Enhanced%20SOPMOD%20Stock",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -4997,12 +4997,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "EuroOptic",
-        "url": "https://www.eurooptic.com/LWRC-ICDI-Direct-Impingement-556-16-FDE-Rifle-ICDIR5CK16.aspx"
+        "url": "https://www.eurooptic.com/search?q=LWRC%20IC-DI%20Standard%2015%22%20M-LOK%20Rail"
       }
     ],
     "price": null,
     "bestRetailer": "EuroOptic",
-    "buyUrl": "https://www.eurooptic.com/LWRC-ICDI-Direct-Impingement-556-16-FDE-Rifle-ICDIR5CK16.aspx",
+    "buyUrl": "https://www.eurooptic.com/search?q=LWRC%20IC-DI%20Standard%2015%22%20M-LOK%20Rail",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -5013,12 +5013,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "EuroOptic",
-        "url": "https://www.eurooptic.com/LWRC-ICDI-Direct-Impingement-556-16-FDE-Rifle-ICDIR5CK16.aspx"
+        "url": "https://www.eurooptic.com/search?q=LWRC%20IC-DI%20Standard%20Lower%20Receiver"
       }
     ],
     "price": null,
     "bestRetailer": "EuroOptic",
-    "buyUrl": "https://www.eurooptic.com/LWRC-ICDI-Direct-Impingement-556-16-FDE-Rifle-ICDIR5CK16.aspx",
+    "buyUrl": "https://www.eurooptic.com/search?q=LWRC%20IC-DI%20Standard%20Lower%20Receiver",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -5029,12 +5029,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "EuroOptic",
-        "url": "https://www.eurooptic.com/LWRC-ICDI-Direct-Impingement-556-16-FDE-Rifle-ICDIR5CK16.aspx"
+        "url": "https://www.eurooptic.com/search?q=LWRC%20IC-DI%20Standard%2016.1%22%20Barrel"
       }
     ],
     "price": null,
     "bestRetailer": "EuroOptic",
-    "buyUrl": "https://www.eurooptic.com/LWRC-ICDI-Direct-Impingement-556-16-FDE-Rifle-ICDIR5CK16.aspx",
+    "buyUrl": "https://www.eurooptic.com/search?q=LWRC%20IC-DI%20Standard%2016.1%22%20Barrel",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -5045,12 +5045,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "EuroOptic",
-        "url": "https://www.eurooptic.com/LWRC-ICDI-Direct-Impingement-556-16-FDE-Rifle-ICDIR5CK16.aspx"
+        "url": "https://www.eurooptic.com/search?q=LWRC%20LWRC%20Single-Stage%20Trigger"
       }
     ],
     "price": null,
     "bestRetailer": "EuroOptic",
-    "buyUrl": "https://www.eurooptic.com/LWRC-ICDI-Direct-Impingement-556-16-FDE-Rifle-ICDIR5CK16.aspx",
+    "buyUrl": "https://www.eurooptic.com/search?q=LWRC%20LWRC%20Single-Stage%20Trigger",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -5061,12 +5061,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "EuroOptic",
-        "url": "https://www.eurooptic.com/LWRC-ICDI-Direct-Impingement-556-16-FDE-Rifle-ICDIR5CK16.aspx"
+        "url": "https://www.eurooptic.com/search?q=LWRC%20LWRC%20Compact%20Stock"
       }
     ],
     "price": null,
     "bestRetailer": "EuroOptic",
-    "buyUrl": "https://www.eurooptic.com/LWRC-ICDI-Direct-Impingement-556-16-FDE-Rifle-ICDIR5CK16.aspx",
+    "buyUrl": "https://www.eurooptic.com/search?q=LWRC%20LWRC%20Compact%20Stock",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -5077,12 +5077,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "EuroOptic",
-        "url": "https://www.eurooptic.com/LWRC-ICDI-Direct-Impingement-556-16-FDE-Rifle-ICDIR5CK16.aspx"
+        "url": "https://www.eurooptic.com/search?q=LWRC%20IC-DI%20Standard%20Upper%20Receiver"
       }
     ],
     "price": null,
     "bestRetailer": "EuroOptic",
-    "buyUrl": "https://www.eurooptic.com/LWRC-ICDI-Direct-Impingement-556-16-FDE-Rifle-ICDIR5CK16.aspx",
+    "buyUrl": "https://www.eurooptic.com/search?q=LWRC%20IC-DI%20Standard%20Upper%20Receiver",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -5093,12 +5093,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "EuroOptic",
-        "url": "https://www.eurooptic.com/LWRC-ICDI-Direct-Impingement-556-16-FDE-Rifle-ICDIR5CK16.aspx"
+        "url": "https://www.eurooptic.com/search?q=LWRC%20LWRC%20Pistol%20Grip"
       }
     ],
     "price": null,
     "bestRetailer": "EuroOptic",
-    "buyUrl": "https://www.eurooptic.com/LWRC-ICDI-Direct-Impingement-556-16-FDE-Rifle-ICDIR5CK16.aspx",
+    "buyUrl": "https://www.eurooptic.com/search?q=LWRC%20LWRC%20Pistol%20Grip",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -5107,12 +5107,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "msrp": null,
     "retailerUrls": [
       {
-        "retailer": "fnamerica",
+        "retailer": "FN America",
         "url": "https://fnamerica.com/products/fn-15-series/fn-15-srp-g2/"
       }
     ],
     "price": null,
-    "bestRetailer": "fnamerica",
+    "bestRetailer": "FN America",
     "buyUrl": "https://fnamerica.com/products/fn-15-series/fn-15-srp-g2/",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
@@ -5123,12 +5123,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "msrp": null,
     "retailerUrls": [
       {
-        "retailer": "fnamerica",
+        "retailer": "FN America",
         "url": "https://fnamerica.com/products/fn-15-series/fn-15-srp-g2/"
       }
     ],
     "price": null,
-    "bestRetailer": "fnamerica",
+    "bestRetailer": "FN America",
     "buyUrl": "https://fnamerica.com/products/fn-15-series/fn-15-srp-g2/",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
@@ -5139,12 +5139,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "msrp": null,
     "retailerUrls": [
       {
-        "retailer": "fnamerica",
+        "retailer": "FN America",
         "url": "https://fnamerica.com/products/fn-15-series/fn-15-srp-g2/"
       }
     ],
     "price": null,
-    "bestRetailer": "fnamerica",
+    "bestRetailer": "FN America",
     "buyUrl": "https://fnamerica.com/products/fn-15-series/fn-15-srp-g2/",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
@@ -5155,12 +5155,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "msrp": null,
     "retailerUrls": [
       {
-        "retailer": "fnamerica",
+        "retailer": "FN America",
         "url": "https://fnamerica.com/products/fn-15-series/fn-15-srp-g2/"
       }
     ],
     "price": null,
-    "bestRetailer": "fnamerica",
+    "bestRetailer": "FN America",
     "buyUrl": "https://fnamerica.com/products/fn-15-series/fn-15-srp-g2/",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
@@ -5171,12 +5171,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "msrp": null,
     "retailerUrls": [
       {
-        "retailer": "fnamerica",
+        "retailer": "FN America",
         "url": "https://fnamerica.com/products/fn-15-series/fn-15-srp-g2/"
       }
     ],
     "price": null,
-    "bestRetailer": "fnamerica",
+    "bestRetailer": "FN America",
     "buyUrl": "https://fnamerica.com/products/fn-15-series/fn-15-srp-g2/",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
@@ -5187,12 +5187,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "msrp": null,
     "retailerUrls": [
       {
-        "retailer": "fnamerica",
+        "retailer": "FN America",
         "url": "https://fnamerica.com/products/fn-15-series/fn-15-srp-g2/"
       }
     ],
     "price": null,
-    "bestRetailer": "fnamerica",
+    "bestRetailer": "FN America",
     "buyUrl": "https://fnamerica.com/products/fn-15-series/fn-15-srp-g2/",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
@@ -5203,12 +5203,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "msrp": null,
     "retailerUrls": [
       {
-        "retailer": "fnamerica",
+        "retailer": "FN America",
         "url": "https://fnamerica.com/products/fn-15-series/fn-15-srp-g2/"
       }
     ],
     "price": null,
-    "bestRetailer": "fnamerica",
+    "bestRetailer": "FN America",
     "buyUrl": "https://fnamerica.com/products/fn-15-series/fn-15-srp-g2/",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
@@ -5234,13 +5234,13 @@ export function applyPartOffer(part: Part): Part {
       retailerUrls: part.retailerUrls?.length ? part.retailerUrls : fallbackLinks,
       price: part.price ?? part.lowest_price,
       bestRetailer: part.bestRetailer ?? part.retailer_name,
-      buyUrl: part.buyUrl || part.retailer_url,
+      buyUrl: part.buyUrl || part.retailer_url || null,
       inStock: part.inStock ?? part.lowest_price != null,
       priceUpdatedAt: part.priceUpdatedAt ?? null,
     }
   }
   const price = offer.price ?? part.lowest_price
-  const buyUrl = offer.buyUrl || part.retailer_url
+  const buyUrl = offer.buyUrl || offer.retailerUrls.find((link) => link.url)?.url || part.retailer_url || null
   return {
     ...part,
     msrp: offer.msrp ?? part.msrp ?? null,

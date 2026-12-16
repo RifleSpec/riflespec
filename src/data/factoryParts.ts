@@ -83,7 +83,7 @@ function sharedParts(): Part[] {
       price: 28,
       notes: "Fixed A2 front sight and gas block",
       journal: true,
-      url: "https://palmettostatearmory.com/psa-a2-front-sight-post-gas-block.html",
+      url: "https://palmettostatearmory.com/catalogsearch/result/?q=A2%20front%20sight%20post%20gas%20block",
     }),
     part({
       partId: "oem-gb-lp",
@@ -94,7 +94,7 @@ function sharedParts(): Part[] {
       price: 22,
       notes: "Low-profile .750 gas block",
       journal: true,
-      url: "https://www.primaryarms.com/aero-precision-ar15-low-profile-gas-block",
+      url: "https://www.primaryarms.com/search?keywords=low%20profile%20gas%20block%20.750",
     }),
     part({
       partId: "oem-gas-carbine",
@@ -104,7 +104,7 @@ function sharedParts(): Part[] {
       weightOz: 1.1,
       price: 12,
       gasLength: "Carbine",
-      url: "https://www.brownells.com/gun-parts/rifle-parts/rifle-gas-tubes-parts/ar-15-m16-gas-tube/",
+      url: "https://www.brownells.com/search/?search=ar%2015%20m16%20gas%20tube",
     }),
     part({
       partId: "oem-gas-mid",
@@ -114,7 +114,7 @@ function sharedParts(): Part[] {
       weightOz: 1.3,
       price: 14,
       gasLength: "Mid-Length",
-      url: "https://www.primaryarms.com/aero-precision-ar15-mid-length-gas-tube",
+      url: "https://www.primaryarms.com/search?keywords=mid-length%20gas%20tube",
     }),
     part({
       partId: "oem-gas-rifle",
@@ -124,7 +124,7 @@ function sharedParts(): Part[] {
       weightOz: 1.6,
       price: 16,
       gasLength: "Rifle",
-      url: "https://www.brownells.com/gun-parts/rifle-parts/rifle-gas-tubes-parts/ar-15-m16-gas-tube/",
+      url: "https://www.brownells.com/search/?search=ar%2015%20m16%20gas%20tube",
     }),
     part({
       partId: "oem-a2-fh",
@@ -135,7 +135,7 @@ function sharedParts(): Part[] {
       price: 8,
       threadPitch: "1/2x28",
       notes: "A2 birdcage flash hider",
-      url: "https://palmettostatearmory.com/psa-a2-birdcage-flash-hider-1-2-28.html",
+      url: "https://palmettostatearmory.com/catalogsearch/result/?q=A2%20birdcage%20flash%20hider%201%2F2x28",
     }),
     part({
       partId: "oem-bcg",
@@ -144,7 +144,7 @@ function sharedParts(): Part[] {
       model: "MPI Full-Auto Bolt Carrier Group",
       weightOz: 11.6,
       price: 89,
-      url: "https://www.primaryarms.com/toolcraft-556-mpi-bolt-carrier-group",
+      url: "https://www.primaryarms.com/search?keywords=MPI%20full-auto%20bolt%20carrier%20group",
     }),
     part({
       partId: "oem-ch",
@@ -153,7 +153,7 @@ function sharedParts(): Part[] {
       model: "Charging Handle",
       weightOz: 1.3,
       price: 16,
-      url: "https://www.primaryarms.com/aero-precision-ar15-charging-handle",
+      url: "https://www.primaryarms.com/search?keywords=mil-spec%20charging%20handle",
     }),
     part({
       partId: "oem-lpk",
@@ -163,7 +163,7 @@ function sharedParts(): Part[] {
       weightOz: 4.1,
       price: 32,
       notes: "Factory lower parts minus the trigger, grip, and stock",
-      url: "https://www.primaryarms.com/aero-precision-ar15-lower-parts-kit-minus-fcg-grip",
+      url: "https://www.primaryarms.com/search?keywords=AR-15%20lower%20parts%20kit",
     }),
     part({
       partId: "oem-tube-ms",
@@ -175,7 +175,7 @@ function sharedParts(): Part[] {
       bufferSystem: "Carbine",
       tubeType: "Mil-Spec",
       notes: "Mil-Spec carbine receiver extension",
-      url: "https://www.brownells.com/gun-parts/rifle-parts/rifle-receiver-extensions/ar-15-m16-carbine-receiver-extension/",
+      url: "https://www.brownells.com/search/?search=ar%2015%20m16%20carbine%20receiver%20extension",
     }),
     part({
       partId: "oem-buf-carbine",
@@ -186,7 +186,7 @@ function sharedParts(): Part[] {
       price: 22,
       bufferSystem: "Carbine",
       bufferWeight: "Carbine",
-      url: "https://www.primaryarms.com/aero-precision-ar15-carbine-buffer-kit",
+      url: "https://www.primaryarms.com/search?keywords=carbine%20buffer%20and%20spring",
     }),
     part({
       partId: "oem-buf-h",
@@ -197,7 +197,7 @@ function sharedParts(): Part[] {
       price: 28,
       bufferSystem: "Carbine",
       bufferWeight: "H",
-      url: "https://www.primaryarms.com/aero-precision-h-buffer-kit",
+      url: "https://www.primaryarms.com/search?keywords=H%20buffer%20and%20spring",
     }),
     part({
       partId: "oem-buf-h2",
@@ -208,7 +208,7 @@ function sharedParts(): Part[] {
       price: 32,
       bufferSystem: "Carbine",
       bufferWeight: "H2",
-      url: "https://www.brownells.com/gun-parts/rifle-parts/rifle-recoil-springs-buffers/ar-15-h2-buffer/",
+      url: "https://www.brownells.com/search/?search=ar%2015%20h2%20buffer",
     }),
     part({
       partId: "oem-mbus-rear",
@@ -218,17 +218,17 @@ function sharedParts(): Part[] {
       weightOz: 1.2,
       price: 40,
       notes: "Factory rear sight. Front sight is the A2 front sight base.",
-      url: "https://www.primaryarms.com/magpul-mbus-gen-2-rear-sight",
+      url: "https://www.primaryarms.com/search?keywords=Magpul%20MBUS%20rear%20sight",
     }),
   ]
 }
 
 const PRODUCT_URLS: Record<string, string> = {
-  "GRIP-N-RIP Charging Handle": "https://danieldefense.com/grip-n-rip-ar15-charging-handle.html",
-  "BCM PNT Trigger": "https://bravocompanyusa.com/bcm-pnt-trigger-assembly-ar15/",
-  "SSA-E X Trigger": "https://geissele.com/super-duty-mod1-rifle-16-5-56mm-black.html",
-  "Ultra Duty Lower Parts Kit": "https://geissele.com/super-duty-mod1-rifle-16-5-56mm-black.html",
-  "HUXWRX Flash Hider-QD 556": "https://geissele.com/super-duty-mod1-rifle-16-5-56mm-black.html",
+  "GRIP-N-RIP Charging Handle": "https://www.primaryarms.com/search?keywords=Daniel%20Defense%20GRIP-N-RIP%20charging%20handle",
+  "BCM PNT Trigger": "https://www.primaryarms.com/search?keywords=BCM%20PNT%20trigger",
+  "SSA-E X Trigger": "https://www.primaryarms.com/search?keywords=Geissele%20SSA-E%20X%20trigger",
+  "Ultra Duty Lower Parts Kit": "https://www.primaryarms.com/search?keywords=Geissele%20Ultra%20Duty%20lower%20parts%20kit",
+  "HUXWRX Flash Hider-QD 556": "https://www.primaryarms.com/search?keywords=HUXWRX%20Flash%20Hider-QD%20556",
 }
 
 function productUrl(model: string, fallback: string): string {

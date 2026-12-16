@@ -62,6 +62,7 @@ function DrawerPhoto({ part, onExpand }: { part: Part; onExpand: (part: Part) =>
   return (
     <button
       type="button"
+      aria-label={`Enlarge ${part.brand} ${part.model}`}
       className="group relative h-32 w-40 shrink-0 cursor-zoom-in self-start overflow-hidden rounded-md border border-slate-800/80 bg-[#0d1824]"
       onClick={(event) => {
         event.stopPropagation()

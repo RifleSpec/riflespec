@@ -84,7 +84,7 @@ export const PRESET_RIFLES: FactoryRifle[] = [
     charging: "GRIP-N-RIP Charging Handle",
     barrelNote: "Cold hammer forged government profile, chrome-lined 1:7, mid-length gas, 1/2x28",
     railName: "MFR 15.0",
-    buyUrl: "https://danieldefense.com/ddm4-v7.html",
+    buyUrl: "https://www.primaryarms.com/search?keywords=Daniel%20Defense%20DDM4%20V7",
   },
   {
     id: "dd-mk18",
@@ -105,7 +105,7 @@ export const PRESET_RIFLES: FactoryRifle[] = [
     railName: "RIS II 9.55\" Quad Rail",
     bcg: "DD Bolt Carrier Group",
     charging: "GRIP-N-RIP Charging Handle",
-    buyUrl: "https://danieldefense.com/mk18.html",
+    buyUrl: "https://www.primaryarms.com/search?keywords=Daniel%20Defense%20MK18",
   },
   {
     id: "bcm-recce-16",
@@ -186,7 +186,7 @@ export const PRESET_RIFLES: FactoryRifle[] = [
     fsb: true,
     sights: "Ruger Rapid Deploy Rear Sight",
     barrelNote: "16.1 in barrel, 1:8 twist, carbine gas, A2 front sight, 1/2x28",
-    buyUrl: "https://ruger.com/products/ar556/models.html",
+    buyUrl: "https://www.primaryarms.com/search?keywords=Ruger%20AR-556",
   },
   {
     id: "ruger-ar556-mpr",
@@ -204,7 +204,7 @@ export const PRESET_RIFLES: FactoryRifle[] = [
     trigger: "Ruger Elite 452 2-Stage Trigger",
     buffer: "Carbine",
     barrelNote: "18 in barrel, rifle-length gas, 15 in M-LOK handguard, 1/2x28",
-    buyUrl: "https://ruger.com/products/ar556Mpr/models.html",
+    buyUrl: "https://www.primaryarms.com/search?keywords=Ruger%20AR-556%20MPR",
   },
   {
     id: "springfield-saint-victor",
@@ -279,7 +279,7 @@ export const PRESET_RIFLES: FactoryRifle[] = [
     trigger: "SIG Single-Stage Trigger",
     buffer: "Carbine",
     barrelNote: "16 in barrel, 1:8 twist, mid-length gas, 3-prong flash hider, 1/2x28",
-    buyUrl: "https://www.sigsauer.com/m400-tread.html",
+    buyUrl: "https://www.primaryarms.com/search?keywords=SIG%20Sauer%20M400%20Tread",
   },
   {
     id: "colt-cr6920",
@@ -339,7 +339,7 @@ export const PRESET_RIFLES: FactoryRifle[] = [
     charging: "Geissele Airborne Charging Handle",
     barrelNote: "16 in cold hammer forged tapered profile, chrome-lined 1:7, Geissele-length gas, 1/2x28",
     railName: "MK16 15\" Super Modular Rail",
-    buyUrl: "https://geissele.com/super-duty-mod1-rifle-16-5-56mm-black.html",
+    buyUrl: "https://www.primaryarms.com/search?keywords=Geissele%20Automatics%20Super%20Duty%20Mod%201",
   },
   {
     id: "lwrc-ic-di",
@@ -357,7 +357,7 @@ export const PRESET_RIFLES: FactoryRifle[] = [
     trigger: "LWRC Single-Stage Trigger",
     buffer: "H",
     barrelNote: "16.1 in cold hammer forged spiral-fluted barrel, 1:7, mid-length gas, proprietary barrel nut, 1/2x28",
-    buyUrl: "https://www.eurooptic.com/LWRC-ICDI-Direct-Impingement-556-16-FDE-Rifle-ICDIR5CK16.aspx",
+    buyUrl: "https://www.eurooptic.com/search?q=LWRC%20IC-DI%20Standard",
   },
   {
     id: "fn-15-srp-g2",

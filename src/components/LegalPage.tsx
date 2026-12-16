@@ -7,10 +7,25 @@ const methodPage = {
   title: "How the builder checks your list",
   sections: [
     {
+      heading: "How the list is organized",
+      body: [
+        "The builder is four sections: 01 Core Rifle, 02 Optics & Suppressors, 03 Accessories, and 04 Gear & Cleaning. Each row is one slot.",
+        "You pick a part, swap it, mark it Owned, or clear the slot. A factory rifle fills the slots that came on that gun and marks those parts Factory and Owned.",
+        "The header totals the whole list. Weight is every part. Price is only the parts you still have to buy.",
+      ],
+    },
+    {
       heading: "Weight total",
       body: [
         "Each part has a weight in ounces. The builder adds them up and shows pounds and ounces.",
         "Factory parts you already own stay at $0. They still count in the weight.",
+      ],
+    },
+    {
+      heading: "Price total",
+      body: [
+        "Each part stores a lowest listed price. The header adds those prices for parts that are not Factory or Owned.",
+        "A part with no stored price is left out of the dollar total. It still shows in the list.",
       ],
     },
     {
@@ -30,11 +45,12 @@ const methodPage = {
       ],
     },
     {
-      heading: "Price check",
+      heading: "Retailer prices and links",
       body: [
-        "Start blank, or load a factory gun. Factory parts are marked Factory and Owned. Their price stays $0. Only parts you add change the total.",
-        "Green means the stored specs agree. Amber means read the note before you buy. Red means those specs fight.",
-        "Share Build copies the list. Buy Build opens each store in a new tab. You buy on their site.",
+        "Buy opens the stored retailer URL for that part. When the catalog has a product page, that page opens. When it does not, the link is that store’s search for the part name. You buy on their site.",
+        "RifleSpec does not sell the part, does not take payment, and does not set the price. The number on the row is the listed price we stored. Stock and price can change before you check out.",
+        "Those links go straight to the retailer today. If RifleSpec later joins an affiliate program, the same Buy button can add that program’s tracking on the way out. The price you see is still the retailer’s price. A commission, if any, is not added to what you pay.",
+        "Green means the stored specs agree. Amber means read the note before you buy. Red means those specs fight. Share Build copies the list. Buy Build opens each store in a new tab.",
       ],
     },
   ],
