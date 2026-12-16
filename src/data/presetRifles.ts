@@ -126,7 +126,7 @@ export const PRESET_RIFLES: FactoryRifle[] = [
     charging: "BCM Gunfighter Charging Handle",
     barrelNote: "Government profile, chrome-lined 1:7, mid-length gas, 1/2x28",
     railName: "MCMR-15",
-    buyUrl: "https://www.primaryarms.com/bcm-recce-16-mcmr-556-nato-16-ar-15-rifle-1x-30rd-mag",
+    buyUrl: "https://www.primaryarms.com/search?keywords=bcm%20recce%2016%20mcmr%20556%20nato%2016%20ar%2015%20rifle%201x%2030rd%20mag",
   },
   {
     id: "bcm-recce-14",
@@ -147,7 +147,7 @@ export const PRESET_RIFLES: FactoryRifle[] = [
     railName: "MCMR-13",
     bcg: "BCM Bolt Carrier Group",
     charging: "BCM Gunfighter Charging Handle",
-    buyUrl: "https://www.primaryarms.com/bcm-recce-14-mcmr-556-nato-145-ar15-rifle-1x-30rd-mag",
+    buyUrl: "https://www.primaryarms.com/search?keywords=bcm%20recce%2014%20mcmr%20556%20nato%20145%20ar15%20rifle%201x%2030rd%20mag",
   },
   {
     id: "aero-m4e1",

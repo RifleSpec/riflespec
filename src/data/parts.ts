@@ -251,11 +251,11 @@ export const CATALOG_MSRP: Record<string, number> = {
 /** Live product pages that replace a dead retailer_url. scripts/audit-catalog.mjs checks these. */
 export const RETAILER_URLS: Record<string, string> = {
   "brl-bcm-145-elw": "https://bravocompanyusa.com/bcm-standard-14-5-mid-length-enhanced-light-weight-barrel-stripped-625/",
-  "gb-superlative-750": "https://www.primaryarms.com/superlative-arms-bleed-off-adjustable-gas-block-set-screw-750-melonite",
+  "gb-superlative-750": "https://www.primaryarms.com/search?keywords=superlative%20arms%20bleed%20off%20adjustable%20gas%20block%20set%20screw%20750%20melonite",
   "buis-sig-flipup-set": "https://www.sigsauer.com/sig-sauer-flip-up-iron-sights.html",
-  "lpk-cmmg-nofcg": "https://www.primaryarms.com/cmmg-ar15-lower-parts-kit-no-grip-fcg",
+  "lpk-cmmg-nofcg": "https://www.primaryarms.com/search?keywords=cmmg%20ar15%20lower%20parts%20kit%20no%20grip%20fcg",
   "slg-sportridge-qd": "https://www.sportridge.com/product-page/1-2-point-rifle-sling-qd",
-  "trg-larue-mbt2s": "https://www.primaryarms.com/larue-tactical-mbt-2s-ar-15-trigger-straight-bow",
+  "trg-larue-mbt2s": "https://www.primaryarms.com/search?keywords=larue%20tactical%20mbt%202s%20ar%2015%20trigger%20straight%20bow",
   "upr-bcm-mk2-asm": "https://palmettostatearmory.com/bcm-mk-2-laser-engraved-ar-15-upper-receiver-black-bcm-4-ur-mk2-upper-assby-flatt.html",
   "upr-bcm-bcm4-str": "https://bravocompanyusa.com/bcm-m4-upper-receiver-assembly-w-laser-t-markings/",
 }

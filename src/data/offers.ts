@@ -20,12 +20,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/ballistic-advantage-16in-556-hanson-midlength-barrel-w-lo-pro-gas-block"
+        "url": "https://www.primaryarms.com/search?keywords=ballistic%20advantage%2016in%20556%20hanson%20midlength%20barrel%20w%20lo%20pro%20gas%20block"
       }
     ],
     "price": null,
     "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/ballistic-advantage-16in-556-hanson-midlength-barrel-w-lo-pro-gas-block",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=ballistic%20advantage%2016in%20556%20hanson%20midlength%20barrel%20w%20lo%20pro%20gas%20block",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -36,12 +36,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/ballistic-advantage-10-5in-300-blackout-pistol-length-ar15-barrel-modern-series"
+        "url": "https://www.primaryarms.com/search?keywords=ballistic%20advantage%2010%205in%20300%20blackout%20pistol%20length%20ar15%20barrel%20modern%20series"
       }
     ],
     "price": null,
     "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/ballistic-advantage-10-5in-300-blackout-pistol-length-ar15-barrel-modern-series",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=ballistic%20advantage%2010%205in%20300%20blackout%20pistol%20length%20ar15%20barrel%20modern%20series",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -52,12 +52,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "ar15discounts",
-        "url": "https://ar15discounts.com/products/ballistic-advantage-16-5-56-government-profile-midlength-ar-15-barrel-modern-series-w-fsb-circular-handguard-cap-and-delta-ring-assembly/"
+        "url": "https://ar15discounts.com/?s=ballistic%20advantage%2016%205%2056%20government%20profile%20midlength%20ar%2015%20barrel%20modern%20series%20w%20fsb%20circular%20handguard%20cap%20and%20delta%20ring%20assembly&post_type=product"
       }
     ],
     "price": null,
     "bestRetailer": "ar15discounts",
-    "buyUrl": "https://ar15discounts.com/products/ballistic-advantage-16-5-56-government-profile-midlength-ar-15-barrel-modern-series-w-fsb-circular-handguard-cap-and-delta-ring-assembly/",
+    "buyUrl": "https://ar15discounts.com/?s=ballistic%20advantage%2016%205%2056%20government%20profile%20midlength%20ar%2015%20barrel%20modern%20series%20w%20fsb%20circular%20handguard%20cap%20and%20delta%20ring%20assembly&post_type=product",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": true
@@ -84,12 +84,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "ar15discounts",
-        "url": "https://ar15discounts.com/products/criterion-barrels-13-9-223-wylde-core-phosphate-chrome-lined-midlength-barrel/"
+        "url": "https://ar15discounts.com/?s=criterion%20barrels%2013%209%20223%20wylde%20core%20phosphate%20chrome%20lined%20midlength%20barrel&post_type=product"
       }
     ],
     "price": null,
     "bestRetailer": "ar15discounts",
-    "buyUrl": "https://ar15discounts.com/products/criterion-barrels-13-9-223-wylde-core-phosphate-chrome-lined-midlength-barrel/",
+    "buyUrl": "https://ar15discounts.com/?s=criterion%20barrels%2013%209%20223%20wylde%20core%20phosphate%20chrome%20lined%20midlength%20barrel&post_type=product",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": true
@@ -100,12 +100,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "ar15discounts",
-        "url": "https://ar15discounts.com/products/criterion-barrels-16-223-wylde-core-phosphate-chrome-lined-midlength-barrel/"
+        "url": "https://ar15discounts.com/?s=criterion%20barrels%2016%20223%20wylde%20core%20phosphate%20chrome%20lined%20midlength%20barrel&post_type=product"
       }
     ],
     "price": null,
     "bestRetailer": "ar15discounts",
-    "buyUrl": "https://ar15discounts.com/products/criterion-barrels-16-223-wylde-core-phosphate-chrome-lined-midlength-barrel/",
+    "buyUrl": "https://ar15discounts.com/?s=criterion%20barrels%2016%20223%20wylde%20core%20phosphate%20chrome%20lined%20midlength%20barrel&post_type=product",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": true
@@ -116,12 +116,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/daniel-defense-11-5-5-56-nato-cold-hammer-forged-carbine-barrel"
+        "url": "https://www.primaryarms.com/search?keywords=daniel%20defense%2011%205%205%2056%20nato%20cold%20hammer%20forged%20carbine%20barrel"
       }
     ],
     "price": null,
     "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/daniel-defense-11-5-5-56-nato-cold-hammer-forged-carbine-barrel",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=daniel%20defense%2011%205%205%2056%20nato%20cold%20hammer%20forged%20carbine%20barrel",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -132,12 +132,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/rosco-manufacturing-bloodline-11-5-556-government-profile-carbine-barrel"
+        "url": "https://www.primaryarms.com/search?keywords=rosco%20manufacturing%20bloodline%2011%205%20556%20government%20profile%20carbine%20barrel"
       }
     ],
     "price": null,
     "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/rosco-manufacturing-bloodline-11-5-556-government-profile-carbine-barrel",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=rosco%20manufacturing%20bloodline%2011%205%20556%20government%20profile%20carbine%20barrel",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -148,7 +148,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/atlas-bipods-bt46-lw17-psr-bipod-with-adm-170-s-lever"
+        "url": "https://www.primaryarms.com/search?keywords=atlas%20bipods%20bt46%20lw17%20psr%20bipod%20with%20adm%20170%20s%20lever"
       }
     ],
     "price": null,
@@ -164,12 +164,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/harris-s-brm-hinged-base-6-9in-bipod-notched-legs"
+        "url": "https://www.primaryarms.com/search?keywords=harris%20s%20brm%20hinged%20base%206%209in%20bipod%20notched%20legs"
       }
     ],
     "price": null,
     "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/harris-s-brm-hinged-base-6-9in-bipod-notched-legs",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=harris%20s%20brm%20hinged%20base%206%209in%20bipod%20notched%20legs",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -196,12 +196,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/magpul-bipod-for-m-lok-black-mag933-blk"
+        "url": "https://www.primaryarms.com/search?keywords=magpul%20bipod%20for%20m%20lok%20black%20mag933%20blk"
       }
     ],
     "price": null,
     "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/magpul-bipod-for-m-lok-black-mag933-blk",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=magpul%20bipod%20for%20m%20lok%20black%20mag933%20blk",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -212,12 +212,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/aero-precision-5-56-bolt-carrier-group-no-logo-black-nitride"
+        "url": "https://www.primaryarms.com/search?keywords=aero%20precision%205%2056%20bolt%20carrier%20group%20no%20logo%20black%20nitride"
       }
     ],
     "price": null,
     "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/aero-precision-5-56-bolt-carrier-group-no-logo-black-nitride",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=aero%20precision%205%2056%20bolt%20carrier%20group%20no%20logo%20black%20nitride",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -228,12 +228,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/bravo-company-mfg-bolt-carrier-group-mpi-auto"
+        "url": "https://www.primaryarms.com/search?keywords=bravo%20company%20mfg%20bolt%20carrier%20group%20mpi%20auto"
       }
     ],
     "price": null,
     "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/bravo-company-mfg-bolt-carrier-group-mpi-auto",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=bravo%20company%20mfg%20bolt%20carrier%20group%20mpi%20auto",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -244,12 +244,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "ar15discounts",
-        "url": "https://ar15discounts.com/products/microbest-c158-hpt-mpi-5-56-bolt-carrier-group-chrome/"
+        "url": "https://ar15discounts.com/?s=microbest%20c158%20hpt%20mpi%205%2056%20bolt%20carrier%20group%20chrome&post_type=product"
       }
     ],
     "price": null,
     "bestRetailer": "ar15discounts",
-    "buyUrl": "https://ar15discounts.com/products/microbest-c158-hpt-mpi-5-56-bolt-carrier-group-chrome/",
+    "buyUrl": "https://ar15discounts.com/?s=microbest%20c158%20hpt%20mpi%205%2056%20bolt%20carrier%20group%20chrome&post_type=product",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": true
@@ -260,12 +260,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/daniel-defense-complete-bolt-carrier-group-556"
+        "url": "https://www.primaryarms.com/search?keywords=daniel%20defense%20complete%20bolt%20carrier%20group%20556"
       }
     ],
     "price": null,
     "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/daniel-defense-complete-bolt-carrier-group-556",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=daniel%20defense%20complete%20bolt%20carrier%20group%20556",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -276,12 +276,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/sionics-weapon-systems-np3-coated-bolt-carrier-group"
+        "url": "https://www.primaryarms.com/search?keywords=sionics%20weapon%20systems%20np3%20coated%20bolt%20carrier%20group"
       }
     ],
     "price": null,
     "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/sionics-weapon-systems-np3-coated-bolt-carrier-group",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=sionics%20weapon%20systems%20np3%20coated%20bolt%20carrier%20group",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -292,12 +292,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/sons-of-liberty-gun-works-bolt-carrier-group-5-56"
+        "url": "https://www.primaryarms.com/search?keywords=sons%20of%20liberty%20gun%20works%20bolt%20carrier%20group%205%2056"
       }
     ],
     "price": null,
     "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/sons-of-liberty-gun-works-bolt-carrier-group-5-56",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=sons%20of%20liberty%20gun%20works%20bolt%20carrier%20group%205%2056",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -324,12 +324,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "ar15discounts",
-        "url": "https://ar15discounts.com/products/aero-precision-ar-15-enhanced-carbine-buffer-kit-w-carbine-buffer/"
+        "url": "https://ar15discounts.com/?s=aero%20precision%20ar%2015%20enhanced%20carbine%20buffer%20kit%20w%20carbine%20buffer&post_type=product"
       }
     ],
     "price": null,
     "bestRetailer": "ar15discounts",
-    "buyUrl": "https://ar15discounts.com/products/aero-precision-ar-15-enhanced-carbine-buffer-kit-w-carbine-buffer/",
+    "buyUrl": "https://ar15discounts.com/?s=aero%20precision%20ar%2015%20enhanced%20carbine%20buffer%20kit%20w%20carbine%20buffer&post_type=product",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": true
@@ -340,12 +340,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/armaspec-stealth-ar-15-recoil-spring-carbine-3-3-oz-gen-4"
+        "url": "https://www.primaryarms.com/search?keywords=armaspec%20stealth%20ar%2015%20recoil%20spring%20carbine%203%203%20oz%20gen%204"
       }
     ],
     "price": null,
     "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/armaspec-stealth-ar-15-recoil-spring-carbine-3-3-oz-gen-4",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=armaspec%20stealth%20ar%2015%20recoil%20spring%20carbine%203%203%20oz%20gen%204",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -356,12 +356,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/armaspec-stealth-ar-15-recoil-spring-h-3-8-oz-gen-4"
+        "url": "https://www.primaryarms.com/search?keywords=armaspec%20stealth%20ar%2015%20recoil%20spring%20h%203%208%20oz%20gen%204"
       }
     ],
     "price": null,
     "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/armaspec-stealth-ar-15-recoil-spring-h-3-8-oz-gen-4",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=armaspec%20stealth%20ar%2015%20recoil%20spring%20h%203%208%20oz%20gen%204",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": true
@@ -372,12 +372,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/armaspec-stealth-ar-15-recoil-spring-h2-4-7-oz-gen-4"
+        "url": "https://www.primaryarms.com/search?keywords=armaspec%20stealth%20ar%2015%20recoil%20spring%20h2%204%207%20oz%20gen%204"
       }
     ],
     "price": null,
     "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/armaspec-stealth-ar-15-recoil-spring-h2-4-7-oz-gen-4",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=armaspec%20stealth%20ar%2015%20recoil%20spring%20h2%204%207%20oz%20gen%204",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": true
@@ -404,12 +404,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/geissele-automatics-super-42-braided-wire-buffer-spring-and-buffer-combo-h1"
+        "url": "https://www.primaryarms.com/search?keywords=geissele%20automatics%20super%2042%20braided%20wire%20buffer%20spring%20and%20buffer%20combo%20h1"
       }
     ],
     "price": null,
     "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/geissele-automatics-super-42-braided-wire-buffer-spring-and-buffer-combo-h1",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=geissele%20automatics%20super%2042%20braided%20wire%20buffer%20spring%20and%20buffer%20combo%20h1",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -420,12 +420,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/geissele-automatics-super-42-braided-wire-buffer-spring-and-buffer-combo-h2"
+        "url": "https://www.primaryarms.com/search?keywords=geissele%20automatics%20super%2042%20braided%20wire%20buffer%20spring%20and%20buffer%20combo%20h2"
       }
     ],
     "price": null,
     "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/geissele-automatics-super-42-braided-wire-buffer-spring-and-buffer-combo-h2",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=geissele%20automatics%20super%2042%20braided%20wire%20buffer%20spring%20and%20buffer%20combo%20h2",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -436,12 +436,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/jp-silent-captured-spring-for-ar15-gen-2-heavy-h2"
+        "url": "https://www.primaryarms.com/search?keywords=jp%20silent%20captured%20spring%20for%20ar15%20gen%202%20heavy%20h2"
       }
     ],
     "price": null,
     "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/jp-silent-captured-spring-for-ar15-gen-2-heavy-h2",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=jp%20silent%20captured%20spring%20for%20ar15%20gen%202%20heavy%20h2",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -452,12 +452,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/jp-silent-captured-spring-for-ar15-gen-2"
+        "url": "https://www.primaryarms.com/search?keywords=jp%20silent%20captured%20spring%20for%20ar15%20gen%202"
       }
     ],
     "price": null,
     "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/jp-silent-captured-spring-for-ar15-gen-2",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=jp%20silent%20captured%20spring%20for%20ar15%20gen%202",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": true
@@ -468,12 +468,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/sprinco-m4-ar15-blue-enhanced-power-carbine-buffer-spring"
+        "url": "https://www.primaryarms.com/search?keywords=sprinco%20m4%20ar15%20blue%20enhanced%20power%20carbine%20buffer%20spring"
       }
     ],
     "price": null,
     "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/sprinco-m4-ar15-blue-enhanced-power-carbine-buffer-spring",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=sprinco%20m4%20ar15%20blue%20enhanced%20power%20carbine%20buffer%20spring",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -484,12 +484,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/expo-arms-h2-carbine-buffer-4-6-oz"
+        "url": "https://www.primaryarms.com/search?keywords=expo%20arms%20h2%20carbine%20buffer%204%206%20oz"
       }
     ],
     "price": null,
     "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/expo-arms-h2-carbine-buffer-4-6-oz",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=expo%20arms%20h2%20carbine%20buffer%204%206%20oz",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -500,12 +500,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/vltor-a5-buffer-a5h2-5-33oz"
+        "url": "https://www.primaryarms.com/search?keywords=vltor%20a5%20buffer%20a5h2%205%2033oz"
       }
     ],
     "price": null,
     "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/vltor-a5-buffer-a5h2-5-33oz",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=vltor%20a5%20buffer%20a5h2%205%2033oz",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -516,12 +516,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/aero-precision-a2-rifle-buffer-tube"
+        "url": "https://www.primaryarms.com/search?keywords=aero%20precision%20a2%20rifle%20buffer%20tube"
       }
     ],
     "price": null,
     "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/aero-precision-a2-rifle-buffer-tube",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=aero%20precision%20a2%20rifle%20buffer%20tube",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -532,12 +532,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "ar15discounts",
-        "url": "https://ar15discounts.com/products/aero-precision-ar-15-ar-10-enhanced-carbine-buffer-tube/"
+        "url": "https://ar15discounts.com/?s=aero%20precision%20ar%2015%20ar%2010%20enhanced%20carbine%20buffer%20tube&post_type=product"
       }
     ],
     "price": null,
     "bestRetailer": "ar15discounts",
-    "buyUrl": "https://ar15discounts.com/products/aero-precision-ar-15-ar-10-enhanced-carbine-buffer-tube/",
+    "buyUrl": "https://ar15discounts.com/?s=aero%20precision%20ar%2015%20ar%2010%20enhanced%20carbine%20buffer%20tube&post_type=product",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": true
@@ -548,12 +548,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/bravo-company-mfg-mk2-receiver-extension-a5-length"
+        "url": "https://www.primaryarms.com/search?keywords=bravo%20company%20mfg%20mk2%20receiver%20extension%20a5%20length"
       }
     ],
     "price": null,
     "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/bravo-company-mfg-mk2-receiver-extension-a5-length",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=bravo%20company%20mfg%20mk2%20receiver%20extension%20a5%20length",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -564,12 +564,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/bravo-company-mfg-mil-spec-carbine-stock-hardware-mounting-kit-6-position"
+        "url": "https://www.primaryarms.com/search?keywords=bravo%20company%20mfg%20mil%20spec%20carbine%20stock%20hardware%20mounting%20kit%206%20position"
       }
     ],
     "price": null,
     "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/bravo-company-mfg-mil-spec-carbine-stock-hardware-mounting-kit-6-position",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=bravo%20company%20mfg%20mil%20spec%20carbine%20stock%20hardware%20mounting%20kit%206%20position",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -580,12 +580,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/geissele-automatics-premium-mil-spec-buffer-tube-black"
+        "url": "https://www.primaryarms.com/search?keywords=geissele%20automatics%20premium%20mil%20spec%20buffer%20tube%20black"
       }
     ],
     "price": null,
     "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/geissele-automatics-premium-mil-spec-buffer-tube-black",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=geissele%20automatics%20premium%20mil%20spec%20buffer%20tube%20black",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -596,12 +596,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/vltor-re-a5-receiver-extension-7-position"
+        "url": "https://www.primaryarms.com/search?keywords=vltor%20re%20a5%20receiver%20extension%207%20position"
       }
     ],
     "price": null,
     "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/vltor-re-a5-receiver-extension-7-position",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=vltor%20re%20a5%20receiver%20extension%207%20position",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -612,12 +612,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "ar15discounts",
-        "url": "https://ar15discounts.com/products/aero-precision-ar-15-breach-ambidextrous-charging-handle/"
+        "url": "https://ar15discounts.com/?s=aero%20precision%20ar%2015%20breach%20ambidextrous%20charging%20handle&post_type=product"
       }
     ],
     "price": null,
     "bestRetailer": "ar15discounts",
-    "buyUrl": "https://ar15discounts.com/products/aero-precision-ar-15-breach-ambidextrous-charging-handle/",
+    "buyUrl": "https://ar15discounts.com/?s=aero%20precision%20ar%2015%20breach%20ambidextrous%20charging%20handle&post_type=product",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": true
@@ -628,12 +628,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "ar15discounts",
-        "url": "https://ar15discounts.com/products/aero-precision-ar-10-breach-ambi-charging-handle-w-large-lever-black-kodiak-brown/"
+        "url": "https://ar15discounts.com/?s=aero%20precision%20ar%2010%20breach%20ambi%20charging%20handle%20w%20large%20lever%20black%20kodiak%20brown&post_type=product"
       }
     ],
     "price": null,
     "bestRetailer": "ar15discounts",
-    "buyUrl": "https://ar15discounts.com/products/aero-precision-ar-10-breach-ambi-charging-handle-w-large-lever-black-kodiak-brown/",
+    "buyUrl": "https://ar15discounts.com/?s=aero%20precision%20ar%2010%20breach%20ambi%20charging%20handle%20w%20large%20lever%20black%20kodiak%20brown&post_type=product",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": true
@@ -644,12 +644,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/bravo-company-mfg-mk2-ambidextrous-charging-handle-medium-latch"
+        "url": "https://www.primaryarms.com/search?keywords=bravo%20company%20mfg%20mk2%20ambidextrous%20charging%20handle%20medium%20latch"
       }
     ],
     "price": null,
     "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/bravo-company-mfg-mk2-ambidextrous-charging-handle-medium-latch",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=bravo%20company%20mfg%20mk2%20ambidextrous%20charging%20handle%20medium%20latch",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -660,12 +660,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/geissele-automatics-airborne-charging-handle-black"
+        "url": "https://www.primaryarms.com/search?keywords=geissele%20automatics%20airborne%20charging%20handle%20black"
       }
     ],
     "price": null,
     "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/geissele-automatics-airborne-charging-handle-black",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=geissele%20automatics%20airborne%20charging%20handle%20black",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -676,12 +676,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/pri-m84-gas-buster-charging-handle-combat-latch"
+        "url": "https://www.primaryarms.com/search?keywords=pri%20m84%20gas%20buster%20charging%20handle%20combat%20latch"
       }
     ],
     "price": null,
     "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/pri-m84-gas-buster-charging-handle-combat-latch",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=pri%20m84%20gas%20buster%20charging%20handle%20combat%20latch",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -692,12 +692,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/radian-raptor-ambidextrous-charging-handle-black"
+        "url": "https://www.primaryarms.com/search?keywords=radian%20raptor%20ambidextrous%20charging%20handle%20black"
       }
     ],
     "price": null,
     "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/radian-raptor-ambidextrous-charging-handle-black",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=radian%20raptor%20ambidextrous%20charging%20handle%20black",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -708,12 +708,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/radian-raptor-sd-ambidextrous-charging-handle-black"
+        "url": "https://www.primaryarms.com/search?keywords=radian%20raptor%20sd%20ambidextrous%20charging%20handle%20black"
       }
     ],
     "price": null,
     "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/radian-raptor-sd-ambidextrous-charging-handle-black",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=radian%20raptor%20sd%20ambidextrous%20charging%20handle%20black",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -724,12 +724,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/otis-technology-msr-ar-cleaning-kit-223-5-56mm"
+        "url": "https://www.primaryarms.com/search?keywords=otis%20technology%20msr%20ar%20cleaning%20kit%20223%205%2056mm"
       }
     ],
     "price": null,
     "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/otis-technology-msr-ar-cleaning-kit-223-5-56mm",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=otis%20technology%20msr%20ar%20cleaning%20kit%20223%205%2056mm",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -788,12 +788,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/aero-precision-625-low-profile-gas-block-nitride"
+        "url": "https://www.primaryarms.com/search?keywords=aero%20precision%20625%20low%20profile%20gas%20block%20nitride"
       }
     ],
     "price": null,
     "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/aero-precision-625-low-profile-gas-block-nitride",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=aero%20precision%20625%20low%20profile%20gas%20block%20nitride",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -804,12 +804,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "ar15discounts",
-        "url": "https://ar15discounts.com/products/aero-precision-750-low-profile-gas-block-black-nitride/"
+        "url": "https://ar15discounts.com/?s=aero%20precision%20750%20low%20profile%20gas%20block%20black%20nitride&post_type=product"
       }
     ],
     "price": null,
     "bestRetailer": "ar15discounts",
-    "buyUrl": "https://ar15discounts.com/products/aero-precision-750-low-profile-gas-block-black-nitride/",
+    "buyUrl": "https://ar15discounts.com/?s=aero%20precision%20750%20low%20profile%20gas%20block%20black%20nitride&post_type=product",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": true
@@ -820,12 +820,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/bravo-company-mfg-low-profile-gas-block-750"
+        "url": "https://www.primaryarms.com/search?keywords=bravo%20company%20mfg%20low%20profile%20gas%20block%20750"
       }
     ],
     "price": null,
     "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/bravo-company-mfg-low-profile-gas-block-750",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=bravo%20company%20mfg%20low%20profile%20gas%20block%20750",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -836,12 +836,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/geissele-automatics-super-gas-block-750-nitride"
+        "url": "https://www.primaryarms.com/search?keywords=geissele%20automatics%20super%20gas%20block%20750%20nitride"
       }
     ],
     "price": null,
     "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/geissele-automatics-super-gas-block-750-nitride",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=geissele%20automatics%20super%20gas%20block%20750%20nitride",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -868,12 +868,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/slr-rifleworks-sentry-7-set-screw-adjustable-gas-block-750-melonite"
+        "url": "https://www.primaryarms.com/search?keywords=slr%20rifleworks%20sentry%207%20set%20screw%20adjustable%20gas%20block%20750%20melonite"
       }
     ],
     "price": null,
     "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/slr-rifleworks-sentry-7-set-screw-adjustable-gas-block-750-melonite",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=slr%20rifleworks%20sentry%207%20set%20screw%20adjustable%20gas%20block%20750%20melonite",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -884,12 +884,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/superlative-arms-625-adjustable-gas-block-solid-melonite"
+        "url": "https://www.primaryarms.com/search?keywords=superlative%20arms%20625%20adjustable%20gas%20block%20solid%20melonite"
       }
     ],
     "price": null,
     "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/superlative-arms-625-adjustable-gas-block-solid-melonite",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=superlative%20arms%20625%20adjustable%20gas%20block%20solid%20melonite",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -900,12 +900,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/superlative-arms-bleed-off-adjustable-gas-block-set-screw-750-melonite"
+        "url": "https://www.primaryarms.com/search?keywords=superlative%20arms%20bleed%20off%20adjustable%20gas%20block%20set%20screw%20750%20melonite"
       }
     ],
     "price": null,
     "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/superlative-arms-bleed-off-adjustable-gas-block-set-screw-750-melonite",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=superlative%20arms%20bleed%20off%20adjustable%20gas%20block%20set%20screw%20750%20melonite",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": true
@@ -916,12 +916,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/aero-precision-melonite-gas-tubes-carbine"
+        "url": "https://www.primaryarms.com/search?keywords=aero%20precision%20melonite%20gas%20tubes%20carbine"
       }
     ],
     "price": null,
     "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/aero-precision-melonite-gas-tubes-carbine",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=aero%20precision%20melonite%20gas%20tubes%20carbine",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -932,12 +932,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/aero-precision-melonite-gas-tubes-mid-length"
+        "url": "https://www.primaryarms.com/search?keywords=aero%20precision%20melonite%20gas%20tubes%20mid%20length"
       }
     ],
     "price": null,
     "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/aero-precision-melonite-gas-tubes-mid-length",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=aero%20precision%20melonite%20gas%20tubes%20mid%20length",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -948,12 +948,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/aero-precision-melonite-gas-tubes-pistol"
+        "url": "https://www.primaryarms.com/search?keywords=aero%20precision%20melonite%20gas%20tubes%20pistol"
       }
     ],
     "price": null,
     "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/aero-precision-melonite-gas-tubes-pistol",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=aero%20precision%20melonite%20gas%20tubes%20pistol",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -964,12 +964,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/aero-precision-melonite-gas-tubes-rifle"
+        "url": "https://www.primaryarms.com/search?keywords=aero%20precision%20melonite%20gas%20tubes%20rifle"
       }
     ],
     "price": null,
     "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/aero-precision-melonite-gas-tubes-rifle",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=aero%20precision%20melonite%20gas%20tubes%20rifle",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -980,12 +980,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "ar15discounts",
-        "url": "https://ar15discounts.com/products/aero-precision-m4e1-builder-set-w-9-atlas-s-one-m-lok-handguard-anodized-black/"
+        "url": "https://ar15discounts.com/?s=aero%20precision%20m4e1%20builder%20set%20w%209%20atlas%20s%20one%20m%20lok%20handguard%20anodized%20black&post_type=product"
       }
     ],
     "price": null,
     "bestRetailer": "ar15discounts",
-    "buyUrl": "https://ar15discounts.com/products/aero-precision-m4e1-builder-set-w-9-atlas-s-one-m-lok-handguard-anodized-black/",
+    "buyUrl": "https://ar15discounts.com/?s=aero%20precision%20m4e1%20builder%20set%20w%209%20atlas%20s%20one%20m%20lok%20handguard%20anodized%20black&post_type=product",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": true
@@ -996,12 +996,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/bravo-company-mfg-mcmr-10-m-lok-handguard-black"
+        "url": "https://www.primaryarms.com/search?keywords=bravo%20company%20mfg%20mcmr%2010%20m%20lok%20handguard%20black"
       }
     ],
     "price": null,
     "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/bravo-company-mfg-mcmr-10-m-lok-handguard-black",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=bravo%20company%20mfg%20mcmr%2010%20m%20lok%20handguard%20black",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -1012,12 +1012,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/bravo-company-mfg-mcmr-13-m-lok-handguard-black"
+        "url": "https://www.primaryarms.com/search?keywords=bravo%20company%20mfg%20mcmr%2013%20m%20lok%20handguard%20black"
       }
     ],
     "price": null,
     "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/bravo-company-mfg-mcmr-13-m-lok-handguard-black",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=bravo%20company%20mfg%20mcmr%2013%20m%20lok%20handguard%20black",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -1028,12 +1028,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/bravo-company-mfg-mcmr-15-m-lok-handguard-black"
+        "url": "https://www.primaryarms.com/search?keywords=bravo%20company%20mfg%20mcmr%2015%20m%20lok%20handguard%20black"
       }
     ],
     "price": null,
     "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/bravo-company-mfg-mcmr-15-m-lok-handguard-black",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=bravo%20company%20mfg%20mcmr%2015%20m%20lok%20handguard%20black",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -1044,12 +1044,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/daniel-defense-ris-iii-12-5-m-lok-rail-black"
+        "url": "https://www.primaryarms.com/search?keywords=daniel%20defense%20ris%20iii%2012%205%20m%20lok%20rail%20black"
       }
     ],
     "price": null,
     "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/daniel-defense-ris-iii-12-5-m-lok-rail-black",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=daniel%20defense%20ris%20iii%2012%205%20m%20lok%20rail%20black",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -1060,12 +1060,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/geissele-automatics-super-modular-rail-mk16-m-lok-13-5-black"
+        "url": "https://www.primaryarms.com/search?keywords=geissele%20automatics%20super%20modular%20rail%20mk16%20m%20lok%2013%205%20black"
       }
     ],
     "price": null,
     "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/geissele-automatics-super-modular-rail-mk16-m-lok-13-5-black",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=geissele%20automatics%20super%20modular%20rail%20mk16%20m%20lok%2013%205%20black",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -1076,12 +1076,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/midwest-industries-combat-rail-m-lok-handguard-14in"
+        "url": "https://www.primaryarms.com/search?keywords=midwest%20industries%20combat%20rail%20m%20lok%20handguard%2014in"
       }
     ],
     "price": null,
     "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/midwest-industries-combat-rail-m-lok-handguard-14in",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=midwest%20industries%20combat%20rail%20m%20lok%20handguard%2014in",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -1092,12 +1092,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/midwest-industries-combat-rail-m-lok-handguard-9-25in"
+        "url": "https://www.primaryarms.com/search?keywords=midwest%20industries%20combat%20rail%20m%20lok%20handguard%209%2025in"
       }
     ],
     "price": null,
     "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/midwest-industries-combat-rail-m-lok-handguard-9-25in",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=midwest%20industries%20combat%20rail%20m%20lok%20handguard%209%2025in",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -1108,12 +1108,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/magpul-mbus-3-front-rear-sight-set-black"
+        "url": "https://www.primaryarms.com/search?keywords=magpul%20mbus%203%20front%20rear%20sight%20set%20black"
       }
     ],
     "price": null,
     "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/magpul-mbus-3-front-rear-sight-set-black",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=magpul%20mbus%203%20front%20rear%20sight%20set%20black",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -1124,12 +1124,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/magpul-mbus-pro-front-rear-sight-set-black"
+        "url": "https://www.primaryarms.com/search?keywords=magpul%20mbus%20pro%20front%20rear%20sight%20set%20black"
       }
     ],
     "price": null,
     "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/magpul-mbus-pro-front-rear-sight-set-black",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=magpul%20mbus%20pro%20front%20rear%20sight%20set%20black",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -1140,12 +1140,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/midwest-industries-combat-rifle-sight-set"
+        "url": "https://www.primaryarms.com/search?keywords=midwest%20industries%20combat%20rifle%20sight%20set"
       }
     ],
     "price": null,
     "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/midwest-industries-combat-rifle-sight-set",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=midwest%20industries%20combat%20rifle%20sight%20set",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -1172,12 +1172,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/aero-precision-ar15-lpk-minus-fcg-trigger-guard-pistol-grip"
+        "url": "https://www.primaryarms.com/search?keywords=aero%20precision%20ar15%20lpk%20minus%20fcg%20trigger%20guard%20pistol%20grip"
       }
     ],
     "price": null,
     "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/aero-precision-ar15-lpk-minus-fcg-trigger-guard-pistol-grip",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=aero%20precision%20ar15%20lpk%20minus%20fcg%20trigger%20guard%20pistol%20grip",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -1188,12 +1188,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/geissele-automatics-ultra-duty-lower-parts-kit-black"
+        "url": "https://www.primaryarms.com/search?keywords=geissele%20automatics%20ultra%20duty%20lower%20parts%20kit%20black"
       }
     ],
     "price": null,
     "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/geissele-automatics-ultra-duty-lower-parts-kit-black",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=geissele%20automatics%20ultra%20duty%20lower%20parts%20kit%20black",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -1204,12 +1204,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/radian-weapons-ar15-lower-parts-kit-without-trigger-or-grip"
+        "url": "https://www.primaryarms.com/search?keywords=radian%20weapons%20ar15%20lower%20parts%20kit%20without%20trigger%20or%20grip"
       }
     ],
     "price": null,
     "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/radian-weapons-ar15-lower-parts-kit-without-trigger-or-grip",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=radian%20weapons%20ar15%20lower%20parts%20kit%20without%20trigger%20or%20grip",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -1220,12 +1220,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "ar15discounts",
-        "url": "https://ar15discounts.com/products/aero-precision-ar-15-stripped-lower-receiver/"
+        "url": "https://ar15discounts.com/?s=aero%20precision%20ar%2015%20stripped%20lower%20receiver&post_type=product"
       }
     ],
     "price": null,
     "bestRetailer": "ar15discounts",
-    "buyUrl": "https://ar15discounts.com/products/aero-precision-ar-15-stripped-lower-receiver/",
+    "buyUrl": "https://ar15discounts.com/?s=aero%20precision%20ar%2015%20stripped%20lower%20receiver&post_type=product",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": true
@@ -1236,12 +1236,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/sons-of-liberty-gun-works-blaster-guts-lpk-no-fcg-grip"
+        "url": "https://www.primaryarms.com/search?keywords=sons%20of%20liberty%20gun%20works%20blaster%20guts%20lpk%20no%20fcg%20grip"
       }
     ],
     "price": null,
     "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/sons-of-liberty-gun-works-blaster-guts-lpk-no-fcg-grip",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=sons%20of%20liberty%20gun%20works%20blaster%20guts%20lpk%20no%20fcg%20grip",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -1252,12 +1252,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/cmmg-ar15-lower-parts-kit-no-grip-fcg"
+        "url": "https://www.primaryarms.com/search?keywords=cmmg%20ar15%20lower%20parts%20kit%20no%20grip%20fcg"
       }
     ],
     "price": null,
     "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/cmmg-ar15-lower-parts-kit-no-grip-fcg",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=cmmg%20ar15%20lower%20parts%20kit%20no%20grip%20fcg",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": true
@@ -1268,12 +1268,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "ar15discounts",
-        "url": "https://ar15discounts.com/products/aero-precision-ar-15-moe-sl-lower-parts-kit-minus-fcg/"
+        "url": "https://ar15discounts.com/?s=aero%20precision%20ar%2015%20moe%20sl%20lower%20parts%20kit%20minus%20fcg&post_type=product"
       }
     ],
     "price": null,
     "bestRetailer": "ar15discounts",
-    "buyUrl": "https://ar15discounts.com/products/aero-precision-ar-15-moe-sl-lower-parts-kit-minus-fcg/",
+    "buyUrl": "https://ar15discounts.com/?s=aero%20precision%20ar%2015%20moe%20sl%20lower%20parts%20kit%20minus%20fcg&post_type=product",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": true
@@ -1284,12 +1284,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "ar15discounts",
-        "url": "https://ar15discounts.com/products/aero-precision-m4e1-stripped-lower-receiver/"
+        "url": "https://ar15discounts.com/?s=aero%20precision%20m4e1%20stripped%20lower%20receiver&post_type=product"
       }
     ],
     "price": null,
     "bestRetailer": "ar15discounts",
-    "buyUrl": "https://ar15discounts.com/products/aero-precision-m4e1-stripped-lower-receiver/",
+    "buyUrl": "https://ar15discounts.com/?s=aero%20precision%20m4e1%20stripped%20lower%20receiver&post_type=product",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": true
@@ -1332,12 +1332,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/bravo-company-mfg-lower-receiver-group-w-mod-0-stock-black-cosmetic-blem"
+        "url": "https://www.primaryarms.com/search?keywords=bravo%20company%20mfg%20lower%20receiver%20group%20w%20mod%200%20stock%20black%20cosmetic%20blem"
       }
     ],
     "price": null,
     "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/bravo-company-mfg-lower-receiver-group-w-mod-0-stock-black-cosmetic-blem",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=bravo%20company%20mfg%20lower%20receiver%20group%20w%20mod%200%20stock%20black%20cosmetic%20blem",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -1348,12 +1348,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/geissele-automatics-super-duty-stripped-ar15-lower-receiver-black"
+        "url": "https://www.primaryarms.com/search?keywords=geissele%20automatics%20super%20duty%20stripped%20ar15%20lower%20receiver%20black"
       }
     ],
     "price": null,
     "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/geissele-automatics-super-duty-stripped-ar15-lower-receiver-black",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=geissele%20automatics%20super%20duty%20stripped%20ar15%20lower%20receiver%20black",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -1364,12 +1364,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/radian-weapons-ax556-lower-receiver-black"
+        "url": "https://www.primaryarms.com/search?keywords=radian%20weapons%20ax556%20lower%20receiver%20black"
       }
     ],
     "price": null,
     "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/radian-weapons-ax556-lower-receiver-black",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=radian%20weapons%20ax556%20lower%20receiver%20black",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -1380,12 +1380,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/magpul-pmag-30-ar-m4-gen-m2-moe-5-56-magazine-black-mag571-blk"
+        "url": "https://www.primaryarms.com/search?keywords=magpul%20pmag%2030%20ar%20m4%20gen%20m2%20moe%205%2056%20magazine%20black%20mag571%20blk"
       }
     ],
     "price": null,
     "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/magpul-pmag-30-ar-m4-gen-m2-moe-5-56-magazine-black-mag571-blk",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=magpul%20pmag%2030%20ar%20m4%20gen%20m2%20moe%205%2056%20magazine%20black%20mag571%20blk",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -1396,12 +1396,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/lancer-systems-l5awm-30-round-5-56-magazine-translucent-smoke"
+        "url": "https://www.primaryarms.com/search?keywords=lancer%20systems%20l5awm%2030%20round%205%2056%20magazine%20translucent%20smoke"
       }
     ],
     "price": null,
     "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/lancer-systems-l5awm-30-round-5-56-magazine-translucent-smoke",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=lancer%20systems%20l5awm%2030%20round%205%2056%20magazine%20translucent%20smoke",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -1428,12 +1428,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/aero-precision-a2-birdcage-flash-hider-308"
+        "url": "https://www.primaryarms.com/search?keywords=aero%20precision%20a2%20birdcage%20flash%20hider%20308"
       }
     ],
     "price": null,
     "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/aero-precision-a2-birdcage-flash-hider-308",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=aero%20precision%20a2%20birdcage%20flash%20hider%20308",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -1444,12 +1444,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/dead-air-armament-keymount-nox-muzzle-device-1-2x28"
+        "url": "https://www.primaryarms.com/search?keywords=dead%20air%20armament%20keymount%20nox%20muzzle%20device%201%202x28"
       }
     ],
     "price": null,
     "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/dead-air-armament-keymount-nox-muzzle-device-1-2x28",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=dead%20air%20armament%20keymount%20nox%20muzzle%20device%201%202x28",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -1460,12 +1460,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/aero-precision-a2-birdcage-flash-hider-556"
+        "url": "https://www.primaryarms.com/search?keywords=aero%20precision%20a2%20birdcage%20flash%20hider%20556"
       }
     ],
     "price": null,
     "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/aero-precision-a2-birdcage-flash-hider-556",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=aero%20precision%20a2%20birdcage%20flash%20hider%20556",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -1476,12 +1476,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "ar15discounts",
-        "url": "https://ar15discounts.com/products/c-products-defense-duramag-5-56-30-round-aluminum-magazine-red/"
+        "url": "https://ar15discounts.com/?s=c%20products%20defense%20duramag%205%2056%2030%20round%20aluminum%20magazine%20red&post_type=product"
       }
     ],
     "price": null,
     "bestRetailer": "ar15discounts",
-    "buyUrl": "https://ar15discounts.com/products/c-products-defense-duramag-5-56-30-round-aluminum-magazine-red/",
+    "buyUrl": "https://ar15discounts.com/?s=c%20products%20defense%20duramag%205%2056%2030%20round%20aluminum%20magazine%20red&post_type=product",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": true
@@ -1492,12 +1492,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/q-cherry-bomb-muzzle-brake-5-8x24"
+        "url": "https://www.primaryarms.com/search?keywords=q%20cherry%20bomb%20muzzle%20brake%205%208x24"
       }
     ],
     "price": null,
     "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/q-cherry-bomb-muzzle-brake-5-8x24",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=q%20cherry%20bomb%20muzzle%20brake%205%208x24",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -1524,12 +1524,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/rearden-manufacturing-r2s-flash-hider-1-2x28-nitride"
+        "url": "https://www.primaryarms.com/search?keywords=rearden%20manufacturing%20r2s%20flash%20hider%201%202x28%20nitride"
       }
     ],
     "price": null,
     "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/rearden-manufacturing-r2s-flash-hider-1-2x28-nitride",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=rearden%20manufacturing%20r2s%20flash%20hider%201%202x28%20nitride",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -1540,12 +1540,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/surefire-warcomp-flash-hider-suppressor-adapter-556-1-2x28"
+        "url": "https://www.primaryarms.com/search?keywords=surefire%20warcomp%20flash%20hider%20suppressor%20adapter%20556%201%202x28"
       }
     ],
     "price": null,
     "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/surefire-warcomp-flash-hider-suppressor-adapter-556-1-2x28",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=surefire%20warcomp%20flash%20hider%20suppressor%20adapter%20556%201%202x28",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -1556,12 +1556,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/eotech-exps2-0-holographic-weapon-sight-black"
+        "url": "https://www.primaryarms.com/search?keywords=eotech%20exps2%200%20holographic%20weapon%20sight%20black"
       }
     ],
     "price": null,
     "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/eotech-exps2-0-holographic-weapon-sight-black",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=eotech%20exps2%200%20holographic%20weapon%20sight%20black",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -1572,12 +1572,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/holosun-hs510c-open-reflex-circle-dot-sight-red"
+        "url": "https://www.primaryarms.com/search?keywords=holosun%20hs510c%20open%20reflex%20circle%20dot%20sight%20red"
       }
     ],
     "price": null,
     "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/holosun-hs510c-open-reflex-circle-dot-sight-red",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=holosun%20hs510c%20open%20reflex%20circle%20dot%20sight%20red",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -1588,12 +1588,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/primary-arms-compact-plxc-1-8x24-ffp-rifle-scope-illuminated-acss-raptor-m8-556-308-reticle"
+        "url": "https://www.primaryarms.com/search?keywords=primary%20arms%20compact%20plxc%201%208x24%20ffp%20rifle%20scope%20illuminated%20acss%20raptor%20m8%20556%20308%20reticle"
       }
     ],
     "price": null,
     "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/primary-arms-compact-plxc-1-8x24-ffp-rifle-scope-illuminated-acss-raptor-m8-556-308-reticle",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=primary%20arms%20compact%20plxc%201%208x24%20ffp%20rifle%20scope%20illuminated%20acss%20raptor%20m8%20556%20308%20reticle",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -1604,12 +1604,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/sig-sauer-romeo5-1x20mm-compact-red-dot-sight-2-moa-dot"
+        "url": "https://www.primaryarms.com/search?keywords=sig%20sauer%20romeo5%201x20mm%20compact%20red%20dot%20sight%202%20moa%20dot"
       }
     ],
     "price": null,
     "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/sig-sauer-romeo5-1x20mm-compact-red-dot-sight-2-moa-dot",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=sig%20sauer%20romeo5%201x20mm%20compact%20red%20dot%20sight%202%20moa%20dot",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -1620,12 +1620,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "ar15discounts",
-        "url": "https://ar15discounts.com/products/anderson-manufacturing-am-15-stripped-lower-receiver-open-223-markings/"
+        "url": "https://ar15discounts.com/?s=anderson%20manufacturing%20am%2015%20stripped%20lower%20receiver%20open%20223%20markings&post_type=product"
       }
     ],
     "price": null,
     "bestRetailer": "ar15discounts",
-    "buyUrl": "https://ar15discounts.com/products/anderson-manufacturing-am-15-stripped-lower-receiver-open-223-markings/",
+    "buyUrl": "https://ar15discounts.com/?s=anderson%20manufacturing%20am%2015%20stripped%20lower%20receiver%20open%20223%20markings&post_type=product",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": true
@@ -1636,12 +1636,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/aero-precision-ultralight-30mm-scope-mount-extended-anodized-black"
+        "url": "https://www.primaryarms.com/search?keywords=aero%20precision%20ultralight%2030mm%20scope%20mount%20extended%20anodized%20black"
       }
     ],
     "price": null,
     "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/aero-precision-ultralight-30mm-scope-mount-extended-anodized-black",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=aero%20precision%20ultralight%2030mm%20scope%20mount%20extended%20anodized%20black",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -1652,12 +1652,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/vortex-optics-venom-1-6x24-sfp-rifle-scope-illuminated-ar-bdc3-reticle"
+        "url": "https://www.primaryarms.com/search?keywords=vortex%20optics%20venom%201%206x24%20sfp%20rifle%20scope%20illuminated%20ar%20bdc3%20reticle"
       }
     ],
     "price": null,
     "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/vortex-optics-venom-1-6x24-sfp-rifle-scope-illuminated-ar-bdc3-reticle",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=vortex%20optics%20venom%201%206x24%20sfp%20rifle%20scope%20illuminated%20ar%20bdc3%20reticle",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -1668,12 +1668,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/american-defense-ad-recon-30mm-scope-mount-standard-lever"
+        "url": "https://www.primaryarms.com/search?keywords=american%20defense%20ad%20recon%2030mm%20scope%20mount%20standard%20lever"
       }
     ],
     "price": null,
     "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/american-defense-ad-recon-30mm-scope-mount-standard-lever",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=american%20defense%20ad%20recon%2030mm%20scope%20mount%20standard%20lever",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -1684,12 +1684,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/badger-ordnance-condition-one-modular-mount-30mm-1-70-black"
+        "url": "https://www.primaryarms.com/search?keywords=badger%20ordnance%20condition%20one%20modular%20mount%2030mm%201%2070%20black"
       }
     ],
     "price": null,
     "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/badger-ordnance-condition-one-modular-mount-30mm-1-70-black",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=badger%20ordnance%20condition%20one%20modular%20mount%2030mm%201%2070%20black",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -1700,12 +1700,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/bravo-company-mfg-gunfighter-grip-mod-3-black"
+        "url": "https://www.primaryarms.com/search?keywords=bravo%20company%20mfg%20gunfighter%20grip%20mod%203%20black"
       }
     ],
     "price": null,
     "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/bravo-company-mfg-gunfighter-grip-mod-3-black",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=bravo%20company%20mfg%20gunfighter%20grip%20mod%203%20black",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -1716,12 +1716,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/primary-arms-slx-1-6x24mm-sfp-rifle-scope-gen-4-illuminated-acss-nova-fiber-wire-reticle"
+        "url": "https://www.primaryarms.com/search?keywords=primary%20arms%20slx%201%206x24mm%20sfp%20rifle%20scope%20gen%204%20illuminated%20acss%20nova%20fiber%20wire%20reticle"
       }
     ],
     "price": null,
     "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/primary-arms-slx-1-6x24mm-sfp-rifle-scope-gen-4-illuminated-acss-nova-fiber-wire-reticle",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=primary%20arms%20slx%201%206x24mm%20sfp%20rifle%20scope%20gen%204%20illuminated%20acss%20nova%20fiber%20wire%20reticle",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": true
@@ -1732,12 +1732,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "ar15discounts",
-        "url": "https://ar15discounts.com/products/nbs-14-5-16-overall-mid-length-5-56-nato-17-complete-upper-w-fsb-and-pinned-vg6-precision-epsilon-muzzle-brake/"
+        "url": "https://ar15discounts.com/?s=nbs%2014%205%2016%20overall%20mid%20length%205%2056%20nato%2017%20complete%20upper%20w%20fsb%20and%20pinned%20vg6%20precision%20epsilon%20muzzle%20brake&post_type=product"
       }
     ],
     "price": null,
     "bestRetailer": "ar15discounts",
-    "buyUrl": "https://ar15discounts.com/products/nbs-14-5-16-overall-mid-length-5-56-nato-17-complete-upper-w-fsb-and-pinned-vg6-precision-epsilon-muzzle-brake/",
+    "buyUrl": "https://ar15discounts.com/?s=nbs%2014%205%2016%20overall%20mid%20length%205%2056%20nato%2017%20complete%20upper%20w%20fsb%20and%20pinned%20vg6%20precision%20epsilon%20muzzle%20brake&post_type=product",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": true
@@ -1748,12 +1748,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/b5-systems-type-23-p-grip-black"
+        "url": "https://www.primaryarms.com/search?keywords=b5%20systems%20type%2023%20p%20grip%20black"
       }
     ],
     "price": null,
     "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/b5-systems-type-23-p-grip-black",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=b5%20systems%20type%2023%20p%20grip%20black",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -1764,12 +1764,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/daniel-defense-pistol-grip-black"
+        "url": "https://www.primaryarms.com/search?keywords=daniel%20defense%20pistol%20grip%20black"
       }
     ],
     "price": null,
     "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/daniel-defense-pistol-grip-black",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=daniel%20defense%20pistol%20grip%20black",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -1780,12 +1780,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/magpul-moe-grip-ar15-m4-black-mag415-blk"
+        "url": "https://www.primaryarms.com/search?keywords=magpul%20moe%20grip%20ar15%20m4%20black%20mag415%20blk"
       }
     ],
     "price": null,
     "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/magpul-moe-grip-ar15-m4-black-mag415-blk",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=magpul%20moe%20grip%20ar15%20m4%20black%20mag415%20blk",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -1796,12 +1796,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/magpul-moe-k2-plus-grip-ar15-m4-black-mag532-blk"
+        "url": "https://www.primaryarms.com/search?keywords=magpul%20moe%20k2%20plus%20grip%20ar15%20m4%20black%20mag532%20blk"
       }
     ],
     "price": null,
     "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/magpul-moe-k2-plus-grip-ar15-m4-black-mag532-blk",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=magpul%20moe%20k2%20plus%20grip%20ar15%20m4%20black%20mag532%20blk",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -1812,12 +1812,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/bravo-company-mfg-kinesthetic-angled-grip-m-lok-black"
+        "url": "https://www.primaryarms.com/search?keywords=bravo%20company%20mfg%20kinesthetic%20angled%20grip%20m%20lok%20black"
       }
     ],
     "price": null,
     "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/bravo-company-mfg-kinesthetic-angled-grip-m-lok-black",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=bravo%20company%20mfg%20kinesthetic%20angled%20grip%20m%20lok%20black",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -1828,12 +1828,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/arisaka-defense-indexer-m-lok-black"
+        "url": "https://www.primaryarms.com/search?keywords=arisaka%20defense%20indexer%20m%20lok%20black"
       }
     ],
     "price": null,
     "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/arisaka-defense-indexer-m-lok-black",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=arisaka%20defense%20indexer%20m%20lok%20black",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -1844,12 +1844,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/magpul-m-lok-rail-covers-type-2-black-mag603-blk"
+        "url": "https://www.primaryarms.com/search?keywords=magpul%20m%20lok%20rail%20covers%20type%202%20black%20mag603%20blk"
       }
     ],
     "price": null,
     "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/magpul-m-lok-rail-covers-type-2-black-mag603-blk",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=magpul%20m%20lok%20rail%20covers%20type%202%20black%20mag603%20blk",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -1876,12 +1876,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/ferro-concepts-the-slingster-ranger-green"
+        "url": "https://www.primaryarms.com/search?keywords=ferro%20concepts%20the%20slingster%20ranger%20green"
       }
     ],
     "price": null,
     "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/ferro-concepts-the-slingster-ranger-green",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=ferro%20concepts%20the%20slingster%20ranger%20green",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -1892,12 +1892,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/magpul-ms4-dual-qd-sling-gen-2-black-mag518-blk"
+        "url": "https://www.primaryarms.com/search?keywords=magpul%20ms4%20dual%20qd%20sling%20gen%202%20black%20mag518%20blk"
       }
     ],
     "price": null,
     "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/magpul-ms4-dual-qd-sling-gen-2-black-mag518-blk",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=magpul%20ms4%20dual%20qd%20sling%20gen%202%20black%20mag518%20blk",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -1940,12 +1940,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/bravo-company-mfg-heavy-duty-quick-detach-sling-swivel"
+        "url": "https://www.primaryarms.com/search?keywords=bravo%20company%20mfg%20heavy%20duty%20quick%20detach%20sling%20swivel"
       }
     ],
     "price": null,
     "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/bravo-company-mfg-heavy-duty-quick-detach-sling-swivel",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=bravo%20company%20mfg%20heavy%20duty%20quick%20detach%20sling%20swivel",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -1956,12 +1956,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/bravo-company-mfg-qd-end-plate"
+        "url": "https://www.primaryarms.com/search?keywords=bravo%20company%20mfg%20qd%20end%20plate"
       }
     ],
     "price": null,
     "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/bravo-company-mfg-qd-end-plate",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=bravo%20company%20mfg%20qd%20end%20plate",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -2036,12 +2036,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/b5-systems-enhanced-sopmod-stock-mil-spec-black"
+        "url": "https://www.primaryarms.com/search?keywords=b5%20systems%20enhanced%20sopmod%20stock%20mil%20spec%20black"
       }
     ],
     "price": null,
     "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/b5-systems-enhanced-sopmod-stock-mil-spec-black",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=b5%20systems%20enhanced%20sopmod%20stock%20mil%20spec%20black",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -2052,12 +2052,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/magpul-m-lok-qd-sling-mount-mag606"
+        "url": "https://www.primaryarms.com/search?keywords=magpul%20m%20lok%20qd%20sling%20mount%20mag606"
       }
     ],
     "price": null,
     "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/magpul-m-lok-qd-sling-mount-mag606",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=magpul%20m%20lok%20qd%20sling%20mount%20mag606",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": true
@@ -2068,12 +2068,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/bravo-company-mfg-gunfighter-stock-mod-0-black"
+        "url": "https://www.primaryarms.com/search?keywords=bravo%20company%20mfg%20gunfighter%20stock%20mod%200%20black"
       }
     ],
     "price": null,
     "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/bravo-company-mfg-gunfighter-stock-mod-0-black",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=bravo%20company%20mfg%20gunfighter%20stock%20mod%200%20black",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -2084,12 +2084,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/magpul-moe-sl-k-carbine-stock-mil-spec-black-mag626-blk"
+        "url": "https://www.primaryarms.com/search?keywords=magpul%20moe%20sl%20k%20carbine%20stock%20mil%20spec%20black%20mag626%20blk"
       }
     ],
     "price": null,
     "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/magpul-moe-sl-k-carbine-stock-mil-spec-black-mag626-blk",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=magpul%20moe%20sl%20k%20carbine%20stock%20mil%20spec%20black%20mag626%20blk",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -2100,12 +2100,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/magpul-ctr-carbine-stock-mil-spec-black-mag310-blk"
+        "url": "https://www.primaryarms.com/search?keywords=magpul%20ctr%20carbine%20stock%20mil%20spec%20black%20mag310%20blk"
       }
     ],
     "price": null,
     "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/magpul-ctr-carbine-stock-mil-spec-black-mag310-blk",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=magpul%20ctr%20carbine%20stock%20mil%20spec%20black%20mag310%20blk",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": true
@@ -2116,12 +2116,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/magpul-moe-rifle-stock-black-mag404-blk"
+        "url": "https://www.primaryarms.com/search?keywords=magpul%20moe%20rifle%20stock%20black%20mag404%20blk"
       }
     ],
     "price": null,
     "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/magpul-moe-rifle-stock-black-mag404-blk",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=magpul%20moe%20rifle%20stock%20black%20mag404%20blk",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -2132,12 +2132,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/sb-tactical-sba3-pistol-stabilizing-brace-black"
+        "url": "https://www.primaryarms.com/search?keywords=sb%20tactical%20sba3%20pistol%20stabilizing%20brace%20black"
       }
     ],
     "price": null,
     "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/sb-tactical-sba3-pistol-stabilizing-brace-black",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=sb%20tactical%20sba3%20pistol%20stabilizing%20brace%20black",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -2212,12 +2212,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/dead-air-armament-keymo-adapter-for-omega-hub"
+        "url": "https://www.primaryarms.com/search?keywords=dead%20air%20armament%20keymo%20adapter%20for%20omega%20hub"
       }
     ],
     "price": null,
     "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/dead-air-armament-keymo-adapter-for-omega-hub",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=dead%20air%20armament%20keymo%20adapter%20for%20omega%20hub",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -2228,12 +2228,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/rearden-manufacturing-atlas-suppressor-mount-nitride"
+        "url": "https://www.primaryarms.com/search?keywords=rearden%20manufacturing%20atlas%20suppressor%20mount%20nitride"
       }
     ],
     "price": null,
     "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/rearden-manufacturing-atlas-suppressor-mount-nitride",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=rearden%20manufacturing%20atlas%20suppressor%20mount%20nitride",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -2244,12 +2244,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/rearden-manufacturing-direct-thread-mount-1-2x28-nitride"
+        "url": "https://www.primaryarms.com/search?keywords=rearden%20manufacturing%20direct%20thread%20mount%201%202x28%20nitride"
       }
     ],
     "price": null,
     "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/rearden-manufacturing-direct-thread-mount-1-2x28-nitride",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=rearden%20manufacturing%20direct%20thread%20mount%201%202x28%20nitride",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -2260,12 +2260,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/yhm-phantom-qd-adapter-for-turbo-k-resonator-k"
+        "url": "https://www.primaryarms.com/search?keywords=yhm%20phantom%20qd%20adapter%20for%20turbo%20k%20resonator%20k"
       }
     ],
     "price": null,
     "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/yhm-phantom-qd-adapter-for-turbo-k-resonator-k",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=yhm%20phantom%20qd%20adapter%20for%20turbo%20k%20resonator%20k",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -2276,12 +2276,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/alg-defense-advanced-combat-trigger-act"
+        "url": "https://www.primaryarms.com/search?keywords=alg%20defense%20advanced%20combat%20trigger%20act"
       }
     ],
     "price": null,
     "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/alg-defense-advanced-combat-trigger-act",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=alg%20defense%20advanced%20combat%20trigger%20act",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -2292,12 +2292,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/bravo-company-mfg-pnt-trigger-assembly-ar15"
+        "url": "https://www.primaryarms.com/search?keywords=bravo%20company%20mfg%20pnt%20trigger%20assembly%20ar15"
       }
     ],
     "price": null,
     "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/bravo-company-mfg-pnt-trigger-assembly-ar15",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=bravo%20company%20mfg%20pnt%20trigger%20assembly%20ar15",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -2308,12 +2308,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/cmc-triggers-ar-15-ar-10-drop-in-single-stage-3-5lb-flat-trigger"
+        "url": "https://www.primaryarms.com/search?keywords=cmc%20triggers%20ar%2015%20ar%2010%20drop%20in%20single%20stage%203%205lb%20flat%20trigger"
       }
     ],
     "price": null,
     "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/cmc-triggers-ar-15-ar-10-drop-in-single-stage-3-5lb-flat-trigger",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=cmc%20triggers%20ar%2015%20ar%2010%20drop%20in%20single%20stage%203%205lb%20flat%20trigger",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -2324,12 +2324,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/franklin-armory-bfsiii-ar-c1-binary-firing-system-trigger-curved"
+        "url": "https://www.primaryarms.com/search?keywords=franklin%20armory%20bfsiii%20ar%20c1%20binary%20firing%20system%20trigger%20curved"
       }
     ],
     "price": null,
     "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/franklin-armory-bfsiii-ar-c1-binary-firing-system-trigger-curved",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=franklin%20armory%20bfsiii%20ar%20c1%20binary%20firing%20system%20trigger%20curved",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -2356,12 +2356,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/geissele-automatics-super-dynamic-3-gun-sd3g-trigger"
+        "url": "https://www.primaryarms.com/search?keywords=geissele%20automatics%20super%20dynamic%203%20gun%20sd3g%20trigger"
       }
     ],
     "price": null,
     "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/geissele-automatics-super-dynamic-3-gun-sd3g-trigger",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=geissele%20automatics%20super%20dynamic%203%20gun%20sd3g%20trigger",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -2388,12 +2388,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/aero-precision-ar15-stripped-upper-receiver-anodized-black"
+        "url": "https://www.primaryarms.com/search?keywords=aero%20precision%20ar15%20stripped%20upper%20receiver%20anodized%20black"
       }
     ],
     "price": null,
     "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/aero-precision-ar15-stripped-upper-receiver-anodized-black",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=aero%20precision%20ar15%20stripped%20upper%20receiver%20anodized%20black",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -2436,12 +2436,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/geissele-automatics-super-semi-automatic-enhanced-ssa-e-two-stage-ar-15-trigger-.154in"
+        "url": "https://www.primaryarms.com/search?keywords=geissele%20automatics%20super%20semi%20automatic%20enhanced%20ssa%20e%20two%20stage%20ar%2015%20trigger.154in"
       }
     ],
     "price": null,
     "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/geissele-automatics-super-semi-automatic-enhanced-ssa-e-two-stage-ar-15-trigger-.154in",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=geissele%20automatics%20super%20semi%20automatic%20enhanced%20ssa%20e%20two%20stage%20ar%2015%20trigger.154in",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": true
@@ -2452,12 +2452,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/larue-tactical-mbt-2s-ar-15-trigger-straight-bow"
+        "url": "https://www.primaryarms.com/search?keywords=larue%20tactical%20mbt%202s%20ar%2015%20trigger%20straight%20bow"
       }
     ],
     "price": null,
     "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/larue-tactical-mbt-2s-ar-15-trigger-straight-bow",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=larue%20tactical%20mbt%202s%20ar%2015%20trigger%20straight%20bow",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": true
@@ -2484,12 +2484,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/geissele-automatics-super-duty-stripped-ar15-upper-receiver-black"
+        "url": "https://www.primaryarms.com/search?keywords=geissele%20automatics%20super%20duty%20stripped%20ar15%20upper%20receiver%20black"
       }
     ],
     "price": null,
     "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/geissele-automatics-super-duty-stripped-ar15-upper-receiver-black",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=geissele%20automatics%20super%20duty%20stripped%20ar15%20upper%20receiver%20black",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -2500,12 +2500,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "ar15discounts",
-        "url": "https://ar15discounts.com/products/aero-precision-ar-15-assembled-upper-receiver-burnt-bronze/"
+        "url": "https://ar15discounts.com/?s=aero%20precision%20ar%2015%20assembled%20upper%20receiver%20burnt%20bronze&post_type=product"
       }
     ],
     "price": null,
     "bestRetailer": "ar15discounts",
-    "buyUrl": "https://ar15discounts.com/products/aero-precision-ar-15-assembled-upper-receiver-burnt-bronze/",
+    "buyUrl": "https://ar15discounts.com/?s=aero%20precision%20ar%2015%20assembled%20upper%20receiver%20burnt%20bronze&post_type=product",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": true
@@ -2532,12 +2532,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/sons-of-liberty-gun-works-stripped-ar15-upper-receiver"
+        "url": "https://www.primaryarms.com/search?keywords=sons%20of%20liberty%20gun%20works%20stripped%20ar15%20upper%20receiver"
       }
     ],
     "price": null,
     "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/sons-of-liberty-gun-works-stripped-ar15-upper-receiver",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=sons%20of%20liberty%20gun%20works%20stripped%20ar15%20upper%20receiver",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -2548,12 +2548,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/cloud-defensive-rein-3-0-weapon-light-kit-black"
+        "url": "https://www.primaryarms.com/search?keywords=cloud%20defensive%20rein%203%200%20weapon%20light%20kit%20black"
       }
     ],
     "price": null,
     "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/cloud-defensive-rein-3-0-weapon-light-kit-black",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=cloud%20defensive%20rein%203%200%20weapon%20light%20kit%20black",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -2821,12 +2821,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/aero-precision-ar15-low-profile-gas-block"
+        "url": "https://www.primaryarms.com/search?keywords=aero%20precision%20ar15%20low%20profile%20gas%20block"
       }
     ],
     "price": null,
     "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/aero-precision-ar15-low-profile-gas-block",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=aero%20precision%20ar15%20low%20profile%20gas%20block",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -2869,12 +2869,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/surefire-m640dft-pro-dual-fuel-turbo-scout-light-pro-black"
+        "url": "https://www.primaryarms.com/search?keywords=surefire%20m640dft%20pro%20dual%20fuel%20turbo%20scout%20light%20pro%20black"
       }
     ],
     "price": null,
     "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/surefire-m640dft-pro-dual-fuel-turbo-scout-light-pro-black",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=surefire%20m640dft%20pro%20dual%20fuel%20turbo%20scout%20light%20pro%20black",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -2885,12 +2885,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/streamlight-protac-rail-mount-hl-x-1000-lumen-weapon-light-tapeswitch"
+        "url": "https://www.primaryarms.com/search?keywords=streamlight%20protac%20rail%20mount%20hl%20x%201000%20lumen%20weapon%20light%20tapeswitch"
       }
     ],
     "price": null,
     "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/streamlight-protac-rail-mount-hl-x-1000-lumen-weapon-light-tapeswitch",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=streamlight%20protac%20rail%20mount%20hl%20x%201000%20lumen%20weapon%20light%20tapeswitch",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": true
@@ -2901,12 +2901,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/aero-precision-ar15-mid-length-gas-tube"
+        "url": "https://www.primaryarms.com/search?keywords=aero%20precision%20ar15%20mid%20length%20gas%20tube"
       }
     ],
     "price": null,
     "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/aero-precision-ar15-mid-length-gas-tube",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=aero%20precision%20ar15%20mid%20length%20gas%20tube",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -2933,12 +2933,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/toolcraft-556-mpi-bolt-carrier-group"
+        "url": "https://www.primaryarms.com/search?keywords=toolcraft%20556%20mpi%20bolt%20carrier%20group"
       }
     ],
     "price": null,
     "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/toolcraft-556-mpi-bolt-carrier-group",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=toolcraft%20556%20mpi%20bolt%20carrier%20group",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -2949,12 +2949,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/aero-precision-ar15-charging-handle"
+        "url": "https://www.primaryarms.com/search?keywords=aero%20precision%20ar15%20charging%20handle"
       }
     ],
     "price": null,
     "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/aero-precision-ar15-charging-handle",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=aero%20precision%20ar15%20charging%20handle",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -2965,12 +2965,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/aero-precision-ar15-lower-parts-kit-minus-fcg-grip"
+        "url": "https://www.primaryarms.com/search?keywords=aero%20precision%20ar15%20lower%20parts%20kit%20minus%20fcg%20grip"
       }
     ],
     "price": null,
     "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/aero-precision-ar15-lower-parts-kit-minus-fcg-grip",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=aero%20precision%20ar15%20lower%20parts%20kit%20minus%20fcg%20grip",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -2981,12 +2981,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/aero-precision-ar15-carbine-buffer-kit"
+        "url": "https://www.primaryarms.com/search?keywords=aero%20precision%20ar15%20carbine%20buffer%20kit"
       }
     ],
     "price": null,
     "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/aero-precision-ar15-carbine-buffer-kit",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=aero%20precision%20ar15%20carbine%20buffer%20kit",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -3013,12 +3013,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/magpul-mbus-gen-2-rear-sight"
+        "url": "https://www.primaryarms.com/search?keywords=magpul%20mbus%20gen%202%20rear%20sight"
       }
     ],
     "price": null,
     "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/magpul-mbus-gen-2-rear-sight",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=magpul%20mbus%20gen%202%20rear%20sight",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -3029,12 +3029,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/aero-precision-h-buffer-kit"
+        "url": "https://www.primaryarms.com/search?keywords=aero%20precision%20h%20buffer%20kit"
       }
     ],
     "price": null,
     "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/aero-precision-h-buffer-kit",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=aero%20precision%20h%20buffer%20kit",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -3477,12 +3477,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/bcm-recce-16-mcmr-556-nato-16-ar-15-rifle-1x-30rd-mag"
+        "url": "https://www.primaryarms.com/search?keywords=bcm%20recce%2016%20mcmr%20556%20nato%2016%20ar%2015%20rifle%201x%2030rd%20mag"
       }
     ],
     "price": null,
     "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/bcm-recce-16-mcmr-556-nato-16-ar-15-rifle-1x-30rd-mag",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=bcm%20recce%2016%20mcmr%20556%20nato%2016%20ar%2015%20rifle%201x%2030rd%20mag",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -3493,12 +3493,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/bcm-recce-16-mcmr-556-nato-16-ar-15-rifle-1x-30rd-mag"
+        "url": "https://www.primaryarms.com/search?keywords=bcm%20recce%2016%20mcmr%20556%20nato%2016%20ar%2015%20rifle%201x%2030rd%20mag"
       }
     ],
     "price": null,
     "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/bcm-recce-16-mcmr-556-nato-16-ar-15-rifle-1x-30rd-mag",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=bcm%20recce%2016%20mcmr%20556%20nato%2016%20ar%2015%20rifle%201x%2030rd%20mag",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -3509,12 +3509,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/bcm-recce-16-mcmr-556-nato-16-ar-15-rifle-1x-30rd-mag"
+        "url": "https://www.primaryarms.com/search?keywords=bcm%20recce%2016%20mcmr%20556%20nato%2016%20ar%2015%20rifle%201x%2030rd%20mag"
       }
     ],
     "price": null,
     "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/bcm-recce-16-mcmr-556-nato-16-ar-15-rifle-1x-30rd-mag",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=bcm%20recce%2016%20mcmr%20556%20nato%2016%20ar%2015%20rifle%201x%2030rd%20mag",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -3525,12 +3525,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/bcm-recce-16-mcmr-556-nato-16-ar-15-rifle-1x-30rd-mag"
+        "url": "https://www.primaryarms.com/search?keywords=bcm%20recce%2016%20mcmr%20556%20nato%2016%20ar%2015%20rifle%201x%2030rd%20mag"
       }
     ],
     "price": null,
     "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/bcm-recce-16-mcmr-556-nato-16-ar-15-rifle-1x-30rd-mag",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=bcm%20recce%2016%20mcmr%20556%20nato%2016%20ar%2015%20rifle%201x%2030rd%20mag",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -3541,12 +3541,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/bcm-recce-16-mcmr-556-nato-16-ar-15-rifle-1x-30rd-mag"
+        "url": "https://www.primaryarms.com/search?keywords=bcm%20recce%2016%20mcmr%20556%20nato%2016%20ar%2015%20rifle%201x%2030rd%20mag"
       }
     ],
     "price": null,
     "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/bcm-recce-16-mcmr-556-nato-16-ar-15-rifle-1x-30rd-mag",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=bcm%20recce%2016%20mcmr%20556%20nato%2016%20ar%2015%20rifle%201x%2030rd%20mag",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -3557,12 +3557,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/bcm-recce-16-mcmr-556-nato-16-ar-15-rifle-1x-30rd-mag"
+        "url": "https://www.primaryarms.com/search?keywords=bcm%20recce%2016%20mcmr%20556%20nato%2016%20ar%2015%20rifle%201x%2030rd%20mag"
       }
     ],
     "price": null,
     "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/bcm-recce-16-mcmr-556-nato-16-ar-15-rifle-1x-30rd-mag",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=bcm%20recce%2016%20mcmr%20556%20nato%2016%20ar%2015%20rifle%201x%2030rd%20mag",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -3573,12 +3573,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/bcm-recce-16-mcmr-556-nato-16-ar-15-rifle-1x-30rd-mag"
+        "url": "https://www.primaryarms.com/search?keywords=bcm%20recce%2016%20mcmr%20556%20nato%2016%20ar%2015%20rifle%201x%2030rd%20mag"
       }
     ],
     "price": null,
     "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/bcm-recce-16-mcmr-556-nato-16-ar-15-rifle-1x-30rd-mag",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=bcm%20recce%2016%20mcmr%20556%20nato%2016%20ar%2015%20rifle%201x%2030rd%20mag",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -3589,12 +3589,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/bcm-recce-16-mcmr-556-nato-16-ar-15-rifle-1x-30rd-mag"
+        "url": "https://www.primaryarms.com/search?keywords=bcm%20recce%2016%20mcmr%20556%20nato%2016%20ar%2015%20rifle%201x%2030rd%20mag"
       }
     ],
     "price": null,
     "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/bcm-recce-16-mcmr-556-nato-16-ar-15-rifle-1x-30rd-mag",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=bcm%20recce%2016%20mcmr%20556%20nato%2016%20ar%2015%20rifle%201x%2030rd%20mag",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -3605,12 +3605,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/bcm-recce-14-mcmr-556-nato-145-ar15-rifle-1x-30rd-mag"
+        "url": "https://www.primaryarms.com/search?keywords=bcm%20recce%2014%20mcmr%20556%20nato%20145%20ar15%20rifle%201x%2030rd%20mag"
       }
     ],
     "price": null,
     "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/bcm-recce-14-mcmr-556-nato-145-ar15-rifle-1x-30rd-mag",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=bcm%20recce%2014%20mcmr%20556%20nato%20145%20ar15%20rifle%201x%2030rd%20mag",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -3621,12 +3621,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/bcm-recce-16-mcmr-556-nato-16-ar-15-rifle-1x-30rd-mag"
+        "url": "https://www.primaryarms.com/search?keywords=bcm%20recce%2016%20mcmr%20556%20nato%2016%20ar%2015%20rifle%201x%2030rd%20mag"
       }
     ],
     "price": null,
     "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/bcm-recce-16-mcmr-556-nato-16-ar-15-rifle-1x-30rd-mag",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=bcm%20recce%2016%20mcmr%20556%20nato%2016%20ar%2015%20rifle%201x%2030rd%20mag",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -3637,12 +3637,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/bcm-recce-14-mcmr-556-nato-145-ar15-rifle-1x-30rd-mag"
+        "url": "https://www.primaryarms.com/search?keywords=bcm%20recce%2014%20mcmr%20556%20nato%20145%20ar15%20rifle%201x%2030rd%20mag"
       }
     ],
     "price": null,
     "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/bcm-recce-14-mcmr-556-nato-145-ar15-rifle-1x-30rd-mag",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=bcm%20recce%2014%20mcmr%20556%20nato%20145%20ar15%20rifle%201x%2030rd%20mag",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -3653,12 +3653,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/bcm-recce-14-mcmr-556-nato-145-ar15-rifle-1x-30rd-mag"
+        "url": "https://www.primaryarms.com/search?keywords=bcm%20recce%2014%20mcmr%20556%20nato%20145%20ar15%20rifle%201x%2030rd%20mag"
       }
     ],
     "price": null,
     "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/bcm-recce-14-mcmr-556-nato-145-ar15-rifle-1x-30rd-mag",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=bcm%20recce%2014%20mcmr%20556%20nato%20145%20ar15%20rifle%201x%2030rd%20mag",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -3669,12 +3669,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/bcm-recce-14-mcmr-556-nato-145-ar15-rifle-1x-30rd-mag"
+        "url": "https://www.primaryarms.com/search?keywords=bcm%20recce%2014%20mcmr%20556%20nato%20145%20ar15%20rifle%201x%2030rd%20mag"
       }
     ],
     "price": null,
     "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/bcm-recce-14-mcmr-556-nato-145-ar15-rifle-1x-30rd-mag",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=bcm%20recce%2014%20mcmr%20556%20nato%20145%20ar15%20rifle%201x%2030rd%20mag",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -3685,12 +3685,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/bcm-recce-14-mcmr-556-nato-145-ar15-rifle-1x-30rd-mag"
+        "url": "https://www.primaryarms.com/search?keywords=bcm%20recce%2014%20mcmr%20556%20nato%20145%20ar15%20rifle%201x%2030rd%20mag"
       }
     ],
     "price": null,
     "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/bcm-recce-14-mcmr-556-nato-145-ar15-rifle-1x-30rd-mag",
+    "buyUrl": "https://www.primaryarms.com/search?keywords=bcm%20recce%2014%20mcmr%20556%20nato%20145%20ar15%20rifle%201x%2030rd%20mag",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
