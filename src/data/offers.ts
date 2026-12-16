@@ -48,7 +48,6 @@ export const PART_OFFERS: Record<string, PartOffer> = {
   },
   "brl-ba-16-mid": {
     "msrp": null,
-    image: "/parts/brl-ba-16-mid.jpg",
     "retailerUrls": [
       {
         "retailer": "ar15discounts",
@@ -60,13 +59,11 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "buyUrl": "https://ar15discounts.com/?s=Ballistic%20Advantage%2016%205.56%20Government%20Profile%20Mid-Length&post_type=product",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
-    "photoVerified": true,
     image: "/parts/brl-ba-16-mid.jpg",
     photoVerified: true,
   },
   "brl-bcm-145-elw": {
     "msrp": null,
-    "image": "/parts/brl-bcm-145-elw.jpg",
     "retailerUrls": [
       {
         "retailer": "bravocompanyusa",
@@ -83,7 +80,6 @@ export const PART_OFFERS: Record<string, PartOffer> = {
   },
   "brl-criterion-139-core": {
     "msrp": null,
-    "image": "/parts/brl-criterion-139-core.jpg",
     "retailerUrls": [
       {
         "retailer": "ar15discounts",
@@ -100,7 +96,6 @@ export const PART_OFFERS: Record<string, PartOffer> = {
   },
   "brl-criterion-16-core": {
     "msrp": null,
-    "image": "/parts/brl-criterion-16-core.jpg",
     "retailerUrls": [
       {
         "retailer": "ar15discounts",
@@ -149,7 +144,6 @@ export const PART_OFFERS: Record<string, PartOffer> = {
   },
   "bip-atlas-bt46": {
     "msrp": null,
-    "image": "/parts/bip-atlas-bt46.jpg",
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
@@ -182,7 +176,6 @@ export const PART_OFFERS: Record<string, PartOffer> = {
   },
   "bip-sportridge-comp": {
     "msrp": null,
-    "image": "/parts/bip-sportridge-comp.webp",
     "retailerUrls": [
       {
         "retailer": "doubledhunting",
@@ -247,7 +240,6 @@ export const PART_OFFERS: Record<string, PartOffer> = {
   },
   "bcg-microbest-chrome": {
     "msrp": null,
-    "image": "/parts/bcg-microbest-chrome.jpg",
     "retailerUrls": [
       {
         "retailer": "ar15discounts",
@@ -328,7 +320,6 @@ export const PART_OFFERS: Record<string, PartOffer> = {
   },
   "buf-aero-carbine-kit": {
     "msrp": null,
-    "image": "/parts/buf-aero-carbine-kit.webp",
     "retailerUrls": [
       {
         "retailer": "ar15discounts",
@@ -361,7 +352,6 @@ export const PART_OFFERS: Record<string, PartOffer> = {
   },
   "buf-armaspec-srs-h": {
     "msrp": null,
-    "image": "/parts/buf-armaspec-srs-h.jpg",
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
@@ -378,7 +368,6 @@ export const PART_OFFERS: Record<string, PartOffer> = {
   },
   "buf-armaspec-srs-h2": {
     "msrp": null,
-    "image": "/parts/buf-armaspec-srs-h2.jpg",
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
@@ -395,7 +384,6 @@ export const PART_OFFERS: Record<string, PartOffer> = {
   },
   "buf-armaspec-srs-h3": {
     "msrp": null,
-    "image": "/parts/renders/buffer.svg",
     "retailerUrls": [
       {
         "retailer": "MidwayUSA",
@@ -460,7 +448,6 @@ export const PART_OFFERS: Record<string, PartOffer> = {
   },
   "buf-jp-scs2-std": {
     "msrp": null,
-    "image": "/parts/buf-jp-scs2-std.jpg",
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
@@ -541,7 +528,6 @@ export const PART_OFFERS: Record<string, PartOffer> = {
   },
   "bt-aero-milspec": {
     "msrp": null,
-    "image": "/parts/bt-aero-milspec.jpg",
     "retailerUrls": [
       {
         "retailer": "ar15discounts",
@@ -622,7 +608,6 @@ export const PART_OFFERS: Record<string, PartOffer> = {
   },
   "ch-aero-milspec": {
     "msrp": null,
-    "image": "/parts/ch-aero-milspec.webp",
     "retailerUrls": [
       {
         "retailer": "ar15discounts",
@@ -639,7 +624,6 @@ export const PART_OFFERS: Record<string, PartOffer> = {
   },
   "ch-aero-breach-lrg": {
     "msrp": null,
-    "image": "/parts/ch-aero-breach-lrg.webp",
     "retailerUrls": [
       {
         "retailer": "ar15discounts",
@@ -816,7 +800,6 @@ export const PART_OFFERS: Record<string, PartOffer> = {
   },
   "gb-aero-lopro-750": {
     "msrp": null,
-    "image": "/parts/gb-aero-lopro-750.jpg",
     "retailerUrls": [
       {
         "retailer": "ar15discounts",
@@ -865,7 +848,6 @@ export const PART_OFFERS: Record<string, PartOffer> = {
   },
   "gb-riflespeed-750": {
     "msrp": null,
-    "image": "/parts/gb-riflespeed-750.jpg",
     "retailerUrls": [
       {
         "retailer": "riflespeed",
@@ -914,7 +896,6 @@ export const PART_OFFERS: Record<string, PartOffer> = {
   },
   "gb-superlative-750": {
     "msrp": null,
-    "image": "/parts/gb-superlative-750.jpg",
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
@@ -995,7 +976,6 @@ export const PART_OFFERS: Record<string, PartOffer> = {
   },
   "hg-aero-atlas-r15": {
     "msrp": null,
-    "image": "/parts/hg-aero-atlas-r15.webp",
     "retailerUrls": [
       {
         "retailer": "ar15discounts",
@@ -1236,7 +1216,6 @@ export const PART_OFFERS: Record<string, PartOffer> = {
   },
   "lwr-aero-gen2-blk": {
     "msrp": null,
-    "image": "/parts/lwr-aero-gen2-blk.webp",
     "retailerUrls": [
       {
         "retailer": "ar15discounts",
@@ -1269,7 +1248,6 @@ export const PART_OFFERS: Record<string, PartOffer> = {
   },
   "lpk-cmmg-nofcg": {
     "msrp": null,
-    "image": "/parts/lpk-cmmg-nofcg.webp",
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
@@ -1286,7 +1264,6 @@ export const PART_OFFERS: Record<string, PartOffer> = {
   },
   "lpk-aero-complete": {
     "msrp": null,
-    "image": "/parts/lpk-aero-complete.webp",
     "retailerUrls": [
       {
         "retailer": "ar15discounts",
@@ -1303,7 +1280,6 @@ export const PART_OFFERS: Record<string, PartOffer> = {
   },
   "lwr-aero-m4e1-blk": {
     "msrp": null,
-    "image": "/parts/lwr-aero-m4e1-blk.webp",
     "retailerUrls": [
       {
         "retailer": "ar15discounts",
@@ -1432,7 +1408,6 @@ export const PART_OFFERS: Record<string, PartOffer> = {
   },
   "mag-magpul-pmag-m3": {
     "msrp": null,
-    "image": "/parts/mag-magpul-pmag-m3.jpg",
     "retailerUrls": [
       {
         "retailer": "magpul",
@@ -1497,7 +1472,6 @@ export const PART_OFFERS: Record<string, PartOffer> = {
   },
   "mag-duramag-ss30": {
     "msrp": null,
-    "image": "/parts/mag-duramag-ss30.webp",
     "retailerUrls": [
       {
         "retailer": "ar15discounts",
@@ -1642,7 +1616,6 @@ export const PART_OFFERS: Record<string, PartOffer> = {
   },
   "lwr-anderson-am15-str": {
     "msrp": null,
-    "image": "/parts/lwr-anderson-am15-str.webp",
     "retailerUrls": [
       {
         "retailer": "ar15discounts",
@@ -1739,7 +1712,6 @@ export const PART_OFFERS: Record<string, PartOffer> = {
   },
   "opt-pa-slx-1-6": {
     "msrp": null,
-    "image": "/parts/opt-pa-slx-1-6.webp",
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
@@ -1756,7 +1728,6 @@ export const PART_OFFERS: Record<string, PartOffer> = {
   },
   "muz-vg6-gamma556": {
     "msrp": null,
-    "image": "/parts/muz-vg6-gamma556.webp",
     "retailerUrls": [
       {
         "retailer": "ar15discounts",
@@ -1933,7 +1904,6 @@ export const PART_OFFERS: Record<string, PartOffer> = {
   },
   "slg-bfg-vickers": {
     "msrp": null,
-    "image": "/parts/slg-bfg-vickers.jpg",
     "retailerUrls": [
       {
         "retailer": "blueforcegear",
@@ -1950,7 +1920,6 @@ export const PART_OFFERS: Record<string, PartOffer> = {
   },
   "slg-sportridge-qd": {
     "msrp": null,
-    "image": "/parts/slg-sportridge-qd.jpg",
     "retailerUrls": [
       {
         "retailer": "sportridge",
@@ -1999,7 +1968,6 @@ export const PART_OFFERS: Record<string, PartOffer> = {
   },
   "hw-sportridge-qd-mlok": {
     "msrp": null,
-    "image": "/parts/hw-sportridge-qd-mlok.webp",
     "retailerUrls": [
       {
         "retailer": "sportridge",
@@ -2032,7 +2000,6 @@ export const PART_OFFERS: Record<string, PartOffer> = {
   },
   "slg-sportridge-hk": {
     "msrp": null,
-    "image": "/parts/slg-sportridge-hk.jpg",
     "retailerUrls": [
       {
         "retailer": "lockedloaded",
@@ -2049,7 +2016,6 @@ export const PART_OFFERS: Record<string, PartOffer> = {
   },
   "grp-driven-vcg": {
     "msrp": 44.95,
-    "image": "/parts/grp-driven-vcg.webp",
     "retailerUrls": [
       {
         "retailer": "drivenarmsco",
@@ -2082,7 +2048,6 @@ export const PART_OFFERS: Record<string, PartOffer> = {
   },
   "hw-magpul-mlok-qd": {
     "msrp": null,
-    "image": "/parts/hw-magpul-mlok-qd.webp",
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
@@ -2131,7 +2096,6 @@ export const PART_OFFERS: Record<string, PartOffer> = {
   },
   "stk-magpul-ctr": {
     "msrp": null,
-    "image": "/parts/stk-magpul-ctr.webp",
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
@@ -2180,7 +2144,6 @@ export const PART_OFFERS: Record<string, PartOffer> = {
   },
   "sup-q-trashpanda": {
     "msrp": null,
-    "image": "/parts/sup-q-trashpanda.webp",
     "retailerUrls": [
       {
         "retailer": "silencershop",
@@ -2197,7 +2160,6 @@ export const PART_OFFERS: Record<string, PartOffer> = {
   },
   "sup-deadair-sandman-s": {
     "msrp": null,
-    "image": "/parts/sup-deadair-sandman-s.webp",
     "retailerUrls": [
       {
         "retailer": "silencershop",
@@ -2214,7 +2176,6 @@ export const PART_OFFERS: Record<string, PartOffer> = {
   },
   "sup-ocl-polonium-556": {
     "msrp": null,
-    "image": "/parts/sup-ocl-polonium-556.jpg",
     "retailerUrls": [
       {
         "retailer": "silencershop",
@@ -2231,7 +2192,6 @@ export const PART_OFFERS: Record<string, PartOffer> = {
   },
   "sup-huxwrx-flow556k": {
     "msrp": null,
-    "image": "/parts/sup-huxwrx-flow556k.webp",
     "retailerUrls": [
       {
         "retailer": "silencershop",
@@ -2376,7 +2336,6 @@ export const PART_OFFERS: Record<string, PartOffer> = {
   },
   "sup-surefire-rc2-556": {
     "msrp": null,
-    "image": "/parts/sup-surefire-rc2-556.webp",
     "retailerUrls": [
       {
         "retailer": "silencershop",
@@ -2409,7 +2368,6 @@ export const PART_OFFERS: Record<string, PartOffer> = {
   },
   "sup-yhm-turbo-t3": {
     "msrp": null,
-    "image": "/parts/sup-yhm-turbo-t3.webp",
     "retailerUrls": [
       {
         "retailer": "silencershop",
@@ -2474,7 +2432,6 @@ export const PART_OFFERS: Record<string, PartOffer> = {
   },
   "trg-geissele-ssa-e": {
     "msrp": null,
-    "image": "/parts/trg-geissele-ssa-e.webp",
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
@@ -2491,7 +2448,6 @@ export const PART_OFFERS: Record<string, PartOffer> = {
   },
   "trg-larue-mbt2s": {
     "msrp": null,
-    "image": "/parts/trg-larue-mbt2s.webp",
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
@@ -2540,7 +2496,6 @@ export const PART_OFFERS: Record<string, PartOffer> = {
   },
   "upr-aero-std-asm": {
     "msrp": null,
-    "image": "/parts/upr-aero-std-asm.webp",
     "retailerUrls": [
       {
         "retailer": "ar15discounts",
@@ -2557,7 +2512,6 @@ export const PART_OFFERS: Record<string, PartOffer> = {
   },
   "upr-bcm-bcm4-str": {
     "msrp": null,
-    "image": "/parts/upr-bcm-bcm4-str.jpg",
     "retailerUrls": [
       {
         "retailer": "bravocompanyusa",
@@ -2831,7 +2785,6 @@ export const PART_OFFERS: Record<string, PartOffer> = {
   },
   "lgt-arisaka-600": {
     "msrp": null,
-    "image": "/parts/lgt-arisaka-600.jpg",
     "retailerUrls": [
       {
         "retailer": "arisakadefense",
@@ -2928,7 +2881,6 @@ export const PART_OFFERS: Record<string, PartOffer> = {
   },
   "lgt-streamlight-hlx": {
     "msrp": null,
-    "image": "/parts/lgt-streamlight-hlx.webp",
     "retailerUrls": [
       {
         "retailer": "Primary Arms",
@@ -3745,7 +3697,6 @@ export const PART_OFFERS: Record<string, PartOffer> = {
   },
   "oem-bravo-company-bcm-pnt-trigger": {
     "msrp": null,
-    "image": "/parts/oem-bravo-company-bcm-pnt-trigger.jpg",
     "retailerUrls": [
       {
         "retailer": "bravocompanyusa",
@@ -3842,7 +3793,6 @@ export const PART_OFFERS: Record<string, PartOffer> = {
   },
   "ruger-ar556-upper": {
     "msrp": null,
-    "image": "/parts/ruger-ar556-upper.png",
     "retailerUrls": [
       {
         "retailer": "ruger",
@@ -3859,7 +3809,6 @@ export const PART_OFFERS: Record<string, PartOffer> = {
   },
   "ruger-ar556-barrel": {
     "msrp": null,
-    "image": "/parts/ruger-ar556-barrel.png",
     "retailerUrls": [
       {
         "retailer": "ruger",
@@ -3876,7 +3825,6 @@ export const PART_OFFERS: Record<string, PartOffer> = {
   },
   "ruger-ar556-lower": {
     "msrp": null,
-    "image": "/parts/ruger-ar556-lower.png",
     "retailerUrls": [
       {
         "retailer": "ruger",
@@ -3893,7 +3841,6 @@ export const PART_OFFERS: Record<string, PartOffer> = {
   },
   "ruger-ar556-rail": {
     "msrp": null,
-    "image": "/parts/ruger-ar556-rail.png",
     "retailerUrls": [
       {
         "retailer": "ruger",
@@ -3910,7 +3857,6 @@ export const PART_OFFERS: Record<string, PartOffer> = {
   },
   "oem-ruger-ruger-single-stage-trigger": {
     "msrp": null,
-    "image": "/parts/oem-ruger-ruger-single-stage-trigger.png",
     "retailerUrls": [
       {
         "retailer": "ruger",
@@ -3927,7 +3873,6 @@ export const PART_OFFERS: Record<string, PartOffer> = {
   },
   "oem-ruger-ruger-a2-grip": {
     "msrp": null,
-    "image": "/parts/oem-ruger-ruger-a2-grip.png",
     "retailerUrls": [
       {
         "retailer": "ruger",
@@ -3960,7 +3905,6 @@ export const PART_OFFERS: Record<string, PartOffer> = {
   },
   "oem-ruger-ruger-6-position-stock": {
     "msrp": null,
-    "image": "/parts/oem-ruger-ruger-6-position-stock.png",
     "retailerUrls": [
       {
         "retailer": "ruger",
@@ -3977,7 +3921,6 @@ export const PART_OFFERS: Record<string, PartOffer> = {
   },
   "ruger-ar556-mpr-upper": {
     "msrp": null,
-    "image": "/parts/ruger-ar556-mpr-upper.png",
     "retailerUrls": [
       {
         "retailer": "ruger",
@@ -3994,7 +3937,6 @@ export const PART_OFFERS: Record<string, PartOffer> = {
   },
   "ruger-ar556-sights": {
     "msrp": null,
-    "image": "/parts/ruger-ar556-sights.png",
     "retailerUrls": [
       {
         "retailer": "ruger",
@@ -4011,7 +3953,6 @@ export const PART_OFFERS: Record<string, PartOffer> = {
   },
   "ruger-ar556-mpr-barrel": {
     "msrp": null,
-    "image": "/parts/ruger-ar556-mpr-barrel.png",
     "retailerUrls": [
       {
         "retailer": "ruger",
@@ -4028,7 +3969,6 @@ export const PART_OFFERS: Record<string, PartOffer> = {
   },
   "ruger-ar556-mpr-rail": {
     "msrp": null,
-    "image": "/parts/ruger-ar556-mpr-rail.png",
     "retailerUrls": [
       {
         "retailer": "ruger",
@@ -4045,7 +3985,6 @@ export const PART_OFFERS: Record<string, PartOffer> = {
   },
   "ruger-ar556-mpr-lower": {
     "msrp": null,
-    "image": "/parts/ruger-ar556-mpr-lower.png",
     "retailerUrls": [
       {
         "retailer": "ruger",
@@ -4062,7 +4001,6 @@ export const PART_OFFERS: Record<string, PartOffer> = {
   },
   "oem-ruger-magpul-moe-sl-grip": {
     "msrp": null,
-    "image": "/parts/oem-ruger-magpul-moe-sl-grip.png",
     "retailerUrls": [
       {
         "retailer": "ruger",
@@ -4079,7 +4017,6 @@ export const PART_OFFERS: Record<string, PartOffer> = {
   },
   "oem-ruger-ruger-elite-452-2-stage-trigger": {
     "msrp": null,
-    "image": "/parts/oem-ruger-ruger-elite-452-2-stage-trigger.png",
     "retailerUrls": [
       {
         "retailer": "ruger",
@@ -4096,7 +4033,6 @@ export const PART_OFFERS: Record<string, PartOffer> = {
   },
   "oem-ruger-magpul-moe-sl-stock": {
     "msrp": null,
-    "image": "/parts/oem-ruger-magpul-moe-sl-stock.png",
     "retailerUrls": [
       {
         "retailer": "ruger",
@@ -4113,7 +4049,6 @@ export const PART_OFFERS: Record<string, PartOffer> = {
   },
   "oem-ruger-ruger-radial-port-muzzle-brake": {
     "msrp": null,
-    "image": "/parts/oem-ruger-ruger-radial-port-muzzle-brake.png",
     "retailerUrls": [
       {
         "retailer": "ruger",
@@ -4658,7 +4593,6 @@ export const PART_OFFERS: Record<string, PartOffer> = {
   },
   "colt-cr6920-rail": {
     "msrp": null,
-    "image": "/parts/colt-cr6920-rail.webp",
     "retailerUrls": [
       {
         "retailer": "colt",
@@ -4675,7 +4609,6 @@ export const PART_OFFERS: Record<string, PartOffer> = {
   },
   "colt-cr6920-barrel": {
     "msrp": null,
-    "image": "/parts/colt-cr6920-barrel.webp",
     "retailerUrls": [
       {
         "retailer": "colt",
@@ -4692,7 +4625,6 @@ export const PART_OFFERS: Record<string, PartOffer> = {
   },
   "colt-cr6920-lower": {
     "msrp": null,
-    "image": "/parts/colt-cr6920-lower.webp",
     "retailerUrls": [
       {
         "retailer": "colt",
@@ -4709,7 +4641,6 @@ export const PART_OFFERS: Record<string, PartOffer> = {
   },
   "colt-cr6920-upper": {
     "msrp": null,
-    "image": "/parts/colt-cr6920-upper.webp",
     "retailerUrls": [
       {
         "retailer": "colt",
@@ -4726,7 +4657,6 @@ export const PART_OFFERS: Record<string, PartOffer> = {
   },
   "oem-colt-colt-single-stage-trigger": {
     "msrp": null,
-    "image": "/parts/oem-colt-colt-single-stage-trigger.webp",
     "retailerUrls": [
       {
         "retailer": "colt",
@@ -4743,7 +4673,6 @@ export const PART_OFFERS: Record<string, PartOffer> = {
   },
   "oem-colt-colt-a2-grip": {
     "msrp": null,
-    "image": "/parts/oem-colt-colt-a2-grip.webp",
     "retailerUrls": [
       {
         "retailer": "colt",
@@ -4760,7 +4689,6 @@ export const PART_OFFERS: Record<string, PartOffer> = {
   },
   "oem-colt-colt-6-position-stock": {
     "msrp": null,
-    "image": "/parts/oem-colt-colt-6-position-stock.webp",
     "retailerUrls": [
       {
         "retailer": "colt",
@@ -4777,7 +4705,6 @@ export const PART_OFFERS: Record<string, PartOffer> = {
   },
   "iwi-zion-15-lower": {
     "msrp": null,
-    "image": "/parts/iwi-zion-15-lower.jpg",
     "retailerUrls": [
       {
         "retailer": "iwi",
@@ -4794,7 +4721,6 @@ export const PART_OFFERS: Record<string, PartOffer> = {
   },
   "iwi-zion-15-upper": {
     "msrp": null,
-    "image": "/parts/iwi-zion-15-upper.jpg",
     "retailerUrls": [
       {
         "retailer": "iwi",
@@ -4811,7 +4737,6 @@ export const PART_OFFERS: Record<string, PartOffer> = {
   },
   "iwi-zion-15-barrel": {
     "msrp": null,
-    "image": "/parts/iwi-zion-15-barrel.jpg",
     "retailerUrls": [
       {
         "retailer": "iwi",
@@ -4828,7 +4753,6 @@ export const PART_OFFERS: Record<string, PartOffer> = {
   },
   "iwi-zion-15-rail": {
     "msrp": null,
-    "image": "/parts/iwi-zion-15-rail.jpg",
     "retailerUrls": [
       {
         "retailer": "iwi",
@@ -4845,7 +4769,6 @@ export const PART_OFFERS: Record<string, PartOffer> = {
   },
   "oem-iwi-b5-p-grip": {
     "msrp": null,
-    "image": "/parts/oem-iwi-b5-p-grip.jpg",
     "retailerUrls": [
       {
         "retailer": "iwi",
@@ -4862,7 +4785,6 @@ export const PART_OFFERS: Record<string, PartOffer> = {
   },
   "oem-iwi-iwi-single-stage-trigger": {
     "msrp": null,
-    "image": "/parts/oem-iwi-iwi-single-stage-trigger.jpg",
     "retailerUrls": [
       {
         "retailer": "iwi",
@@ -4927,7 +4849,6 @@ export const PART_OFFERS: Record<string, PartOffer> = {
   },
   "oem-iwi-b5-bravo-stock": {
     "msrp": null,
-    "image": "/parts/oem-iwi-b5-bravo-stock.jpg",
     "retailerUrls": [
       {
         "retailer": "iwi",
@@ -5184,7 +5105,6 @@ export const PART_OFFERS: Record<string, PartOffer> = {
   },
   "fn-15-srp-g2-upper": {
     "msrp": null,
-    "image": "/parts/fn-15-srp-g2-upper.png",
     "retailerUrls": [
       {
         "retailer": "fnamerica",
@@ -5201,7 +5121,6 @@ export const PART_OFFERS: Record<string, PartOffer> = {
   },
   "fn-15-srp-g2-lower": {
     "msrp": null,
-    "image": "/parts/fn-15-srp-g2-lower.png",
     "retailerUrls": [
       {
         "retailer": "fnamerica",
@@ -5218,7 +5137,6 @@ export const PART_OFFERS: Record<string, PartOffer> = {
   },
   "fn-15-srp-g2-barrel": {
     "msrp": null,
-    "image": "/parts/fn-15-srp-g2-barrel.png",
     "retailerUrls": [
       {
         "retailer": "fnamerica",
@@ -5235,7 +5153,6 @@ export const PART_OFFERS: Record<string, PartOffer> = {
   },
   "fn-15-srp-g2-rail": {
     "msrp": null,
-    "image": "/parts/fn-15-srp-g2-rail.png",
     "retailerUrls": [
       {
         "retailer": "fnamerica",
@@ -5252,7 +5169,6 @@ export const PART_OFFERS: Record<string, PartOffer> = {
   },
   "oem-fn-america-fn-single-stage-trigger": {
     "msrp": null,
-    "image": "/parts/oem-fn-america-fn-single-stage-trigger.png",
     "retailerUrls": [
       {
         "retailer": "fnamerica",
@@ -5269,7 +5185,6 @@ export const PART_OFFERS: Record<string, PartOffer> = {
   },
   "oem-fn-america-fn-collapsible-stock": {
     "msrp": null,
-    "image": "/parts/oem-fn-america-fn-collapsible-stock.png",
     "retailerUrls": [
       {
         "retailer": "fnamerica",
@@ -5286,7 +5201,6 @@ export const PART_OFFERS: Record<string, PartOffer> = {
   },
   "oem-fn-america-fn-pistol-grip": {
     "msrp": null,
-    "image": "/parts/oem-fn-america-fn-pistol-grip.png",
     "retailerUrls": [
       {
         "retailer": "fnamerica",
