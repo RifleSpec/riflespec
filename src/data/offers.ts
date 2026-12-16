@@ -60,7 +60,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     image: "/parts/brl-ba-16-mid.jpg",
-    photoVerified: true,
+    photoVerified: false,
   },
   "brl-bcm-145-elw": {
     "msrp": null,
