@@ -1,4 +1,4 @@
-import { CAT } from "../categories"
+﻿import { CAT } from "../categories"
 import { applyPartOffer } from "./offers"
 import type { Part } from "../types"
 import { FACTORY_PARTS } from "./factoryParts"
@@ -256,12 +256,12 @@ export const RETAILER_URLS: Record<string, string> = {
   "lpk-cmmg-nofcg": "https://www.primaryarms.com/search?keywords=cmmg%20ar15%20lower%20parts%20kit%20no%20grip%20fcg",
   "slg-sportridge-qd": "https://www.sportridge.com/product-page/1-2-point-rifle-sling-qd",
   "trg-larue-mbt2s": "https://www.primaryarms.com/search?keywords=larue%20tactical%20mbt%202s%20ar%2015%20trigger%20straight%20bow",
-  "upr-bcm-mk2-asm": "https://palmettostatearmory.com/bcm-mk-2-laser-engraved-ar-15-upper-receiver-black-bcm-4-ur-mk2-upper-assby-flatt.html",
+  "upr-bcm-mk2-asm": "https://palmettostatearmory.com/catalogsearch/result/?q=bcm%20mk%202%20laser%20engraved%20upper",
   "upr-bcm-bcm4-str": "https://bravocompanyusa.com/bcm-m4-upper-receiver-assembly-w-laser-t-markings/",
 }
 
 function searchUrl(query: string): string {
-  return `https://www.primaryarms.com/search?q=${encodeURIComponent(query)}`
+  return `https://www.primaryarms.com/search?keywords=${encodeURIComponent(query)}`
 }
 
 function listedPart(

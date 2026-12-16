@@ -308,12 +308,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "PSA",
-        "url": "https://palmettostatearmory.com/toolcraft-logo-d-carpenter-158-nitride-full-auto-bolt-carrier-group.html"
+        "url": "https://palmettostatearmory.com/catalogsearch/result/?q=toolcraft%20logo%20d%20carpenter%20158%20nitride"
       }
     ],
     "price": null,
     "bestRetailer": "PSA",
-    "buyUrl": "https://palmettostatearmory.com/toolcraft-logo-d-carpenter-158-nitride-full-auto-bolt-carrier-group.html",
+    "buyUrl": "https://palmettostatearmory.com/catalogsearch/result/?q=toolcraft%20logo%20d%20carpenter%20158%20nitride",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -388,12 +388,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "MidwayUSA",
-        "url": "https://www.midwayusa.com/product/102597809"
+        "url": "https://www.midwayusa.com/s?userSearchQuery=102597809"
       }
     ],
     "price": null,
     "bestRetailer": "MidwayUSA",
-    "buyUrl": "https://www.midwayusa.com/product/102597809",
+    "buyUrl": "https://www.midwayusa.com/s?userSearchQuery=102597809",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -1300,12 +1300,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "PSA",
-        "url": "https://palmettostatearmory.com/psa-ar15-complete-moe-ept-stealth-lower-black.html"
+        "url": "https://palmettostatearmory.com/catalogsearch/result/?q=psa%20ar15%20complete%20moe%20ept%20stealth"
       }
     ],
     "price": null,
     "bestRetailer": "PSA",
-    "buyUrl": "https://palmettostatearmory.com/psa-ar15-complete-moe-ept-stealth-lower-black.html",
+    "buyUrl": "https://palmettostatearmory.com/catalogsearch/result/?q=psa%20ar15%20complete%20moe%20ept%20stealth",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -1316,12 +1316,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "PSA",
-        "url": "https://palmettostatearmory.com/psa-stealth-lower.html"
+        "url": "https://palmettostatearmory.com/catalogsearch/result/?q=psa%20stealth%20lower"
       }
     ],
     "price": null,
     "bestRetailer": "PSA",
-    "buyUrl": "https://palmettostatearmory.com/psa-stealth-lower.html",
+    "buyUrl": "https://palmettostatearmory.com/catalogsearch/result/?q=psa%20stealth%20lower",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -1508,12 +1508,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Brownells",
-        "url": "https://www.brownells.com/gun-parts/rifle-parts/rifle-muzzle-devices/ar-15-socom-3-prong-flash-hider-2235.56/"
+        "url": "https://www.brownells.com/search/?search=socom%203%20prong%20flash%20hider%202235.56"
       }
     ],
     "price": null,
     "bestRetailer": "Brownells",
-    "buyUrl": "https://www.brownells.com/gun-parts/rifle-parts/rifle-muzzle-devices/ar-15-socom-3-prong-flash-hider-2235.56/",
+    "buyUrl": "https://www.brownells.com/search/?search=socom%203%20prong%20flash%20hider%202235.56",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -1988,12 +1988,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Brownells",
-        "url": "https://www.brownells.com/gun-parts/rifle-parts/rifle-stocks-parts/ar-15-bravo-stock-collapsible-mil-spec/"
+        "url": "https://www.brownells.com/search/?search=bravo%20stock%20collapsible%20mil%20spec"
       }
     ],
     "price": null,
     "bestRetailer": "Brownells",
-    "buyUrl": "https://www.brownells.com/gun-parts/rifle-parts/rifle-stocks-parts/ar-15-bravo-stock-collapsible-mil-spec/",
+    "buyUrl": "https://www.brownells.com/search/?search=bravo%20stock%20collapsible%20mil%20spec",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -2404,12 +2404,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Brownells",
-        "url": "https://www.brownells.com/gun-parts/rifle-parts/rifle-receivers-parts/ar-15-m4e1-threaded-assembled-upper-receiver/"
+        "url": "https://www.brownells.com/search/?search=m4e1%20threaded%20assembled%20upper%20receiver"
       }
     ],
     "price": null,
     "bestRetailer": "Brownells",
-    "buyUrl": "https://www.brownells.com/gun-parts/rifle-parts/rifle-receivers-parts/ar-15-m4e1-threaded-assembled-upper-receiver/",
+    "buyUrl": "https://www.brownells.com/search/?search=m4e1%20threaded%20assembled%20upper%20receiver",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -2420,12 +2420,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "PSA",
-        "url": "https://palmettostatearmory.com/bcm-mk-2-laser-engraved-ar-15-upper-receiver-black-bcm-4-ur-mk2-upper-assby-flatt.html"
+        "url": "https://palmettostatearmory.com/catalogsearch/result/?q=bcm%20mk%202%20laser%20engraved%20upper"
       }
     ],
     "price": null,
     "bestRetailer": "PSA",
-    "buyUrl": "https://palmettostatearmory.com/bcm-mk-2-laser-engraved-ar-15-upper-receiver-black-bcm-4-ur-mk2-upper-assby-flatt.html",
+    "buyUrl": "https://palmettostatearmory.com/catalogsearch/result/?q=bcm%20mk%202%20laser%20engraved%20upper",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -2468,12 +2468,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "PSA",
-        "url": "https://palmettostatearmory.com/psa-ar15-stripped-upper-receiver.html"
+        "url": "https://palmettostatearmory.com/catalogsearch/result/?q=psa%20ar15%20stripped%20upper%20receiver"
       }
     ],
     "price": null,
     "bestRetailer": "PSA",
-    "buyUrl": "https://palmettostatearmory.com/psa-ar15-stripped-upper-receiver.html",
+    "buyUrl": "https://palmettostatearmory.com/catalogsearch/result/?q=psa%20ar15%20stripped%20upper%20receiver",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -2773,12 +2773,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "PSA",
-        "url": "https://palmettostatearmory.com/psa-a2-front-sight-post-gas-block.html"
+        "url": "https://palmettostatearmory.com/catalogsearch/result/?q=psa%20a2%20front%20sight%20post%20gas"
       }
     ],
     "price": null,
     "bestRetailer": "PSA",
-    "buyUrl": "https://palmettostatearmory.com/psa-a2-front-sight-post-gas-block.html",
+    "buyUrl": "https://palmettostatearmory.com/catalogsearch/result/?q=psa%20a2%20front%20sight%20post%20gas",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -2805,12 +2805,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Brownells",
-        "url": "https://www.brownells.com/gun-parts/rifle-parts/rifle-gas-tubes-parts/ar-15-m16-gas-tube/"
+        "url": "https://www.brownells.com/search/?search=m16%20gas%20tube"
       }
     ],
     "price": null,
     "bestRetailer": "Brownells",
-    "buyUrl": "https://www.brownells.com/gun-parts/rifle-parts/rifle-gas-tubes-parts/ar-15-m16-gas-tube/",
+    "buyUrl": "https://www.brownells.com/search/?search=m16%20gas%20tube",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -2837,12 +2837,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Brownells",
-        "url": "https://www.brownells.com/gun-parts/rifle-parts/rifle-gas-tubes-parts/ar-15-m16-gas-tube/"
+        "url": "https://www.brownells.com/search/?search=m16%20gas%20tube"
       }
     ],
     "price": null,
     "bestRetailer": "Brownells",
-    "buyUrl": "https://www.brownells.com/gun-parts/rifle-parts/rifle-gas-tubes-parts/ar-15-m16-gas-tube/",
+    "buyUrl": "https://www.brownells.com/search/?search=m16%20gas%20tube",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -2853,12 +2853,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "PSA",
-        "url": "https://palmettostatearmory.com/psa-a2-birdcage-flash-hider-1-2-28.html"
+        "url": "https://palmettostatearmory.com/catalogsearch/result/?q=psa%20a2%20birdcage%20flash%20hider%201"
       }
     ],
     "price": null,
     "bestRetailer": "PSA",
-    "buyUrl": "https://palmettostatearmory.com/psa-a2-birdcage-flash-hider-1-2-28.html",
+    "buyUrl": "https://palmettostatearmory.com/catalogsearch/result/?q=psa%20a2%20birdcage%20flash%20hider%201",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -2917,12 +2917,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Brownells",
-        "url": "https://www.brownells.com/gun-parts/rifle-parts/rifle-receiver-extensions/ar-15-m16-carbine-receiver-extension/"
+        "url": "https://www.brownells.com/search/?search=m16%20carbine%20receiver%20extension"
       }
     ],
     "price": null,
     "bestRetailer": "Brownells",
-    "buyUrl": "https://www.brownells.com/gun-parts/rifle-parts/rifle-receiver-extensions/ar-15-m16-carbine-receiver-extension/",
+    "buyUrl": "https://www.brownells.com/search/?search=m16%20carbine%20receiver%20extension",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -2997,12 +2997,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "Brownells",
-        "url": "https://www.brownells.com/gun-parts/rifle-parts/rifle-recoil-springs-buffers/ar-15-h2-buffer/"
+        "url": "https://www.brownells.com/search/?search=h2%20buffer"
       }
     ],
     "price": null,
     "bestRetailer": "Brownells",
-    "buyUrl": "https://www.brownells.com/gun-parts/rifle-parts/rifle-recoil-springs-buffers/ar-15-h2-buffer/",
+    "buyUrl": "https://www.brownells.com/search/?search=h2%20buffer",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -4213,12 +4213,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "PSA",
-        "url": "https://palmettostatearmory.com/psa-pa-15-16-nitride-m4-carbine-5-56-nato-classic-rifle.html"
+        "url": "https://palmettostatearmory.com/catalogsearch/result/?q=psa%20pa%2016%20nitride%20m4%20carbine"
       }
     ],
     "price": null,
     "bestRetailer": "PSA",
-    "buyUrl": "https://palmettostatearmory.com/psa-pa-15-16-nitride-m4-carbine-5-56-nato-classic-rifle.html",
+    "buyUrl": "https://palmettostatearmory.com/catalogsearch/result/?q=psa%20pa%2016%20nitride%20m4%20carbine",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -4229,12 +4229,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "PSA",
-        "url": "https://palmettostatearmory.com/psa-pa-15-16-nitride-m4-carbine-5-56-nato-classic-rifle.html"
+        "url": "https://palmettostatearmory.com/catalogsearch/result/?q=psa%20pa%2016%20nitride%20m4%20carbine"
       }
     ],
     "price": null,
     "bestRetailer": "PSA",
-    "buyUrl": "https://palmettostatearmory.com/psa-pa-15-16-nitride-m4-carbine-5-56-nato-classic-rifle.html",
+    "buyUrl": "https://palmettostatearmory.com/catalogsearch/result/?q=psa%20pa%2016%20nitride%20m4%20carbine",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -4245,12 +4245,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "PSA",
-        "url": "https://palmettostatearmory.com/psa-pa-15-16-nitride-m4-carbine-5-56-nato-classic-rifle.html"
+        "url": "https://palmettostatearmory.com/catalogsearch/result/?q=psa%20pa%2016%20nitride%20m4%20carbine"
       }
     ],
     "price": null,
     "bestRetailer": "PSA",
-    "buyUrl": "https://palmettostatearmory.com/psa-pa-15-16-nitride-m4-carbine-5-56-nato-classic-rifle.html",
+    "buyUrl": "https://palmettostatearmory.com/catalogsearch/result/?q=psa%20pa%2016%20nitride%20m4%20carbine",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -4261,12 +4261,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "PSA",
-        "url": "https://palmettostatearmory.com/psa-pa-15-16-nitride-m4-carbine-5-56-nato-classic-rifle.html"
+        "url": "https://palmettostatearmory.com/catalogsearch/result/?q=psa%20pa%2016%20nitride%20m4%20carbine"
       }
     ],
     "price": null,
     "bestRetailer": "PSA",
-    "buyUrl": "https://palmettostatearmory.com/psa-pa-15-16-nitride-m4-carbine-5-56-nato-classic-rifle.html",
+    "buyUrl": "https://palmettostatearmory.com/catalogsearch/result/?q=psa%20pa%2016%20nitride%20m4%20carbine",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -4277,12 +4277,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "PSA",
-        "url": "https://palmettostatearmory.com/psa-pa-15-16-nitride-m4-carbine-5-56-nato-classic-rifle.html"
+        "url": "https://palmettostatearmory.com/catalogsearch/result/?q=psa%20pa%2016%20nitride%20m4%20carbine"
       }
     ],
     "price": null,
     "bestRetailer": "PSA",
-    "buyUrl": "https://palmettostatearmory.com/psa-pa-15-16-nitride-m4-carbine-5-56-nato-classic-rifle.html",
+    "buyUrl": "https://palmettostatearmory.com/catalogsearch/result/?q=psa%20pa%2016%20nitride%20m4%20carbine",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -4293,12 +4293,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "PSA",
-        "url": "https://palmettostatearmory.com/psa-pa-15-16-nitride-m4-carbine-5-56-nato-classic-rifle.html"
+        "url": "https://palmettostatearmory.com/catalogsearch/result/?q=psa%20pa%2016%20nitride%20m4%20carbine"
       }
     ],
     "price": null,
     "bestRetailer": "PSA",
-    "buyUrl": "https://palmettostatearmory.com/psa-pa-15-16-nitride-m4-carbine-5-56-nato-classic-rifle.html",
+    "buyUrl": "https://palmettostatearmory.com/catalogsearch/result/?q=psa%20pa%2016%20nitride%20m4%20carbine",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -4309,12 +4309,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "PSA",
-        "url": "https://palmettostatearmory.com/psa-pa-15-16-nitride-m4-carbine-5-56-nato-classic-rifle.html"
+        "url": "https://palmettostatearmory.com/catalogsearch/result/?q=psa%20pa%2016%20nitride%20m4%20carbine"
       }
     ],
     "price": null,
     "bestRetailer": "PSA",
-    "buyUrl": "https://palmettostatearmory.com/psa-pa-15-16-nitride-m4-carbine-5-56-nato-classic-rifle.html",
+    "buyUrl": "https://palmettostatearmory.com/catalogsearch/result/?q=psa%20pa%2016%20nitride%20m4%20carbine",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -4357,12 +4357,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "PSA",
-        "url": "https://palmettostatearmory.com/psa-pa-15-16-mid-length-5-56-nato-1-7-nitride-moe-ept-rifle.html"
+        "url": "https://palmettostatearmory.com/catalogsearch/result/?q=psa%20pa%2016%20mid%20length%205"
       }
     ],
     "price": null,
     "bestRetailer": "PSA",
-    "buyUrl": "https://palmettostatearmory.com/psa-pa-15-16-mid-length-5-56-nato-1-7-nitride-moe-ept-rifle.html",
+    "buyUrl": "https://palmettostatearmory.com/catalogsearch/result/?q=psa%20pa%2016%20mid%20length%205",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -4373,12 +4373,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "PSA",
-        "url": "https://palmettostatearmory.com/psa-pa-15-16-mid-length-5-56-nato-1-7-nitride-moe-ept-rifle.html"
+        "url": "https://palmettostatearmory.com/catalogsearch/result/?q=psa%20pa%2016%20mid%20length%205"
       }
     ],
     "price": null,
     "bestRetailer": "PSA",
-    "buyUrl": "https://palmettostatearmory.com/psa-pa-15-16-mid-length-5-56-nato-1-7-nitride-moe-ept-rifle.html",
+    "buyUrl": "https://palmettostatearmory.com/catalogsearch/result/?q=psa%20pa%2016%20mid%20length%205",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -4389,12 +4389,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "PSA",
-        "url": "https://palmettostatearmory.com/psa-pa-15-16-mid-length-5-56-nato-1-7-nitride-moe-ept-rifle.html"
+        "url": "https://palmettostatearmory.com/catalogsearch/result/?q=psa%20pa%2016%20mid%20length%205"
       }
     ],
     "price": null,
     "bestRetailer": "PSA",
-    "buyUrl": "https://palmettostatearmory.com/psa-pa-15-16-mid-length-5-56-nato-1-7-nitride-moe-ept-rifle.html",
+    "buyUrl": "https://palmettostatearmory.com/catalogsearch/result/?q=psa%20pa%2016%20mid%20length%205",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -4405,12 +4405,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "PSA",
-        "url": "https://palmettostatearmory.com/psa-pa-15-16-mid-length-5-56-nato-1-7-nitride-moe-ept-rifle.html"
+        "url": "https://palmettostatearmory.com/catalogsearch/result/?q=psa%20pa%2016%20mid%20length%205"
       }
     ],
     "price": null,
     "bestRetailer": "PSA",
-    "buyUrl": "https://palmettostatearmory.com/psa-pa-15-16-mid-length-5-56-nato-1-7-nitride-moe-ept-rifle.html",
+    "buyUrl": "https://palmettostatearmory.com/catalogsearch/result/?q=psa%20pa%2016%20mid%20length%205",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -4421,12 +4421,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "PSA",
-        "url": "https://palmettostatearmory.com/psa-pa-15-16-mid-length-5-56-nato-1-7-nitride-moe-ept-rifle.html"
+        "url": "https://palmettostatearmory.com/catalogsearch/result/?q=psa%20pa%2016%20mid%20length%205"
       }
     ],
     "price": null,
     "bestRetailer": "PSA",
-    "buyUrl": "https://palmettostatearmory.com/psa-pa-15-16-mid-length-5-56-nato-1-7-nitride-moe-ept-rifle.html",
+    "buyUrl": "https://palmettostatearmory.com/catalogsearch/result/?q=psa%20pa%2016%20mid%20length%205",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -4437,12 +4437,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "PSA",
-        "url": "https://palmettostatearmory.com/psa-pa-15-16-mid-length-5-56-nato-1-7-nitride-moe-ept-rifle.html"
+        "url": "https://palmettostatearmory.com/catalogsearch/result/?q=psa%20pa%2016%20mid%20length%205"
       }
     ],
     "price": null,
     "bestRetailer": "PSA",
-    "buyUrl": "https://palmettostatearmory.com/psa-pa-15-16-mid-length-5-56-nato-1-7-nitride-moe-ept-rifle.html",
+    "buyUrl": "https://palmettostatearmory.com/catalogsearch/result/?q=psa%20pa%2016%20mid%20length%205",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
@@ -4453,12 +4453,12 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "retailerUrls": [
       {
         "retailer": "PSA",
-        "url": "https://palmettostatearmory.com/psa-pa-15-16-mid-length-5-56-nato-1-7-nitride-moe-ept-rifle.html"
+        "url": "https://palmettostatearmory.com/catalogsearch/result/?q=psa%20pa%2016%20mid%20length%205"
       }
     ],
     "price": null,
     "bestRetailer": "PSA",
-    "buyUrl": "https://palmettostatearmory.com/psa-pa-15-16-mid-length-5-56-nato-1-7-nitride-moe-ept-rifle.html",
+    "buyUrl": "https://palmettostatearmory.com/catalogsearch/result/?q=psa%20pa%2016%20mid%20length%205",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false

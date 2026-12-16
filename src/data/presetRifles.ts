@@ -243,7 +243,7 @@ export const PRESET_RIFLES: FactoryRifle[] = [
     buffer: "Carbine",
     fsb: true,
     barrelNote: "16 in CMV barrel, carbine gas, A2 front sight, 1/2x28",
-    buyUrl: "https://palmettostatearmory.com/psa-pa-15-16-nitride-m4-carbine-5-56-nato-classic-rifle.html",
+    buyUrl: "https://palmettostatearmory.com/catalogsearch/result/?q=psa%20pa%2016%20nitride%20m4%20carbine",
   },
   {
     id: "psa-pa15-mlok",
@@ -261,7 +261,7 @@ export const PRESET_RIFLES: FactoryRifle[] = [
     trigger: "PSA EPT Trigger",
     buffer: "Carbine",
     barrelNote: "16 in barrel, mid-length gas, 15 in M-LOK handguard, 1/2x28",
-    buyUrl: "https://palmettostatearmory.com/psa-pa-15-16-mid-length-5-56-nato-1-7-nitride-moe-ept-rifle.html",
+    buyUrl: "https://palmettostatearmory.com/catalogsearch/result/?q=psa%20pa%2016%20mid%20length%205",
   },
   {
     id: "sig-m400-tread",
