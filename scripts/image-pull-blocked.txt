@@ -1,0 +1,110 @@
+Blocked or not saved. Check these URLs manually.
+
+Plain HTTP fetch: Cloudflare 403 on every Brownells and PSA page.
+Chrome: Brownells product pages returned og:image and JSON-LD. PSA stayed on the Cloudflare challenge.
+
+blocked | cat-002 | Lower Receiver | Aero Precision M4E1 Stripped Lower Receiver - Anodized | https://palmettostatearmory.com/aero-precision-m4e1-stripped-lower-receiver-anodized1.html
+blocked | cat-003 | Lower Receiver | PSA AR-15 Complete Stealth Lower MOE EPT, Black | https://palmettostatearmory.com/psa-ar15-complete-moe-ept-stealth-lower-black.html
+blocked | cat-004 | Lower Receiver | PSA Stealth AR-15 Complete Lower Magpul MOE Edition (5165500387) | https://palmettostatearmory.com/psa-ar-15-complete-stealth-lower-magpul-moe-edition-black-no-magazine-5165500387.html
+blocked | cat-005 | Lower Receiver | PSA AR-15 Complete MOE EPT Stealth Lower, ODG | https://palmettostatearmory.com/psa-ar15-complete-moe-ept-stealth-lower-odg.html
+blocked | cat-010 | Upper Receiver | PSA 16" Mid-Length 5.56 NATO 1:7 Nitride 15" Lightweight M-LOK Upper w/ BCG & CH (5165448671) | https://palmettostatearmory.com/psa-16-mid-length-5-56-nato-1-7-nitride-15-lightweight-m-lok-upper-with-bcg-ch-5165448671.html
+blocked | cat-011 | Upper Receiver | PSA AR-15 Stripped Upper Receiver | https://palmettostatearmory.com/psa-ar-15-stripped-upper-receiver.html
+blocked | cat-012 | Upper Receiver | PSA Sabre AR-15 "M4A1" CHF CL 14.5" P&W Upper w/ Quad Rail & Vertical Grip | https://palmettostatearmory.com/psa-sabre-ar-15-m4a1-chf-cl-14-5-p-w-upper-w-quad-rail-vertical-grip.html
+blocked | cat-013 | Upper Receiver | PSA Guardsman-15 16" Mid-Length 1/7 CL Phosphate 15" M-LOK Upper w/ BCG & CH | https://palmettostatearmory.com/psa-guardsman-15-16-midlength-1-7-cl-phosphate-15-mlok-upper-with-bcg-ch.html
+blocked | cat-014 | Upper Receiver | PSA Sabre-15 Assembled Upper Receiver, FDE | https://palmettostatearmory.com/sabre-15-assembled-upper-receiver-fde.html
+blocked | cat-020 | Barrel | PSA AR-15 Barrel 16" 5.56 NATO 1:7 Mid-Length Nitride (77932227) | https://palmettostatearmory.com/psa-ar15-16-m4-5-56-nato-1-7-nitride-barrel-77932227.html
+blocked | cat-021 | Barrel | PSA AR-15 Barrel 5.56 NATO 16" M4 Carbine-Length Nitride | https://palmettostatearmory.com/ar15-16-m4-5-56-nato-1-7-nitride-barrel.html
+blocked | cat-022 | Barrel | PSA AR-15 Barrel 5.56 NATO 16" M4 Carbine-Length Nitride Assembly w/ FSB (7782393) | https://palmettostatearmory.com/psa-16-m4-5-56-nato-1-7-nitride-barrel-assembly.html
+blocked | cat-023 | Barrel | Faxon Firearms Duty Barrel 5.56x45mm 16" Black (15A58M16NGQ) | https://palmettostatearmory.com/faxon-firearms-duty-barrel-5-56x45mm-16-black-precision-engineered-for-optimal-shooting-performance-15a58m16ngq.html
+blocked | cat-024 | Barrel | Faxon Firearms Mid-Length Button Rifled Gunner Barrel 5.56x45mm 16" Black | https://palmettostatearmory.com/faxon-firearms-mid-length-button-rifled-gunner-barrel-5-56x45mm-16-black2.html
+blocked | cat-030 | Gas Block | PSA .750 Low Pro Gas Block | https://palmettostatearmory.com/psa-750-low-pro-gas-block.html
+blocked | cat-031 | Gas Block | Hodge Defense Low Profile Gas Block 4140 .750" w/ Screws & Pin | https://palmettostatearmory.com/hodge-defense-gas-block-4140-750-w-screws-pin-hdsi-gas-block-4140.html
+blocked | cat-032 | Gas Block | Ergo Grip Low Profile Adjustable Gas Block .750", Black (4822) | https://palmettostatearmory.com/ergo-grip-gas-block-low-profile-adjustable-750-barrel-black-4822.html
+blocked | cat-033 | Gas Block | Superlative Arms Clamp-On Adjustable Gas Block .750", Black | https://palmettostatearmory.com/superlative-arms-clamp-on-direct-impingement-adjustable-gas-block-0-75-x-1-black.html
+blocked | cat-034 | Gas Block | Superlative Arms Solid Set Screw Adjustable Gas Block .625", Gray | https://palmettostatearmory.com/superlative-arms-solid-set-screw-direct-impingement-adjustable-gas-block-0-625-x-1-gray.html
+blocked | cat-035 | Gas Block | Superlative Arms Solid Set Screw Adjustable Gas Block .936", Gray | https://palmettostatearmory.com/superlative-arms-solid-set-screw-direct-impingement-adjustable-gas-block-0-936-x-1-gray.html
+blocked | cat-038 | Gas Tube | Armaspec Mid-Length Gas Tube, Silver (ARM653-ML) | https://palmettostatearmory.com/armaspec-mid-length-gas-tube-silver-enhance-performance-with-reliable-gas-flow-arm653-ml.html
+blocked | cat-039 | Gas Tube | Faxon Firearms Rifle-Length Gas Tube, Bright Stainless | https://palmettostatearmory.com/faxon-firearms-rifle-length-gas-tube-bright-stainless.html
+blocked | cat-040 | Gas Tube | Brownells Mid-Length Gas Tube 11.75", Black | https://palmettostatearmory.com/brownells-mid-length-gas-tube-11-75-black.html
+blocked | cat-043 | Handguard / Rail | Aero Precision AR-15 Enhanced Gen 2 M-LOK 12" Handguard, Black (APRA100217C) | https://palmettostatearmory.com/aero-precision-enhanced-m-lok-12-ar-15-gen-ii-handguard-black-apra100217c.html
+blocked | cat-044 | Handguard / Rail | Luth-AR 15" Palm Handguard w/ M-LOK Free Float, Black (HG-V-15M) | https://palmettostatearmory.com/luth-ar-15-palm-handguard-w-mlok-free-float-black-aluminum-hg-v-15m.html
+blocked | cat-045 | Handguard / Rail | Sons of Liberty Gun Works EXO3 AR-15 15" M-LOK Handguard (EXO315) | https://palmettostatearmory.com/sons-of-liberty-gun-works-exo3-ar-15-15-m-lok-handguard-exo315.html
+blocked | cat-046 | Handguard / Rail | Aero Precision AR-15 Atlas S-One M-LOK Free-Float Handguard 12.7", Kodiak Brown | https://palmettostatearmory.com/aero-precision-ar-15-atlas-s-one-m-lok-free-float-handguard-12-70-kodiak-brown.html
+blocked | cat-047 | Handguard / Rail | Timber Creek Enforcer 15" M-LOK Handguard, OD Green (M-E15-HG-OD) | https://palmettostatearmory.com/timber-creek-enforcer-15-m-lok-handguard-od-green-m-e15-hg-od.html
+blocked | cat-053 | Muzzle Device | Wilson Combat Q-Comp Muzzle Brake 5/8-24, Black | https://palmettostatearmory.com/ar-15/parts/upper-parts/muzzle-accessories.html
+blocked | cat-054 | Muzzle Device | PSA .30cal A2 Flash Hider 5/8-24 (8844) | https://palmettostatearmory.com/psa-6-8-flash-hider.html
+blocked | cat-055 | Muzzle Device | PSA Custom AK-V Linear Comp 9mm Flash Can 1/2x28 | https://palmettostatearmory.com/psa-custom-ak-v-linear-comp-9mm-flash-can-1-2x28.html
+blocked | cat-062 | Bolt Carrier Group (BCG) | PSA AR-15 Bolt Carrier Group 5.56 Full-Auto Nitride MPI (516446953) | https://palmettostatearmory.com/psa-5-56-nitride-mpi-full-auto-bolt-carrier-group-516446953.html
+blocked | cat-063 | Bolt Carrier Group (BCG) | PSA 5.56 Phosphate MPI Full-Auto Bolt Carrier Group | https://palmettostatearmory.com/psa-5-56-phosphate-mpi-full-auto-bolt-carrier-group1.html
+blocked | cat-064 | Bolt Carrier Group (BCG) | Toolcraft 5.56 Phosphate MPI Full-Auto Bolt Carrier Group - No Logo | https://palmettostatearmory.com/psa-toolcraft-5-56-phosphate-mpi-full-auto-bolt-carrier-group-no-logo.html
+blocked | cat-065 | Bolt Carrier Group (BCG) | Toolcraft Logo'd Carpenter 158 Nitride Full-Auto Bolt Carrier Group | https://palmettostatearmory.com/toolcraft-logo-d-carpenter-158-nitride-full-auto-bolt-carrier-group.html
+blocked | cat-066 | Bolt Carrier Group (BCG) | Toolcraft Logo'd Carpenter 158 Nitride Full-Auto BCG & PSA Charging Handle | https://palmettostatearmory.com/toolcraft-logo-d-carpenter-158-nitride-full-auto-bcg-psa-ar-15-charging-handle-7075-t6-forged-mil-spec.html
+blocked | cat-070 | Charging Handle | Radian Raptor-LT Ambi Charging Handle 5.56, Grey (R0150) | https://palmettostatearmory.com/radian-raptor-lt-ambi-charging-handle-5-56-for-ar15-m16-grey-r0150.html
+blocked | cat-071 | Charging Handle | Radian Raptor-LT Ambi Charging Handle 5.56, Black (R0148) | https://palmettostatearmory.com/radian-raptor-lt-ambi-charging-handle-5-56-for-ar-15-m16-blk-r0148.html
+blocked | cat-072 | Charging Handle | Breek Arms Warhammer MOD2 Micro Ambi Charging Handle, Grey (BRK555-MGRAY) | https://palmettostatearmory.com/breek-arms-warhammer-mod2-micro-ambi-charging-handle-brk555-mgray.html
+blocked | cat-073 | Charging Handle | Breek Arms Warhammer MOD2 Micro Ambi Charging Handle, Ranger Green (BRK555-RGREEN) | https://palmettostatearmory.com/breek-arms-warhammer-mod2-micro-ambi-charging-handle-brk555-rgreen.html
+blocked | cat-074 | Charging Handle | PSA AR-15 Charging Handle 7075-T6 Forged Mil-Spec (24080) | https://palmettostatearmory.com/psa-ar15-m16-7075-t6-forged-mil-spec-charging-handle-24080.html
+blocked | cat-075 | Charging Handle | Aero Precision AR-15 Breach Charging Handle w/ Large Lever, Black | https://palmettostatearmory.com/aero-precision-ar-15-breach-charging-handle-w-large-lever-black.html
+blocked | cat-080 | Lower Parts Kit (LPK) | Sharps Bros. LPK, Lower Parts Kit, Black Oxide (No FCG) | https://palmettostatearmory.com/sharps-bros-lpk-lower-parts-kit-black-oxide-finish-does-not-include-fire-control-group.html
+blocked | cat-081 | Lower Parts Kit (LPK) | Aero Precision MOE Lower Parts Kit without FCG, Black | https://palmettostatearmory.com/aero-precision-moe-lower-parts-kit-without-fcg-black.html
+blocked | cat-082 | Lower Parts Kit (LPK) | Ergo Grip Enhanced Lower Parts Kit (No FCG), Black | https://palmettostatearmory.com/ergo-grip-enhanced-lower-parts-kit-fits-ar15-does-not-include-fire-control-group-black.html
+blocked | cat-083 | Lower Parts Kit (LPK) | Alex Pro Firearms Complete Lower Parts Kit, Black | https://palmettostatearmory.com/alex-pro-firearms-complete-lower-parts-kit-black.html
+blocked | cat-084 | Lower Parts Kit (LPK) | KE Arms AR-15 Lower Parts Kit w/ A2 Pistol Grip, Black | https://palmettostatearmory.com/ke-arms-ar-15-lower-parts-kit-with-a2-pistol-grip-black-1-50-01-543.html
+blocked | cat-085 | Lower Parts Kit (LPK) | PSA AR-15 Defender MOE Lower Build Kit | https://palmettostatearmory.com/psa-defender-moe-lower-build-kit-no-ambi-safety.html
+blocked | cat-087 | Trigger | CMC Triggers AR-15 Match Grade Two Stage Curved Trigger (2-3 lbs, 96502) | https://palmettostatearmory.com/cmc-triggers-ar-15-match-grade-two-stage-curved-trigger-2-3-lbs-96502.html
+blocked | cat-092 | Pistol Grip | ProMag Tactical Pistol Grip for AR-15/M-16, Black (PM155) | https://palmettostatearmory.com/promag-tactical-pistol-grip-for-ar-15-m-16-rifles-black-pm155.html
+blocked | cat-097 | Buffer Tube | PSA AR-15 Premium Mil-Spec 6-Position Buffer Tube 7075 | https://palmettostatearmory.com/psa-6-position-milspec-diameter-buffer-tube-7075.html
+blocked | cat-098 | Buffer Tube | Geissele Premium Mil-Spec AR-15 Buffer Tube, Black | https://palmettostatearmory.com/geissele-premium-mil-spec-buffer-tube-black.html
+blocked | cat-099 | Buffer Tube | Bravo Company MK2 Receiver Extension Buffer Tube, Black | https://palmettostatearmory.com/bravo-company-mk2-receiver-extension-fits-ar-buffer-tube-matte-finish-black.html
+blocked | cat-100 | Buffer Tube | Ruger AR Buffer Tube Kit (91006) | https://palmettostatearmory.com/ruger-ar-buffer-tube-kit-91006.html
+blocked | cat-101 | Buffer Tube | CMC 8-Position Extended Buffer Tube Assembly Kit, Black | https://palmettostatearmory.com/cmc-8-position-extended-buffer-tube-assembly-kit-black.html
+blocked | cat-107 | Buffer & Spring | Geissele Super 42 Braided Wire Buffer & Spring Combo (05-495) | https://palmettostatearmory.com/geissele-super-42-braided-wire-buffer-spring-combo-05-495.html
+blocked | cat-108 | Buffer & Spring | PSA AR-15 H Heavy Buffer (3.7 oz) | https://palmettostatearmory.com/palmetto-state-armory-h-heavy-buffer.html
+blocked | cat-114 | Stock / Brace | B5 Systems Bravo Mil-Spec Stock, Black (BRV-1082) | https://palmettostatearmory.com/b5-systems-sopmod-bravo-stock-black.html
+blocked | cat-115 | Stock / Brace | Magpul ACS Carbine Stock, Black (Mil-Spec, MAG370-BLK) | https://palmettostatearmory.com/magpul-acs-mil-spec-blk-mag370-blk.html
+blocked | cat-116 | Stock / Brace | Magpul MOE SL-S Carbine Stock, Grey (Mil-Spec, MAG653-GRY) | https://palmettostatearmory.com/magpul-moe-sl-s-carbine-stock-mil-spec-gry-mag653-gry.html
+blocked | cat-128 | Optic Mount | Aero Precision 1" Ultralight Standard Profile 1-Piece Scope Mount, Black (APRA210100) | https://palmettostatearmory.com/aero-precision-1-6061-t6-extruded-aluminum-ultralight-standard-profile-1-piece-scope-mount-anodized-black-apra210100.html
+blocked | cat-129 | Optic Mount | Trijicon Cantilever Mount 35mm Tube 1.70" (AC22076) | https://palmettostatearmory.com/trijicon-cantilever-mount-35mm-tube-1-70-reliable-picatinny-rail-scope-mount-ac22076.html
+blocked | cat-133 | Iron Sights | Magpul MBUS GEN 3 Folding Front & Rear Sight Set, Black | https://palmettostatearmory.com/magpul-mbus-gen-3-folding-front-rear-sight-set-black.html
+blocked | cat-139 | Suppressor | SilencerCo Velos LBP 556K Rifle Suppressor | https://palmettostatearmory.com/silencerco-velos-lbp-556k-rifle-suppressor.html
+blocked | cat-140 | Suppressor | Dead Air Sandman X 7.62 Silencer, FDE | https://palmettostatearmory.com/dead-air-sandman-x-7-62-silencer-fde.html
+blocked | cat-144 | Suppressor | HUXWRX Flow 556 Ti Suppressor with 1/2x28 Flash Hider, Black | https://palmettostatearmory.com/huxwrx-flow-556-ti-suppressor-with-1-2x28-flash-hider-black.html
+blocked | cat-145 | Suppressor | YHM Fat Cat 556mm Rifle Suppressor with sRx Mount and Endcap | https://palmettostatearmory.com/yhm-fat-cat-556mm-rifle-suppressor-with-srx-mount-and-endcap.html
+blocked | cat-146 | Suppressor Mount | Breek Arms Plan B Hub One, Black (BRK4401) | https://palmettostatearmory.com/breek-arms-plan-b-hub-one-black-brk4401.html
+blocked | cat-147 | Suppressor Mount | Breek Arms Plan B Echo Single Port Muzzle Brake 1/2x28, Black (BRK4430) | https://palmettostatearmory.com/breek-arms-plan-b-echo-single-port-muzzle-brake-1-2x28-black-brk4430.html
+blocked | cat-157 | Foregrip | Fortis Shift M-LOK Vertical Foregrip, Black Anodized (SHIFT-VG-ML) | https://palmettostatearmory.com/gun-parts/fortis-shift-m-lok-vertical-foregrip-black-anodized-shift-vg-ml.html
+blocked | cat-158 | Foregrip | Slate Black Industries SVG Vertical Grip, M-LOK, ODG | https://palmettostatearmory.com/slate-black-industries-svg-vertical-grip-mlok-odg.html
+blocked | cat-159 | Foregrip | Magpul AFG M-LOK Angled Foregrip, Coyote Brown (MAG598-MCB) | https://palmettostatearmory.com/magpul-afg-m-lok-angled-foregrip-coyote-brown-mpimag598mcb.html
+blocked | cat-160 | Foregrip | Magpul M-LOK AFG Angled Fore Grip, Gray (MAG598-GRY) | https://palmettostatearmory.com/magpul-m-lok-afg-angled-fore-grip-gray-mag598-gry.html
+blocked | cat-163 | Bipod | Harris M-LOK Attachment Bipod 9" - 13", Black | https://palmettostatearmory.com/harris-m-lok-attachment-bipod-9-13-black.html
+blocked | cat-164 | Bipod | Allen Helix Polymer Bipod Low M-LOK (5203) | https://palmettostatearmory.com/allen-helix-polymer-bipod-low-mlok-5203.html
+blocked | cat-165 | Bipod | Accu-Tac WB-5 Bipod, 5.5" to 10" H, Flat Black (WBB-0500) | https://palmettostatearmory.com/accu-tac-wb-5-bipod-5-5-to-10-h-flat-black-wbb-0500.html
+blocked | cat-166 | Bipod | Accu-Tac PC-5 Bipod, Black (PCB0500) | https://palmettostatearmory.com/accu-tac-pc-5-bipod-black-pcb0500.html
+blocked | cat-170 | Weapon Light | Streamlight ProTac Rail Mount HL-X 1000 Lumen Weapon Light, Black (88066) | https://palmettostatearmory.com/streamlight-pro-tac-rail-mount-hl-x-1000-lumen-weapon-mounted-light-black-88066.html
+blocked | cat-171 | Weapon Light | SureFire Scout Light Turbo w/ Mounting Hardware, Black (M640DFT-BK-PRO) | https://palmettostatearmory.com/surefire-turbo-scout-flashlight-turbo-w-mounting-hardware-black-m640dft-bk-pro.html
+blocked | cat-174 | Weapon Light | SureFire Scout Light Pro 1000 Lumen Picatinny Rail Weapon Light, Black (M640U-BK-PRO) | https://palmettostatearmory.com/surefire-scout-light-pro-1000-lumen-picatinny-rail-weapon-light-black-m640u-bk-pro.html
+blocked | cat-175 | Weapon Light | Streamlight ProTac Railmount 1 Long Gun Light (88058) | https://palmettostatearmory.com/streamlight-protac-railmount-1-long-gun-light-88058.html
+blocked | cat-176 | Magazine | Magpul PMAG 30 A4/M4 GEN 2 MOE 5.56x45 30rd Magazine (MAG571-BLK) | https://palmettostatearmory.com/magpul-pmag-30-5-56x45-magazine-mag571-blk.html
+blocked | cat-177 | Magazine | Lancer Systems L5AWM Gen 2 5/10rd 5.56x45mm/.223 Rem Magazine, Black | https://palmettostatearmory.com/lancer-systems-l5awm-gen-2-5-10rds-5-56x45mm-223-remington-black.html
+blocked | cat-178 | Magazine | Lancer Systems L5AWM 20rd .223 Rem/5.56 Magazine, Opaque FDE (999-000-2320-08) | https://palmettostatearmory.com/lancer-systems-l5awm-20-round-223-rem-5-56-magazine-opaque-flat-dark-earth-999-000-2320-08.html
+blocked | cat-180 | Magazine | Magpul Sig Sauer PMAG M3 5.56 30rd Window Magazine, Black | https://palmettostatearmory.com/sig-sauer-pmag-m3-5-56-30rd-window-magazine.html
+blocked | cat-184 | Rail Accessory | Magpul M-LOK Rail Cover, Type 2, Black (MAG603-BLK) | https://palmettostatearmory.com/magpul-m-lok-rail-cover-type-2-blk-mag603-blk.html
+blocked | cat-185 | Rail Accessory | Magpul M-LOK Hand Stop Kit, Black (MAG608-BLK) | https://palmettostatearmory.com/magpul-m-lok-hand-stop-kit-blk-mag608-blk.html
+blocked | cat-186 | Rail Accessory | Next Level Armament M-LOK Handstop (NLX655) | https://palmettostatearmory.com/next-level-armament-mlok-handstop-nlx655.html
+blocked | cat-187 | Rail Accessory | Weaver 2-Pack SCAR Locking Rail Panel 1.60", Flat Dark Earth | https://palmettostatearmory.com/weaver-2-pack-scar-locking-rail-panel-1-60-flat-dark-earth.html
+blocked | cat-189 | Sling | Magpul MS1 Padded Sling, Ranger Green (MAG545-RGR) | https://palmettostatearmory.com/magpul-ms1-padded-sling-ranger-green-mag545-rgr.html
+blocked | cat-190 | Sling | Magpul MS1 MS4 Sling Adapter, Coyote (MAG519-COY) | https://palmettostatearmory.com/magpul-ms1-ms4-adapter-coyote-brown-mag519-coy.html
+blocked | cat-191 | Sling | Viking Tactics Original Two-Point Sling 1", Black | https://palmettostatearmory.com/viking-tactics-original-two-point-sling-1-black.html
+blocked | cat-192 | Sling | Viking Tactics Original Sling, Black | https://palmettostatearmory.com/viking-tactics-original-sling-black.html
+blocked | cat-193 | Sling | Viking Tactics Wide Padded Sling, Multi-Cam | https://palmettostatearmory.com/viking-tactics-wide-padded-sling-multi-cam.html
+blocked | cat-196 | Sling Hardware | Bravo Company QD M-LOK Sling Mount, Black | https://palmettostatearmory.com/bcmgunfighter-mlok-rail-qd-sling-mount-mcmrsm.html
+blocked | cat-197 | Sling Hardware | Forward Controls Design M-LOK QD Sling Swivel Mount, Black | https://palmettostatearmory.com/forward-controls-design-m-lok-qd-sling-swivel-mount-black.html
+blocked | cat-198 | Sling Hardware | Samson M-LOK QD Sling Point, Black (ML-QD-KIT) | https://palmettostatearmory.com/samson-m-lok-qd-sling-point-black-ml-qd-kit.html
+blocked | cat-199 | Sling Hardware | Fortis QD Sling Mount, Black (QDSLINGMOUNT) | https://palmettostatearmory.com/fortis-qd-sling-mount-black-qdslingmount.html
+blocked | cat-200 | Sling Hardware | Fortis M-LOK QD Sling Mount, Black (QDALUMMLSWIVEL) | https://palmettostatearmory.com/fortis-qd-sling-mt-black-qdalummlswivel.html
+blocked | cat-201 | Sling Hardware | Magpul MS1 MS3-QD Sling Adapter, Coyote (MAG517-COY) | https://palmettostatearmory.com/magpul-ms1-ms3-qd-adapter-coyote.html
+blocked | cat-202 | Sling Hardware | Timber Creek AR Quick Disconnect End Plate, Black (QD-EP2) | https://palmettostatearmory.com/timber-creek-ar-quick-disconnect-end-plate-black-qd-ep2.html
+blocked | cat-203 | Sling Hardware | GG&G QD Sling Swivel w/ Heavy Duty Quick Detach, Black (GGG-1419) | https://palmettostatearmory.com/gg-g-qd-sling-swivel-w-heavy-duty-quick-detach-fits-ar-15-black-ggg-1419.html
+blocked | cat-206 | Cleaning | Breakthrough Clean Standard Issue Military Style AR-15/M16/M4 Cleaning Kit | https://palmettostatearmory.com/breakthrough-clean-standard-issue-military-style-ar-15-m16-m4-cleaning-kit-w-bb-all-in-one-clp-bt-gi-ar15.html
+blocked | cat-207 | Cleaning | Real Avid AR15 .223/5.56 Field Pack Maintenance Kit (AVAR15FPK) | https://palmettostatearmory.com/real-avid-ar15-223-5-56-field-pack-maintentance-kit-avar15fpk.html
+listing-page | cat-061 | Muzzle Device | Wilson Combat AR-15 A2 Birdcage Flash Hider 5.56 NATO | https://www.brownells.com/gun-parts/rifle-parts/rifle-muzzle-devices/?page=12

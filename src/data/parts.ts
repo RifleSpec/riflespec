@@ -267,8 +267,6 @@ export const CATALOG_PARTS: Part[] = [
       applySpecMetadata(
         applyRailMetadata({
           ...part,
-          image: null,
-          image_url: null,
           msrp: null,
         }),
       ),

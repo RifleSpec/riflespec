@@ -5,7 +5,6 @@ import { BuyDrawer } from "./components/BuyDrawer"
 import { PartDrawer } from "./components/PartDrawer"
 import { LandingPage } from "./components/LandingPage"
 import { GuideModal } from "./components/GuideModal"
-import { AboutPage } from "./components/AboutPage"
 import { isLegalPath, LegalModal, LegalPage, type LegalPath } from "./components/LegalPage"
 import { SiteFooter } from "./components/SiteFooter"
 import { SummaryBar } from "./components/SummaryBar"
@@ -80,6 +79,7 @@ export default function App() {
   const [showLanding, setShowLanding] = useState(() => entryToken() === "pending")
   const [guideOpen, setGuideOpen] = useState(false)
   const [legalOpen, setLegalOpen] = useState<LegalPath | null>(null)
+  const [aboutOpen, setAboutOpen] = useState(() => (window.location.pathname.replace(/\/+$/, "") || "/") === "/about")
   const entry = useRef<string>(entryToken())
 
   useEffect(() => {
@@ -97,6 +97,11 @@ export default function App() {
       }
       if (url.origin !== window.location.origin) return
       const next = url.pathname.replace(/\/+$/, "") || "/"
+      if (next === "/about") {
+        event.preventDefault()
+        setAboutOpen(true)
+        return
+      }
       if (!isLegalPath(next)) return
       event.preventDefault()
       setLegalOpen(next)
@@ -288,22 +293,13 @@ export default function App() {
     setToast("Build cleared")
   }
 
-  if (path === "/about") {
-    return (
-      <div className="min-h-screen">
-        <AboutPage />
-        <SiteFooter />
-        {legalOpen && <LegalModal path={legalOpen} onClose={() => setLegalOpen(null)} />}
-      </div>
-    )
-  }
-
   if (isLegalPath(path)) {
     return (
       <div className="min-h-screen">
         <LegalPage path={path} />
         <SiteFooter />
         {legalOpen && <LegalModal path={legalOpen} onClose={() => setLegalOpen(null)} />}
+        {aboutOpen && <LegalModal path="/about" onClose={() => setAboutOpen(false)} />}
       </div>
     )
   }
@@ -313,6 +309,7 @@ export default function App() {
       <>
         <LandingPage onCustom={startCustom} onSelectRifle={loadRifle} />
         {legalOpen && <LegalModal path={legalOpen} onClose={() => setLegalOpen(null)} />}
+        {aboutOpen && <LegalModal path="/about" onClose={() => setAboutOpen(false)} />}
       </>
     )
   }
@@ -392,6 +389,7 @@ export default function App() {
 
       <SiteFooter />
       {legalOpen && <LegalModal path={legalOpen} onClose={() => setLegalOpen(null)} />}
+      {aboutOpen && <LegalModal path="/about" onClose={() => setAboutOpen(false)} />}
 
       {active && parts && (
         <PartDrawer

@@ -36,6 +36,7 @@ type ImagePart = {
   brand?: string | null
   model?: string | null
   notes?: string | null
+  image?: string | null
 }
 
 /** Blueprint plate for a slot. Sights and mounts share the optic plate; gear shares the accessory plate. */
@@ -47,8 +48,9 @@ function isBarrel(category: string): boolean {
   return category === CAT.barrel || category.toLowerCase() === "barrel"
 }
 
-/** Every part renders its category blueprint. Stored photo URLs and photoVerified are not used. */
+/** Product photo when a clean retailer image was saved. Otherwise the category blueprint. */
 export function getPartImageSrc(part: ImagePart): string {
+  if (part.image && /^\/parts\/cat-\d+\./.test(part.image)) return part.image
   if (isBarrel(part.category)) return "/parts/cat-barrel.jpg"
   const text = `${part.brand ?? ""} ${part.model ?? ""} ${part.notes ?? ""}`
   const ownsItsPlate = part.category in CATEGORY_ART && part.category !== CAT.upper

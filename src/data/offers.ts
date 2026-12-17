@@ -5098,11 +5098,12 @@ export function applyPartOffer(part: Part): Part {
   const verifiedImage = offer?.photoVerified === true && offer.image && !offer.image.startsWith("/parts/renders/") ? offer.image : null
   const renderImage = offer?.image?.startsWith("/parts/renders/") ? offer.image : null
   if (!offer) {
+    const localPhoto = part.image?.startsWith("/parts/cat-") ? part.image : null
     return {
       ...part,
-      image: null,
-      image_url: null,
-      photoVerified: false,
+      image: localPhoto,
+      image_url: localPhoto,
+      photoVerified: Boolean(localPhoto),
       retailerUrls: part.retailerUrls?.length ? part.retailerUrls : fallbackLinks,
       price: part.price ?? part.lowest_price,
       bestRetailer: part.bestRetailer ?? part.retailer_name,

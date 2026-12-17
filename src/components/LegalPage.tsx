@@ -177,7 +177,36 @@ function LegalCopy({ path, titleId }: { path: LegalPath; titleId?: string }) {
   )
 }
 
-export function LegalModal({ path, onClose }: { path: LegalPath; onClose: () => void }) {
+function AboutCopy({ titleId }: { titleId: string }) {
+  return (
+    <>
+      <h1 id={titleId} className="mt-2 pr-10 font-display text-3xl tracking-[0.06em] text-white sm:text-4xl">
+        About RifleSpec
+      </h1>
+      <div className="mt-8 space-y-4 text-sm leading-relaxed text-slate-300">
+        <p>
+          RifleSpec is a straightforward tool for planning an AR-15 build without juggling ten browser tabs. Pick from a few preset builds or put one together part by part, keeping track of total weight and rough cost as you go.
+        </p>
+        <p>
+          Everything in the builder is an individual component linked straight to retailers like Palmetto State Armory and Brownells, so you can check live stock and actual pricing before buying. We don't sell guns, ammo, or parts, and we don't take payments—everything is bought directly through those retailers.
+        </p>
+        <p>
+          The site is still in prototype, so we're actively adding parts, dialing in weights, and smoothing out rough edges. If you spot a wrong weight, a broken link, or have a part you want added, email{" "}
+          <a
+            href="mailto:info@riflespec.com"
+            className="text-cyan-300 underline-offset-2 transition hover:text-cyan-200 hover:underline"
+          >
+            info@riflespec.com
+          </a>
+          .
+        </p>
+        <p>Thanks for using RifleSpec!</p>
+      </div>
+    </>
+  )
+}
+
+export function LegalModal({ path, onClose }: { path: LegalPath | "/about"; onClose: () => void }) {
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") onClose()
@@ -210,7 +239,7 @@ export function LegalModal({ path, onClose }: { path: LegalPath; onClose: () => 
             ×
           </button>
           <div>
-            <LegalCopy path={path} titleId="legal-modal-title" />
+            {path === "/about" ? <AboutCopy titleId="legal-modal-title" /> : <LegalCopy path={path} titleId="legal-modal-title" />}
           </div>
         </div>
       </div>
