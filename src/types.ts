@@ -15,6 +15,8 @@ export interface Part {
   caliber?: string | null
   /** Scope or mount tube, such as 1", 30mm, or 35mm. */
   opticTube?: string | null
+  /** integrated: red dot, holographic, or prism with its own rail clamp. tube: LPVO or riflescope that needs rings. */
+  opticType?: "integrated" | "tube" | null
   receiver_spec: string | null
   barrel_length_in: number | null
   gas_length: string | null

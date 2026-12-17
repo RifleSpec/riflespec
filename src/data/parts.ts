@@ -80,15 +80,18 @@ export function normalizeRail(value: string | null | undefined): string | null {
   return null
 }
 
-/** The interfaces this part can actually clamp to. Handguards keep their slot type, not the top 1913 rail. */
+/** The interfaces this part can actually clamp to. A handguard keeps every system its name states. */
 export function railInterfaces(part: Part): string[] {
   if (!RAIL_CATEGORIES.has(part.category)) return []
   if (part.category === CAT.handguard) {
-    const text = `${part.model} ${part.notes ?? ""} ${part.receiver_spec ?? ""}`
-    if (/m[\s-]?lok/i.test(text)) return [RAIL.mlok]
-    if (/key[\s-]?mod/i.test(text)) return [RAIL.keymod]
-    if (/picatinny|\b1913\b|quad[\s-]?rail/i.test(text)) return [RAIL.picatinny]
-    return part.railMount ? [part.railMount] : []
+    const text = `${part.model} ${part.notes ?? ""} ${part.receiver_spec ?? ""} ${part.railMount ?? ""}`
+    const found: string[] = []
+    if (/m[\s-]?lok/i.test(text)) found.push(RAIL.mlok)
+    if (/key[\s-]?mod/i.test(text)) found.push(RAIL.keymod)
+    if (/picatinny|\b1913\b|quad[\s-]?rail/i.test(text)) found.push(RAIL.picatinny)
+    if (found.length > 0) return found
+    const named = normalizeRail(part.railMount)
+    return named ? [named] : []
   }
 
   const notes = part.notes ?? ""
@@ -130,6 +133,18 @@ export function statedCaliber(text: string): string | null {
   if (/\.30\s*cal|\.300\b|300\s*blk|300\s*blackout|7\.62\s*x\s*35/i.test(text)) return /\.30\s*cal/i.test(text) ? ".30 cal" : ".300 BLK"
   if (/\.308\b|7\.62\s*x\s*51/i.test(text)) return ".308"
   if (/5\.56|\.223/i.test(text)) return "5.56"
+  return null
+}
+
+/** Red dots, holographics, and prisms ship with a rail clamp. Magnified tube optics need rings. */
+export function opticClass(part: Pick<Part, "category" | "model" | "notes" | "opticType">): "integrated" | "tube" | null {
+  if (part.opticType === "integrated" || part.opticType === "tube") return part.opticType
+  if (part.category !== CAT.optic) return null
+  const text = `${part.model} ${part.notes ?? ""}`
+  if (/\bprism\b/i.test(text)) return "integrated"
+  if (/lpvo|rifle scope|\bscope\b|\d+(?:\.\d+)?\s*[-–]\s*\d+(?:\.\d+)?\s*x/i.test(text)) return "tube"
+  if (/red dot|reflex|holograph|\bholo\b|\buh-1\b|romeo|aimpoint|eotech|includes a picatinny mount/i.test(text)) return "integrated"
+  if (/(?:30|34|35)\s*mm\s*tube|1\s*["″]\s*tube/i.test(text)) return "tube"
   return null
 }
 
@@ -185,6 +200,7 @@ export function applySpecMetadata(part: Part): Part {
   }
   if (!next.caliber && CALIBER_CATEGORIES.has(next.category)) next.caliber = statedCaliber(text)
   if (!next.opticTube && (next.category === CAT.optic || next.category === CAT.opticMount)) next.opticTube = statedOpticTube(text)
+  if (next.category === CAT.optic && !next.opticType) next.opticType = opticClass(next)
   if (!next.thread_pitch && (next.category === CAT.barrel || next.category === CAT.muzzle)) {
     const thread = text.match(/(\d\/\d+)\s*[x-]\s*(\d+)/i)
     if (thread) next.thread_pitch = `${thread[1]}x${thread[2]}`

@@ -1,5 +1,5 @@
 import { CAT, COMPLETE_LOWER_SLOTS, COMPLETE_UPPER_SLOTS } from "./categories"
-import { MOUNT, RAIL, boreFamily, isQdMountSystem, railInterfaces, statedOpticTube } from "./data/parts"
+import { MOUNT, RAIL, boreFamily, isQdMountSystem, normalizeRail, opticClass, railInterfaces, statedOpticTube } from "./data/parts"
 import { partWeightOz } from "./format"
 import type { Evaluation, Issue, Loadout, Part, Status } from "./types"
 
@@ -340,9 +340,18 @@ export function evaluate(loadout: Loadout): Evaluation {
     })
   }
 
-  const opticSize = optic ? tubeSize(optic) : null
+  const kind = optic ? opticClass(optic) : null
+  const opticSize = optic && kind === "tube" ? tubeSize(optic) : null
   const mountSize = opticMount ? tubeSize(opticMount) : null
-  if (opticSize && mountSize && opticSize !== mountSize) {
+  if (kind === "integrated" && opticMount) {
+    issues.push({
+      id: "optic-mount-unneeded",
+      severity: "error",
+      title: "Not needed — selected optic already has an integrated mount",
+      detail: `${optic?.brand} ${optic?.model} includes its own Picatinny mount. A separate 1", 30mm, 34mm, or 35mm scope mount is not used with this optic.`,
+      slots: [CAT.optic, CAT.opticMount],
+    })
+  } else if (kind === "tube" && opticSize && mountSize && opticSize !== mountSize) {
     issues.push({
       id: "optic-tube",
       severity: "error",
@@ -350,12 +359,24 @@ export function evaluate(loadout: Loadout): Evaluation {
       detail: `The optic is a ${opticSize} tube and the mount is ${mountSize}.`,
       slots: [CAT.optic, CAT.opticMount],
     })
-  } else if (optic && opticSize && !opticMount) {
+  } else if (kind === "tube" && optic && !opticMount) {
     issues.push({
       id: "optic-mount",
       severity: "warning",
-      title: `${opticSize} scope needs a mount`,
-      detail: `This optic uses a ${opticSize} tube. Add a ${opticSize} optic mount before you treat the build as ready to assemble.`,
+      title: opticSize ? `${opticSize} scope needs a mount` : "Scope needs a mount",
+      detail: opticSize
+        ? `This optic uses a ${opticSize} tube. Add a ${opticSize} scope mount before you treat the build as ready to assemble.`
+        : `This scope needs a scope mount. Match the tube diameter: 1", 30mm, 34mm, or 35mm.`,
+      slots: [CAT.optic, CAT.opticMount],
+    })
+  } else if (kind === "tube" && optic && opticMount && (!opticSize || !mountSize)) {
+    issues.push({
+      id: "optic-tube-unverified",
+      severity: "warning",
+      title: "Confirm the scope tube matches the mount",
+      detail: opticSize
+        ? `The optic is a ${opticSize} tube. ${opticMount.brand} ${opticMount.model} does not state a ring size.`
+        : `This scope does not state a tube diameter. Use a mount that matches it: 1", 30mm, 34mm, or 35mm.`,
       slots: [CAT.optic, CAT.opticMount],
     })
   }
@@ -523,40 +544,66 @@ export function providesPicatinnyRail(part: Part, guardMount: string): boolean {
   return railInterfaces(part).includes(guardMount)
 }
 
+function mountNames(part: Part): string[] {
+  return railInterfaces(part).map((name) => normalizeRail(name) ?? name)
+}
+
 export function railFits(accessory: Part, handguard: Part, loadout: Loadout): boolean {
-  const [guard] = railInterfaces(handguard)
-  const mounts = railInterfaces(accessory)
-  if (!guard || mounts.length === 0) return true
-  if (mounts.includes(guard)) return true
-  if (!mounts.includes(RAIL.picatinny) || (guard !== RAIL.mlok && guard !== RAIL.keymod)) return false
+  const guards = mountNames(handguard)
+  const mounts = mountNames(accessory)
+  if (guards.length === 0 || mounts.length === 0) return true
+  if (mounts.some((mount) => guards.includes(mount))) return true
+  if (!mounts.includes(RAIL.picatinny) || guards.includes(RAIL.picatinny)) return false
   const text = specBlob(accessory)
   const carriesAdapter =
-    (guard === RAIL.mlok && /m[\s-]?lok/i.test(text)) || (guard === RAIL.keymod && /key[\s-]?mod/i.test(text))
+    (guards.includes(RAIL.mlok) && /m[\s-]?lok/i.test(text)) || (guards.includes(RAIL.keymod) && /key[\s-]?mod/i.test(text))
   if (carriesAdapter) return true
   const section = pick(loadout, CAT.rail)
-  return !!section && section.part_id !== accessory.part_id && providesPicatinnyRail(section, guard)
+  if (!section || section.part_id === accessory.part_id) return false
+  return (
+    (guards.includes(RAIL.mlok) && providesPicatinnyRail(section, RAIL.mlok)) ||
+    (guards.includes(RAIL.keymod) && providesPicatinnyRail(section, RAIL.keymod))
+  )
 }
 
 function railMismatchTitle(accessoryMount: string, guardMount: string): string {
-  if (accessoryMount === RAIL.picatinny && (guardMount === RAIL.mlok || guardMount === RAIL.keymod)) {
-    return `${accessoryMount} accessory is incompatible with ${guardMount} handguard without a Picatinny rail adapter`
+  if (accessoryMount === RAIL.picatinny && guardMount === RAIL.mlok) {
+    return "Incompatible mount: Picatinny accessory requires a Picatinny/quad rail (or M-LOK adapter), not an M-LOK handguard"
+  }
+  if (accessoryMount === RAIL.picatinny && guardMount === RAIL.keymod) {
+    return "Incompatible mount: Picatinny accessory requires a Picatinny/quad rail (or KeyMod adapter), not a KeyMod handguard"
+  }
+  if (accessoryMount === RAIL.mlok && guardMount === RAIL.picatinny) {
+    return "Incompatible mount: M-LOK accessory requires an M-LOK handguard, not a Picatinny/quad rail"
+  }
+  if (accessoryMount === RAIL.keymod && guardMount === RAIL.picatinny) {
+    return "Incompatible mount: KeyMod accessory requires a KeyMod handguard, not a Picatinny/quad rail"
   }
   return `${accessoryMount} accessory is incompatible with ${guardMount} handguard`
 }
 
 function checkRailMounts(issues: Issue[], handguard: Part, loadout: Loadout) {
-  const [guard] = railInterfaces(handguard)
-  if (!guard) return
+  const guards = mountNames(handguard)
+  if (guards.length === 0) return
   for (const category of RAIL_ACCESSORIES) {
     const accessory = pick(loadout, category)
     if (!accessory || railFits(accessory, handguard, loadout)) continue
-    const mounts = railInterfaces(accessory)
-    const accessoryMount = mounts.includes(RAIL.picatinny) ? RAIL.picatinny : (mounts[0] ?? "Rail")
+    const mounts = mountNames(accessory)
+    const accessoryMount = mounts.includes(RAIL.picatinny)
+      ? RAIL.picatinny
+      : mounts.includes(RAIL.mlok)
+        ? RAIL.mlok
+        : (mounts[0] ?? "Rail")
+    const guardMount = guards.includes(RAIL.picatinny) && accessoryMount !== RAIL.picatinny
+      ? RAIL.picatinny
+      : guards.includes(RAIL.mlok)
+        ? RAIL.mlok
+        : (guards[0] ?? "handguard")
     issues.push({
       id: `rail-mount:${category}`,
       severity: "error",
-      title: railMismatchTitle(accessoryMount, guard),
-      detail: `${accessory.brand} ${accessory.model} mounts on ${mounts.join(" or ")}. ${handguard.brand} ${handguard.model} provides ${guard} slots. Add a Picatinny rail section that mounts on ${guard}, or choose an accessory made for ${guard}.`,
+      title: railMismatchTitle(accessoryMount, guardMount),
+      detail: `${accessory.brand} ${accessory.model} mounts on ${mounts.join(" or ")}. ${handguard.brand} ${handguard.model} provides ${guards.join(" and ")}.`,
       slots: [category, CAT.handguard],
     })
   }

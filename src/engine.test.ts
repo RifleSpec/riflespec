@@ -346,7 +346,24 @@ describe("catalog fitment", () => {
     expect(ids([catalog("cat-117"), catalog("cat-097")])).toContain("stock-tube")
     expect(ids([catalog("cat-043"), catalog("cat-159")])).not.toContain("rail-mount:Foregrip")
     expect(ids([catalog("cat-043"), catalog("cat-169")])).toContain("rail-mount:Bipod")
-    expect(selectionConflict(catalog("cat-169"), loadout([catalog("cat-043")]))).toMatch(/incompatible with M-LOK/)
+    expect(selectionConflict(catalog("cat-169"), loadout([catalog("cat-043")]))).toBe(
+      "Incompatible mount: Picatinny accessory requires a Picatinny/quad rail (or M-LOK adapter), not an M-LOK handguard",
+    )
+    expect(catalog("cat-123").opticType).toBe("integrated")
+    expect(catalog("cat-124").opticType).toBe("integrated")
+    expect(catalog("cat-125").opticType).toBe("integrated")
+    expect(catalog("cat-126").opticType).toBe("tube")
+    expect(catalog("cat-127").opticType).toBe("tube")
+    expect(catalog("cat-126").opticTube).toBeNull()
+    expect(ids([catalog("cat-123")])).not.toContain("optic-mount")
+    expect(ids([catalog("cat-128")])).not.toContain("optic-mount")
+    expect(ids([catalog("cat-123"), catalog("cat-132")])).toContain("optic-mount-unneeded")
+    expect(selectionConflict(catalog("cat-132"), loadout([catalog("cat-123")]))).toBe(
+      "Not needed — selected optic already has an integrated mount",
+    )
+    expect(ids([catalog("cat-126")])).toContain("optic-mount")
+    expect(ids([catalog("cat-126"), catalog("cat-132")])).toContain("optic-tube-unverified")
+    expect(ids([catalog("cat-126"), catalog("cat-132")])).not.toContain("optic-tube")
     expect(ids([catalog("cat-080")])).toContain("lpk-needs-trigger")
     expect(ids([catalog("cat-080"), part({ part_id: "trg", category: CAT.trigger })])).not.toContain("lpk-needs-trigger")
 
@@ -442,7 +459,9 @@ describe("mount metadata", () => {
 })
 
 describe("rail mounts", () => {
-  const mlokRail = part({ part_id: "hg-mlok", category: CAT.handguard, brand: "BCM", model: "MCMR M-LOK Handguard", notes: "full top Picatinny rail" })
+  const mlokRail = part({ part_id: "hg-mlok", category: CAT.handguard, brand: "BCM", model: "MCMR M-LOK Handguard" })
+  const mlokTopRail = part({ part_id: "hg-top", category: CAT.handguard, brand: "BCM", model: "MCMR M-LOK Handguard", notes: "full top Picatinny rail" })
+  const quadRail = part({ part_id: "hg-quad", category: CAT.handguard, model: "Quad Rail Handguard" })
   const keymodRail = part({ part_id: "hg-key", category: CAT.handguard, model: "KeyMod Handguard" })
   const picLight = part({ part_id: "light-pic", category: CAT.light, model: "REIN", notes: "includes Picatinny mount" })
   const mlokLight = part({ part_id: "light-mlok", category: CAT.light, model: "Scout Light", notes: "M-LOK mount", lowest_price: 80 })
@@ -458,8 +477,15 @@ describe("rail mounts", () => {
   it("rejects a Picatinny accessory on an M-LOK handguard until a rail section is added", () => {
     const mismatch = evaluate(loadout([mlokRail, picLight]))
     const issue = mismatch.issues.find((item) => item.id === "rail-mount:Weapon Light")
-    expect(issue?.title).toBe("Picatinny (1913) accessory is incompatible with M-LOK handguard without a Picatinny rail adapter")
+    expect(issue?.title).toBe(
+      "Incompatible mount: Picatinny accessory requires a Picatinny/quad rail (or M-LOK adapter), not an M-LOK handguard",
+    )
     expect(evaluate(loadout([mlokRail, picLight, adapter])).issues.some((item) => item.id.startsWith("rail-mount:"))).toBe(false)
+    expect(ids([mlokTopRail, picLight])).not.toContain("rail-mount:Weapon Light")
+    expect(ids([quadRail, mlokGrip])).toContain("rail-mount:Foregrip")
+    expect(selectionConflict(mlokGrip, loadout([quadRail]))).toBe(
+      "Incompatible mount: M-LOK accessory requires an M-LOK handguard, not a Picatinny/quad rail",
+    )
     expect(ids([mlokRail, mlokGrip])).not.toContain("rail-mount:Foregrip")
     expect(ids([keymodRail, mlokGrip])).toContain("rail-mount:Foregrip")
   })
