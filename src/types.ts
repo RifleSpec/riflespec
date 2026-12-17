@@ -9,6 +9,10 @@ export interface Part {
   brand: string
   model: string
   platform: string | null
+  /** Bore family stated on the product, such as 5.56, 9mm, or .300 BLK. */
+  caliber?: string | null
+  /** Scope or mount tube, such as 1", 30mm, or 35mm. */
+  opticTube?: string | null
   receiver_spec: string | null
   barrel_length_in: number | null
   gas_length: string | null

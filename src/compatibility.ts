@@ -1,5 +1,5 @@
 import { CAT, COMPLETE_LOWER_SLOTS, COMPLETE_UPPER_SLOTS } from "./categories"
-import { MOUNT, RAIL, isQdMountSystem, railInterfaces } from "./data/parts"
+import { MOUNT, RAIL, boreFamily, isQdMountSystem, railInterfaces, statedOpticTube } from "./data/parts"
 import { partWeightOz } from "./format"
 import type { Evaluation, Issue, Loadout, Part, Status } from "./types"
 
@@ -192,8 +192,20 @@ function isBrace(part: Part): boolean {
   return /brace|pistol stabil/i.test(`${part.model} ${part.notes ?? ""}`)
 }
 
-function is30mmScope(part: Part): boolean {
-  return /30\s*mm tube/i.test(`${part.model} ${part.notes ?? ""}`)
+function tubeSize(part: Part): string | null {
+  return part.opticTube ?? statedOpticTube(`${part.model} ${part.notes ?? ""}`)
+}
+
+function partFamily(part: Part): ReturnType<typeof boreFamily> {
+  return boreFamily(part.caliber ?? `${part.model} ${part.notes ?? ""}`)
+}
+
+function lpkOmitsTrigger(part: Part): boolean {
+  return /no fcg|without fcg|does not include (?:the )?fire control/i.test(specText(part))
+}
+
+function lpkIncludesTrigger(part: Part): boolean {
+  return /w\/\s*(?:an?\s+)?(?:act\s+)?trigger|with\s+(?:an?\s+)?(?:act\s+)?trigger|includes\s+(?:an?\s+)?(?:fire control|trigger)/i.test(specText(part))
 }
 
 function stockFitsTube(stock: Part, tube: Part): boolean {
@@ -328,14 +340,66 @@ export function evaluate(loadout: Loadout): Evaluation {
     })
   }
 
-  if (optic && is30mmScope(optic) && !opticMount) {
+  const opticSize = optic ? tubeSize(optic) : null
+  const mountSize = opticMount ? tubeSize(opticMount) : null
+  if (opticSize && mountSize && opticSize !== mountSize) {
+    issues.push({
+      id: "optic-tube",
+      severity: "error",
+      title: "Scope tube does not match the mount",
+      detail: `The optic is a ${opticSize} tube and the mount is ${mountSize}.`,
+      slots: [CAT.optic, CAT.opticMount],
+    })
+  } else if (optic && opticSize && !opticMount) {
     issues.push({
       id: "optic-mount",
       severity: "warning",
-      title: "30mm scope needs a mount",
-      detail: "This optic uses a 30mm tube. Add a 30mm optic mount before you treat the build as ready to assemble.",
+      title: `${opticSize} scope needs a mount`,
+      detail: `This optic uses a ${opticSize} tube. Add a ${opticSize} optic mount before you treat the build as ready to assemble.`,
       slots: [CAT.optic, CAT.opticMount],
     })
+  }
+
+  const barrelFamily = barrel ? partFamily(barrel) : null
+  if (barrelFamily && muzzle) {
+    const muzzleFamily = partFamily(muzzle)
+    if (muzzleFamily && muzzleFamily !== barrelFamily) {
+      issues.push({
+        id: "caliber-mismatch",
+        severity: "error",
+        title: "Muzzle device caliber does not match the barrel",
+        detail: `The barrel is ${barrel?.caliber ?? barrelFamily} and ${muzzle.brand} ${muzzle.model} is ${muzzle.caliber ?? muzzleFamily}. Matching threads are not the same as a matching bore.`,
+        slots: [CAT.barrel, CAT.muzzle],
+      })
+    }
+  }
+  const bcg = pick(loadout, CAT.bcg)
+  if (barrelFamily && bcg) {
+    const bcgFamily = partFamily(bcg)
+    const bcgFits = bcgFamily === barrelFamily || (bcgFamily === "556" && barrelFamily === "300")
+    if (bcgFamily && !bcgFits) {
+      issues.push({
+        id: "bcg-caliber",
+        severity: "error",
+        title: "Bolt carrier group caliber does not match the barrel",
+        detail: `The barrel is ${barrel?.caliber ?? barrelFamily} and ${bcg.brand} ${bcg.model} is ${bcg.caliber ?? bcgFamily}. A 5.56 carrier also runs .300 BLK. A 9mm carrier does not.`,
+        slots: [CAT.barrel, CAT.bcg],
+      })
+    }
+  }
+  const magazine = pick(loadout, CAT.magazine)
+  if (barrelFamily && magazine) {
+    const magazineFamily = partFamily(magazine)
+    const magazineFits = magazineFamily === barrelFamily || (magazineFamily === "556" && barrelFamily === "300")
+    if (magazineFamily && !magazineFits) {
+      issues.push({
+        id: "magazine-caliber",
+        severity: "error",
+        title: "Magazine caliber does not match the barrel",
+        detail: `The barrel is ${barrel?.caliber ?? barrelFamily} and ${magazine.brand} ${magazine.model} is ${magazine.caliber ?? magazineFamily}.`,
+        slots: [CAT.barrel, CAT.magazine],
+      })
+    }
   }
 
   if (
@@ -353,12 +417,35 @@ export function evaluate(loadout: Loadout): Evaluation {
   }
 
   if (bufferTube && stock && !stockFitsTube(stock, bufferTube)) {
+    const diameterMismatch = !!stock.tubeType && !!bufferTube.tubeType && stock.tubeType !== bufferTube.tubeType
     issues.push({
       id: "stock-tube",
       severity: "error",
       title: "Stock does not fit this buffer tube",
-      detail: `The stock is a ${stock.buffer_system} pattern and the tube is ${bufferTube.buffer_system}. A5 tubes accept Mil-Spec carbine stocks; rifle stocks need a rifle tube.`,
+      detail: diameterMismatch
+        ? `The stock is ${stock.tubeType} and the buffer tube is ${bufferTube.tubeType}. Mil-Spec and Commercial diameters are not interchangeable.`
+        : `The stock is a ${stock.buffer_system} pattern and the tube is ${bufferTube.buffer_system}. A5 tubes accept Mil-Spec carbine stocks; rifle stocks need a rifle tube.`,
       slots: [CAT.stock, CAT.bufferTube],
+    })
+  }
+
+  const lpk = pick(loadout, CAT.lpk)
+  const trigger = pick(loadout, CAT.trigger)
+  if (lpk && lpkIncludesTrigger(lpk) && trigger) {
+    issues.push({
+      id: "lpk-trigger",
+      severity: "warning",
+      title: "Lower parts kit already includes a trigger",
+      detail: `${lpk.brand} ${lpk.model} includes a fire control group. The separate trigger replaces it only if you leave the kit's trigger out.`,
+      slots: [CAT.lpk, CAT.trigger],
+    })
+  } else if (lpk && lpkOmitsTrigger(lpk) && !trigger) {
+    issues.push({
+      id: "lpk-needs-trigger",
+      severity: "warning",
+      title: "Lower parts kit does not include a trigger",
+      detail: `${lpk.brand} ${lpk.model} leaves out the fire control group. Add a trigger.`,
+      slots: [CAT.lpk, CAT.trigger],
     })
   }
 
@@ -422,7 +509,7 @@ export function evaluate(loadout: Loadout): Evaluation {
   return { issues, status: statusOf(issues), weightOz, price, msrp, ownedCount }
 }
 
-const RAIL_ACCESSORIES = [CAT.light, CAT.foregrip, CAT.bipod, CAT.rail]
+const RAIL_ACCESSORIES = [CAT.light, CAT.foregrip, CAT.bipod, CAT.rail, CAT.slingHw]
 
 function specBlob(part: Part): string {
   return `${part.model} ${part.notes ?? ""} ${part.receiver_spec ?? ""}`
@@ -627,7 +714,7 @@ export function isCompleteUpper(part: Part): boolean {
 
 function mentionsIncluded(part: Part, noun: string): boolean {
   const pattern = new RegExp(
-    `includ\\w*[^.]{0,60}${noun}|${noun}[^.]{0,40}includ|comes with[^.]{0,40}${noun}|ships with[^.]{0,40}${noun}|\\bwith\\b[^.]{0,30}${noun}`,
+    `includ\\w*[^.]{0,60}${noun}|${noun}[^.]{0,40}includ|comes with[^.]{0,40}${noun}|ships with[^.]{0,40}${noun}|(?:\\bwith\\b|w\\/)[^.]{0,40}${noun}`,
     "i",
   )
   return pattern.test(specText(part))
@@ -652,10 +739,10 @@ export function hiddenCategories(loadout: Loadout): Set<string> {
   }
 
   const upper = pick(loadout, CAT.upper)
-  if (upper && isCompleteUpper(upper)) {
+  if (upper && (isCompleteUpper(upper) || upper.barrel_length_in != null)) {
     conceal(COMPLETE_UPPER_SLOTS)
     if (mentionsIncluded(upper, "(?:\\bbcg\\b|bolt carrier(?: group)?)")) conceal([CAT.bcg])
-    if (mentionsIncluded(upper, "charging handle")) conceal([CAT.charging])
+    if (mentionsIncluded(upper, "(?:charging handle|\\bch\\b)")) conceal([CAT.charging])
   }
 
   const piston = Object.values(loadout).some((slot) => slot && isPistonSystem(slot.part))

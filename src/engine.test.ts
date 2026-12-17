@@ -301,6 +301,73 @@ describe("fitment", () => {
   })
 })
 
+describe("catalog fitment", () => {
+  const catalog = (id: string) => {
+    const found = CATALOG_PARTS.find((entry) => entry.part_id === id)
+    if (!found) throw new Error(`missing ${id}`)
+    return found
+  }
+
+  it("reads caliber, tube, and buffer system from the product name", () => {
+    expect(catalog("cat-055").caliber).toBe("9mm")
+    expect(catalog("cat-055").thread_pitch).toBe("1/2x28")
+    expect(catalog("cat-065").caliber).toBe("5.56")
+    expect(catalog("cat-020").caliber).toBe("5.56")
+    expect(catalog("cat-054").caliber).toBe(".30 cal")
+    expect(catalog("cat-128").opticTube).toBe('1"')
+    expect(catalog("cat-129").opticTube).toBe("35mm")
+    expect(catalog("cat-031").gas_journal_in).toBe(0.75)
+    expect(catalog("cat-034").gas_journal_in).toBe(0.625)
+    expect(catalog("cat-116").tubeType).toBe("Mil-Spec")
+    expect(catalog("cat-116").buffer_system).toBe("Carbine")
+    expect(catalog("cat-097").buffer_system).toBe("Carbine")
+    expect(catalog("cat-117").tubeType).toBe("Commercial")
+    expect(catalog("cat-117").buffer_system).toBe("Carbine")
+    expect(catalog("cat-104").buffer_system).toBe("A5")
+    expect(catalog("cat-159").railMount).toBe("M-LOK")
+    expect(catalog("cat-169").railMount).toBe("Picatinny (1913)")
+  })
+
+  it("flags catalog mismatches and hides them as hard conflicts", () => {
+    const barrel = catalog("cat-020")
+    const carbineBarrel = catalog("cat-021")
+    expect(ids([barrel, catalog("cat-055")])).toContain("caliber-mismatch")
+    const twentyTwo = CATALOG_PARTS.find((entry) => entry.category === CAT.muzzle && /\.22\s*cal/i.test(entry.model))
+    const sixFive = CATALOG_PARTS.find((entry) => entry.category === CAT.muzzle && /6\.5\s*mm/i.test(entry.model))
+    expect(twentyTwo && ids([barrel, twentyTwo])).toContain("caliber-mismatch")
+    expect(sixFive && ids([barrel, sixFive])).toContain("caliber-mismatch")
+    expect(ids([barrel, catalog("cat-054")])).toContain("caliber-mismatch")
+    expect(selectionConflict(catalog("cat-055"), loadout([barrel]))).toBe("Muzzle device caliber does not match the barrel")
+    expect(ids([barrel, catalog("cat-065")])).not.toContain("bcg-caliber")
+    expect(ids([carbineBarrel, catalog("cat-038")])).toContain("gas-length")
+    expect(ids([barrel, catalog("cat-038")])).not.toContain("gas-length")
+    expect(ids([barrel, catalog("cat-034")])).not.toContain("gas-journal")
+    expect(ids([catalog("cat-116"), catalog("cat-097")])).not.toContain("stock-tube")
+    expect(ids([catalog("cat-117"), catalog("cat-097")])).toContain("stock-tube")
+    expect(ids([catalog("cat-043"), catalog("cat-159")])).not.toContain("rail-mount:Foregrip")
+    expect(ids([catalog("cat-043"), catalog("cat-169")])).toContain("rail-mount:Bipod")
+    expect(selectionConflict(catalog("cat-169"), loadout([catalog("cat-043")]))).toMatch(/incompatible with M-LOK/)
+    expect(ids([catalog("cat-080")])).toContain("lpk-needs-trigger")
+    expect(ids([catalog("cat-080"), part({ part_id: "trg", category: CAT.trigger })])).not.toContain("lpk-needs-trigger")
+
+    const scope = part({ part_id: "scope35", category: CAT.optic, model: "LPVO", notes: "35mm tube" })
+    expect(ids([scope, catalog("cat-128")])).toContain("optic-tube")
+    expect(ids([scope, catalog("cat-129")])).not.toContain("optic-tube")
+    expect(selectionConflict(catalog("cat-128"), loadout([scope]))).toBe("Scope tube does not match the mount")
+  })
+
+  it("treats a barreled upper with BCG as already including those parts", () => {
+    const upper = catalog("cat-010")
+    expect(upper.barrel_length_in).toBe(16)
+    expect(upper.gas_length).toBe("Mid-Length")
+    const hidden = hiddenCategories(loadout([upper]))
+    expect(hidden.has(CAT.barrel)).toBe(true)
+    expect(hidden.has(CAT.bcg)).toBe(true)
+    expect(hidden.has(CAT.charging)).toBe(true)
+    expect(hiddenCategories(loadout([catalog("cat-014")])).has(CAT.barrel)).toBe(false)
+  })
+})
+
 describe("mount metadata", () => {
   it("labels suppressor and muzzle ecosystems and keeps HUB cans adapter-friendly", () => {
     const sandman = applyMountMetadata(

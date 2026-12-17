@@ -23,7 +23,7 @@ export const RAIL = {
   direct: "Direct-Mount / Sling Swivel Stud",
 } as const
 
-const RAIL_CATEGORIES = new Set<string>([CAT.handguard, CAT.light, CAT.foregrip, CAT.bipod, CAT.rail])
+const RAIL_CATEGORIES = new Set<string>([CAT.handguard, CAT.light, CAT.foregrip, CAT.bipod, CAT.rail, CAT.slingHw])
 
 const QD_SYSTEMS = new Set<string>([MOUNT.socom, MOUNT.keymo, MOUNT.planb, MOUNT.asr, MOUNT.huxwrx, MOUNT.yhm])
 
@@ -120,13 +120,88 @@ const CLEANING_WEIGHT_OZ: Record<string, number> = {
   "cln-sportridge-universal": 24,
 }
 
+const CALIBER_CATEGORIES = new Set<string>([CAT.barrel, CAT.muzzle, CAT.bcg, CAT.magazine, CAT.upper, CAT.suppressor])
+
+/** Caliber written on the product name or notes. Does not guess a bore from the thread pitch. */
+export function statedCaliber(text: string): string | null {
+  if (/9\s*mm|9x19/i.test(text)) return "9mm"
+  if (/\.22\s*cal|\.22\s*lr/i.test(text)) return ".22"
+  if (/6\.5\s*mm|6\.5\s*creed/i.test(text)) return "6.5mm"
+  if (/\.30\s*cal|\.300\b|300\s*blk|300\s*blackout|7\.62\s*x\s*35/i.test(text)) return /\.30\s*cal/i.test(text) ? ".30 cal" : ".300 BLK"
+  if (/\.308\b|7\.62\s*x\s*51/i.test(text)) return ".308"
+  if (/5\.56|\.223/i.test(text)) return "5.56"
+  return null
+}
+
+/** Scope tube written as 1", 30mm, 34mm, or 35mm. Objective diameters such as 1-8x24 are ignored. */
+export function statedOpticTube(text: string): string | null {
+  if (/35\s*mm\s*tube/i.test(text)) return "35mm"
+  if (/34\s*mm\s*tube/i.test(text)) return "34mm"
+  if (/30\s*mm\s*tube/i.test(text)) return "30mm"
+  if (/1\s*(?:["″])\s*tube/i.test(text) || /(?:^|[\s(])1\s*(?:["″])(?!\s*[-x.])/i.test(text)) return '1"'
+  return null
+}
+
+export function boreFamily(caliber: string | null | undefined): "556" | "300" | "9mm" | "308" | "22" | "65" | null {
+  if (!caliber) return null
+  if (/9\s*mm|9x19/i.test(caliber)) return "9mm"
+  if (/\.22\b/i.test(caliber)) return "22"
+  if (/6\.5/i.test(caliber)) return "65"
+  if (/\.308\b|7\.62\s*x\s*51/i.test(caliber)) return "308"
+  if (/300|\.30(?!8)|blk/i.test(caliber)) return "300"
+  if (/5\.56|\.223/i.test(caliber)) return "556"
+  return null
+}
+
+function statedInches(text: string): number[] {
+  return [...text.matchAll(/(\d+(?:\.\d+)?)\s*["″]/g)].map((match) => Number(match[1]))
+}
+
+function statedGasLength(text: string): string | null {
+  if (/mid[-\s]?length/i.test(text)) return "Mid-Length"
+  if (/pistol[-\s]?length/i.test(text)) return "Pistol"
+  if (/rifle[-\s]?length/i.test(text)) return "Rifle"
+  if (/carbine[-\s]?length/i.test(text)) return "Carbine"
+  return null
+}
+
 /** Fills tube diameter, buffer weight, and known weights when the stored text already says what they are. */
 export function applySpecMetadata(part: Part): Part {
   const next = { ...part }
+  const text = `${next.model} ${next.notes ?? ""}`
   if (!next.tubeType && (next.category === CAT.stock || next.category === CAT.bufferTube)) {
     const text = `${next.receiver_spec ?? ""} ${next.model}`
     if (/mil[-\s]?spec/i.test(text)) next.tubeType = "Mil-Spec"
     else if (/commercial/i.test(text)) next.tubeType = "Commercial"
+  }
+  if (!next.buffer_system && (next.category === CAT.stock || next.category === CAT.bufferTube || next.category === CAT.buffer)) {
+    if (/\bA5\b/i.test(text)) next.buffer_system = "A5"
+    else if (/rifle[-\s]?(?:length|buffer|stock)|\ba2 stock\b/i.test(text) && !/carbine|collapsible|mil[-\s]?spec|commercial/i.test(text)) {
+      next.buffer_system = "Rifle"
+    } else if (next.category === CAT.buffer && /\bH[123]?\b|carbine|heavy/i.test(text)) next.buffer_system = "Carbine"
+    else if (next.category !== CAT.buffer && /carbine|mil[-\s]?spec|commercial|6-position|collapsible/i.test(text)) {
+      next.buffer_system = "Carbine"
+    }
+  }
+  if (!next.caliber && CALIBER_CATEGORIES.has(next.category)) next.caliber = statedCaliber(text)
+  if (!next.opticTube && (next.category === CAT.optic || next.category === CAT.opticMount)) next.opticTube = statedOpticTube(text)
+  if (!next.thread_pitch && (next.category === CAT.barrel || next.category === CAT.muzzle)) {
+    const thread = text.match(/(\d\/\d+)\s*[x-]\s*(\d+)/i)
+    if (thread) next.thread_pitch = `${thread[1]}x${thread[2]}`
+  }
+  if ((next.category === CAT.barrel || next.category === CAT.gasTube || next.category === CAT.upper) && !next.gas_length) {
+    next.gas_length = statedGasLength(text)
+  }
+  if ((next.category === CAT.barrel || next.category === CAT.gasBlock) && next.gas_journal_in == null) {
+    const journal = text.match(/(?:^|[^\d])(0?\.(?:625|750|875|936))\b/)
+    if (journal) next.gas_journal_in = Number(journal[1])
+  }
+  const inches = statedInches(next.model)
+  if (next.category === CAT.barrel && next.barrel_length_in == null && inches[0] != null) next.barrel_length_in = inches[0]
+  if (next.category === CAT.handguard && next.handguard_length_in == null && inches[0] != null) next.handguard_length_in = inches[0]
+  if (next.category === CAT.upper) {
+    if (next.barrel_length_in == null && inches[0] != null) next.barrel_length_in = inches[0]
+    if (next.handguard_length_in == null && inches[1] != null) next.handguard_length_in = inches[1]
   }
   if (next.category === CAT.buffer && !next.bufferWeight) {
     const text = `${next.model} ${next.notes ?? ""}`

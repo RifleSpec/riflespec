@@ -59,6 +59,9 @@ export function formatJournal(value: number): string {
 
 export function inlineSpecs(part: Part): string[] {
   const specs: string[] = []
+  if (part.caliber) specs.push(part.caliber)
+  if (part.opticTube) specs.push(`${part.opticTube} tube`)
+  if (part.railMount) specs.push(part.railMount)
   if (part.barrel_length_in != null) specs.push(`${trimNumber(part.barrel_length_in)} in`)
   if (part.handguard_length_in != null) specs.push(`${trimNumber(part.handguard_length_in)} in rail`)
   if (part.gas_length) specs.push(part.gas_length)
