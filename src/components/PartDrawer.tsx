@@ -3,7 +3,7 @@ import { CAT } from "../categories"
 import { checkCompatibility, isDirectThreadSuppressor, mountRelation, type MountRelation } from "../compatibility"
 import { getPartImageSrc } from "../partImage"
 import { cx } from "../cx"
-import { formatMoney, formatPartPrice, formatPartWeight, inlineSpecs, publicNotes } from "../format"
+import { formatMoney, formatPartPrice, formatPartWeight, inlineSpecs, priceVariesLabel, publicNotes } from "../format"
 import type { Loadout, Part } from "../types"
 import { bestDealId } from "../smartBuilds"
 import { AffiliateNotice } from "./AffiliateNotice"
@@ -377,9 +377,10 @@ export function PartDrawer({
                         )}
                       </div>
                       <div className="shrink-0 pr-1 text-right">
-                        <p className="nums font-mono text-base text-white">
-                          {formatPartPrice(part)}
-                        </p>
+                        <p className="nums whitespace-nowrap font-mono text-base text-white">{formatPartPrice(part)}</p>
+                        {priceVariesLabel(part) && (
+                          <p className="whitespace-nowrap text-[11px] text-mute">{priceVariesLabel(part)}</p>
+                        )}
                         {percentOffMsrp(part) != null && (
                           <p className="text-[11px] font-semibold text-emerald-300">{percentOffMsrp(part)}% off MSRP</p>
                         )}

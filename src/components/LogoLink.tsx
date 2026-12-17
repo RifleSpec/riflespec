@@ -1,3 +1,14 @@
+export const NAV_PILL =
+  "inline-flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-slate-600/80 bg-slate-800/90 px-3.5 py-2 text-sm font-semibold text-slate-100 transition hover:bg-slate-700"
+
+export function AboutPill({ current = false }: { current?: boolean }) {
+  return (
+    <a href="/about" aria-current={current ? "page" : undefined} className={NAV_PILL}>
+      About
+    </a>
+  )
+}
+
 export function MethodLink({ current = false, className = "" }: { current?: boolean; className?: string }) {
   return (
     <a

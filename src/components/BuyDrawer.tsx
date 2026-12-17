@@ -1,6 +1,6 @@
 import { Check, ExternalLink } from "lucide-react"
 import { useEffect, type ReactNode } from "react"
-import { formatMoney, formatPartPrice } from "../format"
+import { formatMoney, formatPartPrice, priceVariesLabel } from "../format"
 import type { Part } from "../types"
 import { AffiliateNotice } from "./AffiliateNotice"
 import { RetailerLink } from "./RetailerLink"
@@ -167,9 +167,10 @@ function CartCard({
         </div>
         <div className="flex shrink-0 items-start gap-2">
           <div className="text-right">
-            <p className="nums font-mono text-sm text-white">
-              {formatPartPrice(item.part)}
-            </p>
+            <p className="nums whitespace-nowrap font-mono text-sm text-white">{formatPartPrice(item.part)}</p>
+            {priceVariesLabel(item.part) && (
+              <p className="whitespace-nowrap text-[11px] text-mute">{priceVariesLabel(item.part)}</p>
+            )}
             {percentOffMsrp(item.part) != null && (
               <p className="text-[11px] font-semibold text-emerald-300">{percentOffMsrp(item.part)}% off MSRP</p>
             )}

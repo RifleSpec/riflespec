@@ -1,7 +1,7 @@
 import { House as HomeIcon, ShoppingCart } from "lucide-react"
 import { formatMoney, formatOz, formatWeightPair } from "../format"
 import type { Evaluation } from "../types"
-import { LogoLink } from "./LogoLink"
+import { AboutPill, LogoLink, NAV_PILL } from "./LogoLink"
 
 export function SummaryBar({
   evaluation,
@@ -21,21 +21,20 @@ export function SummaryBar({
   onHome: () => void
 }) {
   return (
-    <header className="sticky top-0 z-30 max-w-full overflow-x-auto border-b border-line bg-card/95 backdrop-blur">
-      <div className="mx-auto flex w-full max-w-6xl flex-nowrap items-center gap-x-2 px-3 py-2 md:gap-x-3 md:px-4">
-        <div className="flex shrink-0 items-center gap-2">
-          <LogoLink className="transition hover:opacity-80" />
-          <button
-            type="button"
-            onClick={onHome}
-            className="inline-flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-slate-600/80 bg-slate-800/90 px-3.5 py-2 text-sm font-semibold text-slate-100 transition hover:bg-slate-700"
-          >
+    <header className="sticky top-0 z-30 max-w-full border-b border-line bg-card/95 backdrop-blur lg:overflow-x-auto">
+      <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center gap-x-2 gap-y-2 px-3 py-2 lg:flex-nowrap lg:gap-x-3 lg:px-4">
+        <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto">
+          <div className="flex w-full sm:w-auto">
+            <LogoLink className="transition hover:opacity-80" />
+          </div>
+          <button type="button" onClick={onHome} className={NAV_PILL}>
             <HomeIcon className="h-4 w-4" aria-hidden="true" />
             Home
           </button>
+          <AboutPill />
         </div>
 
-        <div className="h-8 w-px shrink-0 bg-slate-700/80" aria-hidden="true" />
+        <div className="hidden h-8 w-px shrink-0 bg-slate-700/80 sm:block" aria-hidden="true" />
 
         <dl className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1 md:gap-x-4">
           <div>
@@ -54,9 +53,9 @@ export function SummaryBar({
           </div>
         </dl>
 
-        <div className="h-8 w-px shrink-0 bg-slate-700/80" aria-hidden="true" />
+        <div className="hidden h-8 w-px shrink-0 bg-slate-700/80 sm:block" aria-hidden="true" />
 
-        <div className="ml-auto flex shrink-0 items-center gap-1.5">
+        <div className="ml-auto flex shrink-0 flex-wrap items-center gap-1.5">
           <button
             type="button"
             disabled={disabled}

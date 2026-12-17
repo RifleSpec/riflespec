@@ -1,6 +1,7 @@
 import { useEffect } from "react"
+import { House as HomeIcon } from "lucide-react"
 import { FULL_AFFILIATE_DISCLOSURE, LEGAL_UPDATED, RETAILER_LINK_TERMS } from "../legal"
-import { LogoLink, MethodLink } from "./LogoLink"
+import { AboutPill, LogoLink, MethodLink, NAV_PILL } from "./LogoLink"
 
 const methodPage = {
   kicker: "Build method",
@@ -221,8 +222,13 @@ export function LegalPage({ path }: { path: LegalPath }) {
   return (
     <div className="min-h-screen bg-[#070d1a] text-slate-200">
       <header className="z-30 w-full border-b border-slate-800/90 bg-slate-950/95 px-4 py-3.5 backdrop-blur-md sm:px-6">
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+        <div className="flex flex-wrap items-center gap-2">
           <LogoLink />
+          <a href="/" className={NAV_PILL}>
+            <HomeIcon className="h-4 w-4" aria-hidden="true" />
+            Home
+          </a>
+          <AboutPill />
           <MethodLink current={path === "/method" || path === "/guides"} className="ml-auto" />
         </div>
       </header>

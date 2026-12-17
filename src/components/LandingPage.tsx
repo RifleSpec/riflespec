@@ -1,7 +1,8 @@
 import { useEffect, useId, useMemo, useRef, useState } from "react"
 import { PRESET_RIFLES, rifleSearchText, type FactoryRifle } from "../data/presetRifles"
 import { GuideModal } from "./GuideModal"
-import { LogoLink, MethodLink } from "./LogoLink"
+import { House as HomeIcon } from "lucide-react"
+import { AboutPill, LogoLink, MethodLink, NAV_PILL } from "./LogoLink"
 import { SiteFooter } from "./SiteFooter"
 
 export function LandingPage({
@@ -36,8 +37,13 @@ export function LandingPage({
     <div className="flex min-h-dvh flex-col bg-[#070d1a]">
       <header className="z-30 w-full border-b border-slate-800/90 bg-slate-950/95 px-4 py-3.5 backdrop-blur-md sm:px-6">
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-2">
             <LogoLink />
+            <a href="/" className={NAV_PILL}>
+              <HomeIcon className="h-4 w-4" aria-hidden="true" />
+              Home
+            </a>
+            <AboutPill />
             <span className="rounded-full border border-sky-400/30 bg-sky-400/10 px-2 py-0.5 text-[10px] font-semibold tracking-[0.16em] text-sky-200">
               AR-15 BUILDER
             </span>

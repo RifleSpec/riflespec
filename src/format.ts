@@ -40,6 +40,14 @@ export function formatPartPrice(part: Pick<Part, "price" | "lowest_price" | "pri
   return formatMoney(price)
 }
 
+/** Shown under a ranged price. Fixed prices and Check Price stay unlabeled. */
+export function priceVariesLabel(part: Pick<Part, "category" | "price" | "lowest_price" | "priceLabel">): string | null {
+  const shown = formatPartPrice(part)
+  if (shown === "Check Price" || !/\$[\d,]+\.\d{2}\s*-\s*\$/.test(shown)) return null
+  if (part.category === "Barrel" || part.category === "Handguard / Rail") return "Varies by length"
+  return "Varies by option"
+}
+
 export function formatMoney(value: number): string {
   const safe = Number.isFinite(value) ? value : 0
   return safe.toLocaleString("en-US", { style: "currency", currency: "USD" })

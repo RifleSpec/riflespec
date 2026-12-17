@@ -5,6 +5,7 @@ import { BuyDrawer } from "./components/BuyDrawer"
 import { PartDrawer } from "./components/PartDrawer"
 import { LandingPage } from "./components/LandingPage"
 import { GuideModal } from "./components/GuideModal"
+import { AboutPage } from "./components/AboutPage"
 import { isLegalPath, LegalModal, LegalPage, type LegalPath } from "./components/LegalPage"
 import { SiteFooter } from "./components/SiteFooter"
 import { SummaryBar } from "./components/SummaryBar"
@@ -285,6 +286,16 @@ export default function App() {
     setBuild({})
     stripShareParam()
     setToast("Build cleared")
+  }
+
+  if (path === "/about") {
+    return (
+      <div className="min-h-screen">
+        <AboutPage />
+        <SiteFooter />
+        {legalOpen && <LegalModal path={legalOpen} onClose={() => setLegalOpen(null)} />}
+      </div>
+    )
   }
 
   if (isLegalPath(path)) {
