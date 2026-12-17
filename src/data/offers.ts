@@ -59,8 +59,8 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "buyUrl": "https://ar15discounts.com/?s=Ballistic%20Advantage%2016%205.56%20Government%20Profile%20Mid-Length&post_type=product",
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
-    image: "/parts/brl-ba-16-mid.jpg",
-    photoVerified: false,
+    "image": "/parts/brl-ba-16-mid.jpg",
+    "photoVerified": false
   },
   "brl-bcm-145-elw": {
     "msrp": null,
@@ -76,7 +76,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": true,
-    image: "/parts/brl-bcm-145-elw.jpg",
+    "image": "/parts/brl-bcm-145-elw.jpg"
   },
   "brl-criterion-139-core": {
     "msrp": null,
@@ -92,7 +92,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": true,
-    image: "/parts/brl-criterion-139-core.jpg",
+    "image": "/parts/brl-criterion-139-core.jpg"
   },
   "brl-criterion-16-core": {
     "msrp": null,
@@ -108,7 +108,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": true,
-    image: "/parts/brl-criterion-16-core.jpg",
+    "image": "/parts/brl-criterion-16-core.jpg"
   },
   "brl-dd-115-gov": {
     "msrp": null,
@@ -156,7 +156,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": true,
-    image: "/parts/bip-atlas-bt46.jpg",
+    "image": "/parts/bip-atlas-bt46.jpg"
   },
   "bip-harris-sbrm": {
     "msrp": null,
@@ -188,7 +188,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": true,
-    image: "/parts/bip-sportridge-comp.webp",
+    "image": "/parts/bip-sportridge-comp.webp"
   },
   "bip-magpul-mlok": {
     "msrp": null,
@@ -252,7 +252,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": true,
-    image: "/parts/bcg-microbest-chrome.jpg",
+    "image": "/parts/bcg-microbest-chrome.jpg"
   },
   "bcg-dd-m16": {
     "msrp": null,
@@ -332,7 +332,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": true,
-    image: "/parts/buf-aero-carbine-kit.webp",
+    "image": "/parts/buf-aero-carbine-kit.webp"
   },
   "buf-armaspec-srs-c": {
     "msrp": null,
@@ -364,7 +364,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": true,
-    image: "/parts/buf-armaspec-srs-h.jpg",
+    "image": "/parts/buf-armaspec-srs-h.jpg"
   },
   "buf-armaspec-srs-h2": {
     "msrp": null,
@@ -380,7 +380,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": true,
-    image: "/parts/buf-armaspec-srs-h2.jpg",
+    "image": "/parts/buf-armaspec-srs-h2.jpg"
   },
   "buf-armaspec-srs-h3": {
     "msrp": null,
@@ -396,7 +396,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false,
-    image: "/parts/buf-armaspec-srs-h3.jpg",
+    "image": "/parts/buf-armaspec-srs-h3.jpg"
   },
   "buf-geissele-super42-h1": {
     "msrp": null,
@@ -460,7 +460,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": true,
-    image: "/parts/buf-jp-scs2-std.jpg",
+    "image": "/parts/buf-jp-scs2-std.jpg"
   },
   "buf-sprinco-h1": {
     "msrp": null,
@@ -540,7 +540,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": true,
-    image: "/parts/bt-aero-milspec.jpg",
+    "image": "/parts/bt-aero-milspec.jpg"
   },
   "bt-bcm-mk2-a5": {
     "msrp": null,
@@ -620,7 +620,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": true,
-    image: "/parts/ch-aero-milspec.jpg",
+    "image": "/parts/ch-aero-milspec.jpg"
   },
   "ch-aero-breach-lrg": {
     "msrp": null,
@@ -636,7 +636,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": true,
-    image: "/parts/ch-aero-breach-lrg.jpg",
+    "image": "/parts/ch-aero-breach-lrg.jpg"
   },
   "ch-bcm-mk2-med": {
     "msrp": null,
@@ -812,7 +812,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": true,
-    image: "/parts/gb-aero-lopro-750.jpg",
+    "image": "/parts/gb-aero-lopro-750.jpg"
   },
   "gb-bcm-lopro-750": {
     "msrp": null,
@@ -860,7 +860,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": true,
-    image: "/parts/gb-riflespeed-750.jpg",
+    "image": "/parts/gb-riflespeed-750.jpg"
   },
   "gb-slr-sentry7-750": {
     "msrp": null,
@@ -908,7 +908,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": true,
-    image: "/parts/gb-superlative-750.jpg",
+    "image": "/parts/gb-superlative-750.jpg"
   },
   "gt-aero-carbine": {
     "msrp": null,
@@ -988,7 +988,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": true,
-    image: "/parts/hg-aero-atlas-r15.jpg",
+    "image": "/parts/hg-aero-atlas-r15.jpg"
   },
   "hg-bcm-mcmr10": {
     "msrp": null,
@@ -1244,7 +1244,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": true,
-    image: "/parts/lpk-cmmg-nofcg.webp",
+    "image": "/parts/lpk-cmmg-nofcg.webp"
   },
   "lpk-aero-complete": {
     "msrp": null,
@@ -1260,7 +1260,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": true,
-    image: "/parts/lpk-aero-complete.jpg",
+    "image": "/parts/lpk-aero-complete.jpg"
   },
   "mag-magpul-pmag-m2": {
     "msrp": null,
@@ -1308,7 +1308,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": true,
-    image: "/parts/mag-magpul-pmag-m3.jpg",
+    "image": "/parts/mag-magpul-pmag-m3.jpg"
   },
   "muz-a2-30cal-58": {
     "msrp": null,
@@ -1372,7 +1372,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": true,
-    image: "/parts/mag-duramag-ss30.jpg",
+    "image": "/parts/mag-duramag-ss30.jpg"
   },
   "muz-q-cherrybomb-58": {
     "msrp": null,
@@ -1596,7 +1596,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": true,
-    image: "/parts/opt-pa-slx-1-6.webp",
+    "image": "/parts/opt-pa-slx-1-6.webp"
   },
   "muz-vg6-gamma556": {
     "msrp": null,
@@ -1612,7 +1612,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": true,
-    image: "/parts/muz-vg6-gamma556.jpg",
+    "image": "/parts/muz-vg6-gamma556.jpg"
   },
   "grp-b5-type23": {
     "msrp": null,
@@ -1788,7 +1788,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": true,
-    image: "/parts/slg-bfg-vickers.jpg",
+    "image": "/parts/slg-bfg-vickers.jpg"
   },
   "slg-sportridge-qd": {
     "msrp": null,
@@ -1804,7 +1804,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "inStock": true,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": true,
-    image: "/parts/slg-sportridge-qd.jpg",
+    "image": "/parts/slg-sportridge-qd.jpg"
   },
   "hw-bcm-qd-swivel": {
     "msrp": null,
@@ -1852,7 +1852,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": true,
-    image: "/parts/hw-sportridge-qd-mlok.webp",
+    "image": "/parts/hw-sportridge-qd-mlok.webp"
   },
   "stk-b5-bravo": {
     "msrp": null,
@@ -1884,7 +1884,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "inStock": true,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": true,
-    image: "/parts/slg-sportridge-hk.jpg",
+    "image": "/parts/slg-sportridge-hk.jpg"
   },
   "grp-driven-vcg": {
     "msrp": 44.95,
@@ -1900,7 +1900,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "inStock": true,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": true,
-    image: "/parts/grp-driven-vcg.webp",
+    "image": "/parts/grp-driven-vcg.webp"
   },
   "stk-b5-sopmod": {
     "msrp": null,
@@ -1932,7 +1932,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": true,
-    image: "/parts/hw-magpul-mlok-qd.webp",
+    "image": "/parts/hw-magpul-mlok-qd.webp"
   },
   "stk-bcm-mod0": {
     "msrp": null,
@@ -1980,7 +1980,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": true,
-    image: "/parts/stk-magpul-ctr.webp",
+    "image": "/parts/stk-magpul-ctr.webp"
   },
   "stk-magpul-moe-rifle": {
     "msrp": null,
@@ -2028,7 +2028,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": true,
-    image: "/parts/sup-q-trashpanda.webp",
+    "image": "/parts/sup-q-trashpanda.webp"
   },
   "sup-deadair-sandman-s": {
     "msrp": null,
@@ -2044,7 +2044,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": true,
-    image: "/parts/sup-deadair-sandman-s.webp",
+    "image": "/parts/sup-deadair-sandman-s.webp"
   },
   "sup-ocl-polonium-556": {
     "msrp": null,
@@ -2060,7 +2060,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": true,
-    image: "/parts/sup-ocl-polonium-556.jpg",
+    "image": "/parts/sup-ocl-polonium-556.jpg"
   },
   "sup-huxwrx-flow556k": {
     "msrp": null,
@@ -2076,7 +2076,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": true,
-    image: "/parts/sup-huxwrx-flow556k.jpg",
+    "image": "/parts/sup-huxwrx-flow556k.jpg"
   },
   "mnt-deadair-keymo-hub": {
     "msrp": null,
@@ -2220,7 +2220,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": true,
-    image: "/parts/sup-surefire-rc2-556.webp",
+    "image": "/parts/sup-surefire-rc2-556.webp"
   },
   "trg-geissele-sd3g": {
     "msrp": null,
@@ -2252,7 +2252,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": true,
-    image: "/parts/sup-yhm-turbo-t3.webp",
+    "image": "/parts/sup-yhm-turbo-t3.webp"
   },
   "upr-aero-std-str": {
     "msrp": null,
@@ -2316,7 +2316,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": true,
-    image: "/parts/trg-geissele-ssa-e.webp",
+    "image": "/parts/trg-geissele-ssa-e.webp"
   },
   "trg-larue-mbt2s": {
     "msrp": null,
@@ -2332,7 +2332,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": true,
-    image: "/parts/trg-larue-mbt2s.webp",
+    "image": "/parts/trg-larue-mbt2s.webp"
   },
   "upr-psa-std-str": {
     "msrp": null,
@@ -2380,7 +2380,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": true,
-    image: "/parts/upr-aero-std-asm.webp",
+    "image": "/parts/upr-aero-std-asm.webp"
   },
   "upr-bcm-bcm4-str": {
     "msrp": null,
@@ -2396,7 +2396,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": true,
-    image: "/parts/upr-bcm-bcm4-str.jpg",
+    "image": "/parts/upr-bcm-bcm4-str.jpg"
   },
   "upr-solgw-m4-str": {
     "msrp": null,
@@ -2669,7 +2669,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": true,
-    image: "/parts/lgt-arisaka-600.jpg",
+    "image": "/parts/lgt-arisaka-600.jpg"
   },
   "oem-gas-carbine": {
     "msrp": null,
@@ -2765,7 +2765,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": true,
-    image: "/parts/lgt-streamlight-hlx.webp",
+    "image": "/parts/lgt-streamlight-hlx.webp"
   },
   "oem-gas-mid": {
     "msrp": null,
@@ -3581,7 +3581,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": true,
-    image: "/parts/oem-bravo-company-bcm-pnt-trigger.jpg",
+    "image": "/parts/oem-bravo-company-bcm-pnt-trigger.jpg"
   },
   "aero-m4e1-upper": {
     "msrp": null,
@@ -3677,7 +3677,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": true,
-    image: "/parts/ruger-ar556-upper.png",
+    "image": "/parts/ruger-ar556-upper.png"
   },
   "ruger-ar556-barrel": {
     "msrp": null,
@@ -3693,7 +3693,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": true,
-    image: "/parts/ruger-ar556-barrel.png",
+    "image": "/parts/ruger-ar556-barrel.png"
   },
   "ruger-ar556-lower": {
     "msrp": null,
@@ -3709,7 +3709,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": true,
-    image: "/parts/ruger-ar556-lower.png",
+    "image": "/parts/ruger-ar556-lower.png"
   },
   "ruger-ar556-rail": {
     "msrp": null,
@@ -3725,7 +3725,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": true,
-    image: "/parts/ruger-ar556-rail.png",
+    "image": "/parts/ruger-ar556-rail.png"
   },
   "oem-ruger-ruger-single-stage-trigger": {
     "msrp": null,
@@ -3741,7 +3741,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": true,
-    image: "/parts/oem-ruger-ruger-single-stage-trigger.png",
+    "image": "/parts/oem-ruger-ruger-single-stage-trigger.png"
   },
   "oem-ruger-ruger-a2-grip": {
     "msrp": null,
@@ -3757,7 +3757,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": true,
-    image: "/parts/oem-ruger-ruger-a2-grip.png",
+    "image": "/parts/oem-ruger-ruger-a2-grip.png"
   },
   "oem-aero-precision-magpul-moe-sl-grip": {
     "msrp": null,
@@ -3789,7 +3789,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": true,
-    image: "/parts/oem-ruger-ruger-6-position-stock.png",
+    "image": "/parts/oem-ruger-ruger-6-position-stock.png"
   },
   "ruger-ar556-mpr-upper": {
     "msrp": null,
@@ -3805,7 +3805,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": true,
-    image: "/parts/ruger-ar556-mpr-upper.png",
+    "image": "/parts/ruger-ar556-mpr-upper.png"
   },
   "ruger-ar556-sights": {
     "msrp": null,
@@ -3821,7 +3821,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": true,
-    image: "/parts/ruger-ar556-sights.png",
+    "image": "/parts/ruger-ar556-sights.png"
   },
   "ruger-ar556-mpr-barrel": {
     "msrp": null,
@@ -3837,7 +3837,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": true,
-    image: "/parts/ruger-ar556-mpr-barrel.png",
+    "image": "/parts/ruger-ar556-mpr-barrel.png"
   },
   "ruger-ar556-mpr-rail": {
     "msrp": null,
@@ -3853,7 +3853,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": true,
-    image: "/parts/ruger-ar556-mpr-rail.png",
+    "image": "/parts/ruger-ar556-mpr-rail.png"
   },
   "ruger-ar556-mpr-lower": {
     "msrp": null,
@@ -3869,7 +3869,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": true,
-    image: "/parts/ruger-ar556-mpr-lower.png",
+    "image": "/parts/ruger-ar556-mpr-lower.png"
   },
   "oem-ruger-magpul-moe-sl-grip": {
     "msrp": null,
@@ -3885,7 +3885,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": true,
-    image: "/parts/oem-ruger-magpul-moe-sl-grip.png",
+    "image": "/parts/oem-ruger-magpul-moe-sl-grip.png"
   },
   "oem-ruger-ruger-elite-452-2-stage-trigger": {
     "msrp": null,
@@ -3901,7 +3901,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": true,
-    image: "/parts/oem-ruger-ruger-elite-452-2-stage-trigger.png",
+    "image": "/parts/oem-ruger-ruger-elite-452-2-stage-trigger.png"
   },
   "oem-ruger-magpul-moe-sl-stock": {
     "msrp": null,
@@ -3917,7 +3917,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": true,
-    image: "/parts/oem-ruger-magpul-moe-sl-stock.png",
+    "image": "/parts/oem-ruger-magpul-moe-sl-stock.png"
   },
   "oem-ruger-ruger-radial-port-muzzle-brake": {
     "msrp": null,
@@ -3933,7 +3933,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": true,
-    image: "/parts/oem-ruger-ruger-radial-port-muzzle-brake.png",
+    "image": "/parts/oem-ruger-ruger-radial-port-muzzle-brake.png"
   },
   "aero-m4e1-lower": {
     "msrp": null,
@@ -4477,7 +4477,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": true,
-    image: "/parts/colt-cr6920-rail.webp",
+    "image": "/parts/colt-cr6920-rail.webp"
   },
   "colt-cr6920-barrel": {
     "msrp": null,
@@ -4493,7 +4493,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": true,
-    image: "/parts/colt-cr6920-barrel.webp",
+    "image": "/parts/colt-cr6920-barrel.webp"
   },
   "colt-cr6920-lower": {
     "msrp": null,
@@ -4509,7 +4509,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": true,
-    image: "/parts/colt-cr6920-lower.webp",
+    "image": "/parts/colt-cr6920-lower.webp"
   },
   "colt-cr6920-upper": {
     "msrp": null,
@@ -4525,7 +4525,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": true,
-    image: "/parts/colt-cr6920-upper.webp",
+    "image": "/parts/colt-cr6920-upper.webp"
   },
   "oem-colt-colt-single-stage-trigger": {
     "msrp": null,
@@ -4541,7 +4541,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": true,
-    image: "/parts/oem-colt-colt-single-stage-trigger.webp",
+    "image": "/parts/oem-colt-colt-single-stage-trigger.webp"
   },
   "oem-colt-colt-a2-grip": {
     "msrp": null,
@@ -4557,7 +4557,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": true,
-    image: "/parts/oem-colt-colt-a2-grip.webp",
+    "image": "/parts/oem-colt-colt-a2-grip.webp"
   },
   "oem-colt-colt-6-position-stock": {
     "msrp": null,
@@ -4573,7 +4573,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": true,
-    image: "/parts/oem-colt-colt-6-position-stock.webp",
+    "image": "/parts/oem-colt-colt-6-position-stock.webp"
   },
   "iwi-zion-15-lower": {
     "msrp": null,
@@ -4589,7 +4589,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": true,
-    image: "/parts/iwi-zion-15-lower.jpg",
+    "image": "/parts/iwi-zion-15-lower.jpg"
   },
   "iwi-zion-15-upper": {
     "msrp": null,
@@ -4605,7 +4605,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": true,
-    image: "/parts/iwi-zion-15-upper.jpg",
+    "image": "/parts/iwi-zion-15-upper.jpg"
   },
   "iwi-zion-15-barrel": {
     "msrp": null,
@@ -4621,7 +4621,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": true,
-    image: "/parts/iwi-zion-15-barrel.jpg",
+    "image": "/parts/iwi-zion-15-barrel.jpg"
   },
   "iwi-zion-15-rail": {
     "msrp": null,
@@ -4637,7 +4637,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": true,
-    image: "/parts/iwi-zion-15-rail.jpg",
+    "image": "/parts/iwi-zion-15-rail.jpg"
   },
   "oem-iwi-b5-p-grip": {
     "msrp": null,
@@ -4653,7 +4653,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": true,
-    image: "/parts/oem-iwi-b5-p-grip.jpg",
+    "image": "/parts/oem-iwi-b5-p-grip.jpg"
   },
   "oem-iwi-iwi-single-stage-trigger": {
     "msrp": null,
@@ -4669,7 +4669,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": true,
-    image: "/parts/oem-iwi-iwi-single-stage-trigger.jpg",
+    "image": "/parts/oem-iwi-iwi-single-stage-trigger.jpg"
   },
   "geissele-super-duty-barrel": {
     "msrp": null,
@@ -4733,7 +4733,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": true,
-    image: "/parts/oem-iwi-b5-bravo-stock.jpg",
+    "image": "/parts/oem-iwi-b5-bravo-stock.jpg"
   },
   "geissele-super-duty-rail": {
     "msrp": null,
@@ -4989,7 +4989,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": true,
-    image: "/parts/fn-15-srp-g2-upper.png",
+    "image": "/parts/fn-15-srp-g2-upper.png"
   },
   "fn-15-srp-g2-lower": {
     "msrp": null,
@@ -5005,7 +5005,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": true,
-    image: "/parts/fn-15-srp-g2-lower.png",
+    "image": "/parts/fn-15-srp-g2-lower.png"
   },
   "fn-15-srp-g2-barrel": {
     "msrp": null,
@@ -5021,7 +5021,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": true,
-    image: "/parts/fn-15-srp-g2-barrel.png",
+    "image": "/parts/fn-15-srp-g2-barrel.png"
   },
   "fn-15-srp-g2-rail": {
     "msrp": null,
@@ -5037,7 +5037,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": true,
-    image: "/parts/fn-15-srp-g2-rail.png",
+    "image": "/parts/fn-15-srp-g2-rail.png"
   },
   "oem-fn-america-fn-single-stage-trigger": {
     "msrp": null,
@@ -5053,7 +5053,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": true,
-    image: "/parts/oem-fn-america-fn-single-stage-trigger.png",
+    "image": "/parts/oem-fn-america-fn-single-stage-trigger.png"
   },
   "oem-fn-america-fn-collapsible-stock": {
     "msrp": null,
@@ -5069,7 +5069,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": true,
-    image: "/parts/oem-fn-america-fn-collapsible-stock.png",
+    "image": "/parts/oem-fn-america-fn-collapsible-stock.png"
   },
   "oem-fn-america-fn-pistol-grip": {
     "msrp": null,
@@ -5085,7 +5085,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": true,
-    image: "/parts/oem-fn-america-fn-pistol-grip.png",
+    "image": "/parts/oem-fn-america-fn-pistol-grip.png"
   }
 }
 // offers:end

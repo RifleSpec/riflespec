@@ -47,47 +47,56 @@ const parts = await loadCatalogParts()
 const offers = await readOffers()
 console.log(`pricing ${parts.length} parts for ${today}`)
 
-await mapPool(parts, 2, async (part) => {
-  const current = offers[part.id] ?? emptyOffer()
-  const candidates = await candidatePages(part, current)
-  const quotes = []
-  for (const url of candidates) {
-    const page = await loadProduct(part, url)
-    if (!page?.ok) continue
-    const commerce = readCommerce(page.html)
-    if (!current.msrp && commerce.msrp) current.msrp = commerce.msrp
-    for (const offer of commerce.offers) {
-      if (!validPrice(offer.price) || offer.inStock === false) continue
-      quotes.push({
-        price: offer.price,
-        url: page.url,
-        retailer: retailerName(page.url),
-        image: page.image || productImage(page.html, page.url),
-        title: page.title,
-        heading: page.heading,
-      })
+try {
+  await mapPool(parts, 2, async (part) => {
+    const current = offers[part.id] ?? emptyOffer()
+    const storedPrice = current.price
+    try {
+      const candidates = await candidatePages(part, current)
+      const quotes = []
+      for (const url of candidates) {
+        const page = await loadProduct(part, url)
+        if (!page?.ok) continue
+        const commerce = readCommerce(page.html)
+        if (!current.msrp && commerce.msrp) current.msrp = commerce.msrp
+        for (const offer of commerce.offers) {
+          if (!validPrice(offer.price) || offer.inStock === false) continue
+          quotes.push({
+            price: offer.price,
+            url: page.url,
+            retailer: retailerName(page.url),
+            title: page.title,
+            heading: page.heading,
+          })
+        }
+      }
+      quotes.sort((left, right) => left.price - right.price)
+      const best = quotes[0]
+      if (!best || !validPrice(best.price)) {
+        current.price = storedPrice
+        console.warn(`${part.id}  no live price; kept ${storedPrice == null ? "the stored price" : `$${storedPrice}`}`)
+        return
+      }
+      current.price = best.price
+      current.buyUrl = best.url
+      current.bestRetailer = retailerName(best.url)
+      current.inStock = true
+      current.priceUpdatedAt = today
+      const known = new Set((current.retailerUrls ?? []).map((link) => link.url))
+      if (!known.has(best.url)) {
+        current.retailerUrls = [...(current.retailerUrls ?? []), { retailer: current.bestRetailer, url: best.url }].slice(0, 6)
+      }
+      offers[part.id] = current
+      await saveProgress()
+      console.log(`${part.id}  $${best.price.toFixed(2)}  ${current.bestRetailer}`)
+    } catch (error) {
+      current.price = storedPrice
+      console.warn(`${part.id}  page blocked or failed (${error instanceof Error ? error.message : error}); kept ${storedPrice == null ? "the stored price" : `$${storedPrice}`}`)
     }
-  }
-  quotes.sort((left, right) => left.price - right.price)
-  const best = quotes[0]
-  if (!best) {
-    console.log(`${part.id}  no in-stock price`)
-    return
-  }
-  current.price = best.price
-  current.buyUrl = best.url
-  current.bestRetailer = retailerName(best.url)
-  current.inStock = true
-  current.priceUpdatedAt = today
-  const known = new Set((current.retailerUrls ?? []).map((link) => link.url))
-  if (!known.has(best.url)) {
-    current.retailerUrls = [...(current.retailerUrls ?? []), { retailer: current.bestRetailer, url: best.url }].slice(0, 6)
-  }
-  offers[part.id] = current
-  await saveWinningImage(part, current, best)
-  await saveProgress()
-  console.log(`${part.id}  $${best.price.toFixed(2)}  ${current.bestRetailer}`)
-})
+  })
+} catch (error) {
+  console.warn(`price run finished after an unexpected error (${error instanceof Error ? error.message : error})`)
+}
 
 await closeBrowser()
 await saveProgress()
@@ -165,9 +174,15 @@ async function renderHtml(rawUrl) {
   if (!page) return null
   try {
     await page.goto(rawUrl, { waitUntil: "domcontentloaded", timeout: 20000 })
+    await page.waitForTimeout(10000)
     const html = await page.content()
+    if (/just a moment|cf-browser-verification|access denied|captcha|attention required/i.test(html.slice(0, 8000))) {
+      console.warn(`warning: ${rawUrl} still blocked after 10s; keeping the stored price`)
+      return null
+    }
     return { html, url: page.url() }
-  } catch {
+  } catch (error) {
+    console.warn(`warning: ${rawUrl} failed after navigation (${error instanceof Error ? error.message : error}); keeping the stored price`)
     return null
   } finally {
     await page.close().catch(() => {})
