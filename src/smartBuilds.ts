@@ -1,5 +1,6 @@
 import { CAT } from "./categories"
-import { checkCompatibility, isCompleteLower, isCompleteUpper } from "./compatibility"
+import { candidateFits, isCompleteLower, isCompleteUpper } from "./compatibility"
+import { boreFamily, opticClass, statedOpticTube } from "./data/parts"
 import { partWeightOz } from "./format"
 import type { Build, Loadout, Part } from "./types"
 import { partStreetPrice, percentOffMsrp } from "./utils/links"
@@ -23,8 +24,6 @@ const SMART_SLOTS = [
   CAT.optic,
   CAT.opticMount,
 ]
-
-const CLEARANCE_WARNINGS = new Set(["handguard-length", "gas-block-exposed"])
 
 export type SmartGoal = "deal" | "budget" | "lightest" | "rated"
 
@@ -72,10 +71,51 @@ export function generateSmartBuild(parts: Part[], goal: SmartGoal, options?: { s
   for (const category of slots) {
     const ranked = rankCategory(byCategory.get(category) ?? [], goal)
     for (const part of ranked) {
-      if (!fits(part, loadout)) continue
+      if (!candidateFits(part, loadout)) continue
       loadout[category] = { part, owned: false }
       build[category] = { partId: part.part_id, owned: false }
       break
+    }
+  }
+  return finishOptic(build, loadout)
+}
+
+export function settledBuild(parts: Part[], build: Build): Build {
+  const byId = new Map(parts.map((part) => [part.part_id, part]))
+  const loadout: Loadout = {}
+  for (const [category, slot] of Object.entries(build)) {
+    if (!slot) continue
+    const part = byId.get(slot.partId)
+    if (part) loadout[category] = { part, owned: slot.owned }
+  }
+  return finishOptic(build, loadout)
+}
+
+/** Drop a tube optic that has no stated, matching ring so the finished build does not keep a guessed mount. */
+function finishOptic(build: Build, loadout: Loadout): Build {
+  const optic = loadout[CAT.optic]?.part
+  const mount = loadout[CAT.opticMount]?.part
+  if (!optic) {
+    if (build[CAT.opticMount]) {
+      const next = { ...build }
+      delete next[CAT.opticMount]
+      return next
+    }
+    return build
+  }
+  if (opticClass(optic) === "integrated" && build[CAT.opticMount]) {
+    const next = { ...build }
+    delete next[CAT.opticMount]
+    return next
+  }
+  if (opticClass(optic) === "tube") {
+    const opticSize = optic.opticTube ?? statedOpticTube(`${optic.model} ${optic.notes ?? ""}`)
+    const mountSize = mount ? mount.opticTube ?? statedOpticTube(`${mount.model} ${mount.notes ?? ""}`) : null
+    if (!opticSize || opticSize !== mountSize) {
+      const next = { ...build }
+      delete next[CAT.optic]
+      delete next[CAT.opticMount]
+      return next
     }
   }
   return build
@@ -121,7 +161,11 @@ export function buildWeightOz(parts: Part[], build: Build): number {
 
 function rankCategory(parts: Part[], goal: SmartGoal): Part[] {
   const primary = orderParts(parts, goal)
-  if (primary.length > 0 || goal === "rated" || goal === "lightest") return primary
+  if (goal === "lightest") {
+    const chosen = new Set(primary)
+    return [...primary, ...orderParts(parts.filter((part) => !chosen.has(part)), "budget")]
+  }
+  if (primary.length > 0) return primary
   return orderParts(parts, "budget")
 }
 
@@ -147,7 +191,7 @@ function scorePart(part: Part, goal: SmartGoal): number | null {
   }
   if (goal === "budget") {
     const price = partStreetPrice(part)
-    return price == null ? null : price
+    return price == null ? Number.POSITIVE_INFINITY : price
   }
   if (goal === "lightest") {
     if (part.weight_oz == null) return null
@@ -160,11 +204,6 @@ function isBundledReceiver(part: Part): boolean {
   return isCompleteLower(part) || isCompleteUpper(part)
 }
 
-function fits(part: Part, loadout: Loadout): boolean {
-  const fit = checkCompatibility(part, loadout)
-  if (fit.errors.length > 0) return false
-  return !fit.warnings.some((issue) => CLEARANCE_WARNINGS.has(issue.id))
-}
 
 export interface BuildRequest {
   goal: SmartGoal
@@ -180,16 +219,18 @@ const OPTIONAL_SLOTS = [CAT.opticMount, CAT.suppressorMount, CAT.optic, CAT.supp
 
 export function parseBuildRequest(prompt: string): BuildRequest {
   const text = prompt.toLowerCase()
-  const length = text.match(/(\d+(?:\.\d+)?)\s*(?:"|″|in\b|inch)/)
+  const markedLength = text.match(/(\d+(?:\.\d+)?)\s*(?:"|″|in\b|inch)/)
+  const bareLength = text.match(/\b(10(?:\.\d+)?|11\.5|12\.5|13\.\d+|14\.5|16|18|20)\b/)
   const money = text.match(/(?:under|below|less than|<)\s*\$?\s*([\d,]+(?:\.\d+)?)/)
   let gasLength: string | null = null
   if (/mid[-\s]?length/.test(text)) gasLength = "mid-length"
   else if (/pistol[-\s]?length/.test(text)) gasLength = "pistol"
   else if (/rifle[-\s]?length/.test(text)) gasLength = "rifle"
   else if (/carbine/.test(text)) gasLength = "carbine"
+  else if (/recce|\bspr\b|general purpose|\bgp\b/.test(text)) gasLength = "mid-length"
   let optic: BuildRequest["optic"] = null
-  if (/lpvo|1\s*-\s*(?:6|8|10)|variable scope/.test(text)) optic = "lpvo"
-  else if (/red\s*dot|holo|eotech|dot sight/.test(text)) optic = "red-dot"
+  if (/lpvo|1\s*-\s*(?:6|8|10)|variable scope|\bscope\b/.test(text)) optic = "lpvo"
+  else if (/red\s*dot|holo|holograph|eotech|prism|dot sight/.test(text)) optic = "red-dot"
   let caliber: string | null = null
   if (/300\s*blackout|300\s*blk|\.300/.test(text)) caliber = "300"
   else if (/5\.56|556|223/.test(text)) caliber = "556"
@@ -197,9 +238,11 @@ export function parseBuildRequest(prompt: string): BuildRequest {
   if (/light|feather|ultralight/.test(text)) goal = "lightest"
   else if (/duty|hard use|highest rated|best rated/.test(text)) goal = "rated"
   else if (/budget|cheap|affordable/.test(text) || money) goal = "budget"
+  let barrelLength = markedLength ? Number(markedLength[1]) : bareLength ? Number(bareLength[1]) : null
+  if (barrelLength == null && /recce|\bspr\b|general purpose|\bgp\b/.test(text)) barrelLength = 16
   return {
     goal,
-    barrelLength: length ? Number(length[1]) : null,
+    barrelLength,
     gasLength,
     optic,
     suppressed: /suppress|silencer|\bcan\b/.test(text),
@@ -235,7 +278,16 @@ function partMatchesRequest(part: Part, request: BuildRequest): boolean {
   }
   if (request.gasLength && (part.category === CAT.barrel || part.category === CAT.gasTube)) {
     const gas = (part.gas_length ?? "").toLowerCase()
-    if (gas && !gas.includes(request.gasLength)) return false
+    if (!gas.includes(request.gasLength)) return false
+  }
+  const family = boreFamily(part.caliber ?? blob)
+  if (request.caliber === "300" && (part.category === CAT.barrel || part.category === CAT.muzzle)) {
+    if (family !== "300") return false
+  }
+  if (request.caliber === "300" && part.category === CAT.bcg && family && family !== "300" && family !== "556") return false
+  if (request.caliber === "300" && part.category === CAT.magazine && family && family !== "300" && family !== "556") return false
+  if (request.caliber === "556" && (part.category === CAT.barrel || part.category === CAT.muzzle || part.category === CAT.magazine || part.category === CAT.bcg)) {
+    if (family && family !== "556") return false
   }
   if (part.category === CAT.optic && request.optic === "lpvo") {
     if (!/lpvo|1-6|1-8|1-10|scope/.test(blob)) return false
@@ -260,7 +312,9 @@ function resolveBarrelLength(parts: Part[], request: BuildRequest): BuildRequest
   )
   if (exact) return request
   const closest = closestBarrel(parts, request)
-  return closest?.barrel_length_in == null ? request : { ...request, barrelLength: closest.barrel_length_in }
+  if (closest?.barrel_length_in == null) return request
+  if (Math.abs(closest.barrel_length_in - (request.barrelLength ?? 0)) > 1) return request
+  return { ...request, barrelLength: closest.barrel_length_in }
 }
 
 function closestBarrel(parts: Part[], request: BuildRequest): Part | null {

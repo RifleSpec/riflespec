@@ -1,5 +1,6 @@
 import { CAT } from "./categories"
-import { checkCompatibility } from "./compatibility"
+import { candidateFits } from "./compatibility"
+import { settledBuild } from "./smartBuilds"
 import type { Build, Loadout, Part } from "./types"
 
 /** Handguard is chosen before rail-mounted accessories so the cheapest light or grip still has to match it. */
@@ -51,11 +52,11 @@ export function generateBudgetBuild(parts: Part[]): Build {
   for (const category of PICK_ORDER) {
     for (const part of byCategory.get(category) ?? []) {
       if (part.isOemStock) continue
-      if (checkCompatibility(part, loadout).errors.length > 0) continue
+      if (!candidateFits(part, loadout)) continue
       loadout[category] = { part, owned: false }
       build[category] = { partId: part.part_id, owned: false }
       break
     }
   }
-  return build
+  return settledBuild(parts, build)
 }

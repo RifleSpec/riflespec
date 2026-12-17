@@ -657,7 +657,8 @@ describe("smart builds", () => {
     const midTube = part({ part_id: "tube-mid", category: CAT.gasTube, gas_length: "mid-length", lowest_price: 8, weight_oz: 1 })
     const rail = part({ part_id: "rail-10", category: CAT.handguard, handguard_length_in: 10.5, lowest_price: 90, weight_oz: 7 })
     const can = part({ part_id: "hub-can", category: CAT.suppressor, hubCompatible: true, lowest_price: 500, weight_oz: 12, model: "HUB suppressor" })
-    const lpvo = part({ part_id: "lpvo", category: CAT.optic, model: "1-6 LPVO", lowest_price: 300, weight_oz: 18, rating: 4.6 })
+    const lpvo = part({ part_id: "lpvo", category: CAT.optic, model: "1-6 LPVO", notes: "30mm tube", lowest_price: 300, weight_oz: 18, rating: 4.6 })
+    const lpvoMount = part({ part_id: "mount-30", category: CAT.opticMount, model: "30mm Cantilever Mount", notes: "30mm tube", lowest_price: 120, weight_oz: 6 })
     const dot = part({ part_id: "dot", category: CAT.optic, model: "Red Dot", lowest_price: 100, weight_oz: 4, rating: 4.9 })
     const light = generateRequestedBuild(
       [short, factoryShort, long, carbineTube, midTube, rail, can],
@@ -666,10 +667,42 @@ describe("smart builds", () => {
     expect(light[CAT.barrel]?.partId).toBe("b115")
     expect(light[CAT.gasTube]?.partId).toBe("tube-car")
     expect(light[CAT.suppressor]?.partId).toBe("hub-can")
-    const duty = generateRequestedBuild([long, short, carbineTube, midTube, lpvo, dot], "duty mid-length rifle with LPVO")
+    const duty = generateRequestedBuild([long, short, carbineTube, midTube, lpvo, lpvoMount, dot], "duty mid-length rifle with LPVO")
     expect(duty[CAT.barrel]?.partId).toBe("b16")
     expect(duty[CAT.gasTube]?.partId).toBe("tube-mid")
     expect(duty[CAT.optic]?.partId).toBe("lpvo")
+    expect(duty[CAT.opticMount]?.partId).toBe("mount-30")
+  })
+
+  it("keeps catalog presets and generated builds free of warnings", () => {
+    const prompts = [
+      "budget 16 inch 5.56 carbine",
+      "CQB 11.5 red dot",
+      "general purpose 16 mid-length rifle",
+      "recce 16 mid-length LPVO",
+      "precision 18 inch rifle-length scope",
+      "budget 10.5 pistol red dot",
+      "lightweight 14.5 suppressed 5.56 under $2000",
+      "300 blackout 9 inch pistol",
+      "duty mid-length rifle with LPVO",
+      "cheap 16 inch rifle with red dot",
+    ]
+    const builds = [
+      generateBudgetBuild(CATALOG_PARTS),
+      ...(["deal", "budget", "lightest", "rated"] as const).map((goal) => generateSmartBuild(CATALOG_PARTS, goal)),
+      ...prompts.map((prompt) => generateRequestedBuild(CATALOG_PARTS, prompt)),
+    ]
+    for (const build of builds) {
+      const next: Loadout = {}
+      for (const slot of Object.values(build)) {
+        if (!slot) continue
+        const found = CATALOG_PARTS.find((part) => part.part_id === slot.partId)
+        if (!found) continue
+        next[found.category] = { part: found, owned: slot.owned }
+      }
+      const problems = evaluate(next).issues.filter((issue) => issue.severity === "error" || issue.severity === "warning")
+      expect(problems.map((issue) => issue.title)).toEqual([])
+    }
   })
 
   it("counts dollars off MSRP for the deal build", () => {
@@ -694,7 +727,7 @@ describe("factory rifles", () => {
       const evaluation = evaluate(loadout)
       expect(evaluation.price, rifle.id).toBe(0)
       expect(
-        evaluation.issues.filter((issue) => issue.severity === "error").map((issue) => issue.title),
+        evaluation.issues.filter((issue) => issue.severity === "error" || issue.severity === "warning").map((issue) => issue.title),
         rifle.id,
       ).toEqual([])
     }

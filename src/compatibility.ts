@@ -744,6 +744,34 @@ export function selectionConflict(candidate: Part, loadout: Loadout): string | n
   return checkCompatibility(candidate, loadout).errors[0]?.title ?? null
 }
 
+const PENDING_WARNINGS = new Set(["optic-mount", "hub-missing-mount"])
+
+/** A part may be added only when it does not create a hard conflict or a warning the later slots cannot clear. */
+export function candidateFits(part: Part, loadout: Loadout): boolean {
+  if (part.category === CAT.opticMount) {
+    const optic = pick(loadout, CAT.optic)
+    if (!optic || opticClass(optic) !== "tube") return false
+    const opticSize = tubeSize(optic)
+    const mountSize = tubeSize(part)
+    if (!opticSize || !mountSize || opticSize !== mountSize) return false
+  }
+  const barrel = pick(loadout, CAT.barrel)
+  if ((part.category === CAT.gasTube || part.category === CAT.gasBlock) && !barrel) return false
+  if (part.category === CAT.gasTube && barrel?.gas_length && !part.gas_length) return false
+  if (part.category === CAT.muzzle && barrel) {
+    const barrelText = `${barrel.caliber ?? ""} ${barrel.model} ${barrel.notes ?? ""}`
+    const muzzleThread = `${part.thread_pitch ?? ""} ${part.model} ${part.notes ?? ""}`
+    const barrelIs556 = /5\.56|\.223/.test(barrelText)
+    const muzzleIs308Thread = /5\/8\s*[-x]\s*24/.test(muzzleThread)
+    if (barrelIs556 && muzzleIs308Thread) return false
+  }
+  const handguard = pick(loadout, CAT.handguard)
+  if (handguard && (RAIL_ACCESSORIES as readonly string[]).includes(part.category) && railInterfaces(part).length === 0) return false
+  const fit = checkCompatibility(part, loadout)
+  if (fit.errors.length > 0) return false
+  return !fit.warnings.some((issue) => !PENDING_WARNINGS.has(issue.id))
+}
+
 function specText(part: Part): string {
   return `${part.model} ${part.notes ?? ""} ${part.receiver_spec ?? ""}`
 }

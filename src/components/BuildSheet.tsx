@@ -42,6 +42,21 @@ const SUBGROUPS: Record<string, { id: string; title: string; categories: string[
   ],
 }
 
+const OPEN_SECTIONS = { core: true, optics: true, gear: true, "gear-cleaning": true, other: true }
+
+/** A factory rifle opens Core Rifle with its rows closed, and opens every later section. */
+function factoryCollapse(loadout: Loadout): { open: Record<string, boolean>; groups: Record<string, boolean> } | null {
+  const oem = Object.values(loadout).filter((slot) => slot?.owned && slot.part.isOemStock).length
+  if (oem < 4) return null
+  const groups: Record<string, boolean> = {}
+  for (const group of CORE_GROUPS) groups[group.id] = false
+  for (const group of Object.values(SUBGROUPS).flat()) groups[group.id] = true
+  return {
+    open: { core: true, optics: true, gear: true, "gear-cleaning": true, other: true },
+    groups,
+  }
+}
+
 function SuppressorShortcut({ onClick }: { onClick: () => void }) {
   return (
     <p className="text-center text-xs">
@@ -296,14 +311,8 @@ export function BuildSheet({
   const sections = extras.length
     ? [...SECTIONS, { id: "other", index: "05", title: "Other", categories: extras }]
     : SECTIONS
-  const [open, setOpen] = useState<Record<string, boolean>>({
-    core: true,
-    optics: true,
-    gear: true,
-    "gear-cleaning": true,
-    other: true,
-  })
-  const [groupsOpen, setGroupsOpen] = useState<Record<string, boolean>>({})
+  const [open, setOpen] = useState<Record<string, boolean>>(() => factoryCollapse(loadout)?.open ?? OPEN_SECTIONS)
+  const [groupsOpen, setGroupsOpen] = useState<Record<string, boolean>>(() => factoryCollapse(loadout)?.groups ?? {})
   const [pulse, setPulse] = useState<{ token: number; scroll: string; cards: readonly string[] } | null>(null)
   const hidden = hiddenCategories(loadout)
   const previousFactory = useRef("")
@@ -316,11 +325,20 @@ export function BuildSheet({
     const previous = previousFactory.current ? previousFactory.current.split(",") : []
     previousFactory.current = factoryKey
     const currentIds = factoryKey ? factoryKey.split(",") : []
-    const removedOnly = currentIds.length > 0 && currentIds.every((id) => previous.includes(id))
-    if (currentIds.length < 4 || removedOnly) return
-    setOpen({ core: true, optics: true, gear: true, "gear-cleaning": true, other: true })
-    setGroupsOpen({})
-  }, [factoryKey])
+    const removedOnly = currentIds.length > 0 && currentIds.every((id) => previous.includes(id)) && currentIds.length <= previous.length
+    if (removedOnly) return
+    if (currentIds.length < 4) {
+      if (previous.length >= 4) {
+        setOpen(OPEN_SECTIONS)
+        setGroupsOpen({})
+      }
+      return
+    }
+    const collapsed = factoryCollapse(loadout)
+    if (!collapsed) return
+    setOpen((current) => ({ ...current, ...collapsed.open }))
+    setGroupsOpen((current) => ({ ...current, ...collapsed.groups }))
+  }, [factoryKey, loadout])
 
   useEffect(() => {
     if (!pulse) return
