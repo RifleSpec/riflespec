@@ -36,6 +36,10 @@ export interface Part {
   lowest_price: number | null
   /** Manufacturer list price. Street price stays on lowest_price. */
   msrp?: number | null
+  /** Exact price text when the note gave a range instead of one number. */
+  priceLabel?: string | null
+  /** Premade assembly. Kept in the catalog and hidden from Build Your Own. */
+  excludeFromBuilder?: boolean
   retailer_name: string | null
   retailer_url: string | null
   price_updated_at: string | null

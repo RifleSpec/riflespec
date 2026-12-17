@@ -86,10 +86,7 @@ export function toSafeRetailUrl(raw: string, query = ""): string {
     return fallback ? searchUrl("primaryarms.com", fallback) : ""
   }
   if (isSearchUrl(url)) return searchUrl(host, searchParam(url) || fallback)
-  const slug = decodeQuery(url.pathname.split("/").filter(Boolean).pop() || "")
-    .replace(/\.(html|htm|php|aspx)$/i, "")
-    .replace(/[-_]+/g, " ")
-  return searchUrl(host, fallback || slug)
+  return raw
 }
 
 /** Outbound product links. Affiliate parameters can be added here later. */

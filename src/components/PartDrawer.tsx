@@ -3,12 +3,12 @@ import { CAT } from "../categories"
 import { checkCompatibility, isDirectThreadSuppressor, mountRelation, type MountRelation } from "../compatibility"
 import { getPartImageSrc } from "../partImage"
 import { cx } from "../cx"
-import { formatMoney, formatOz, inlineSpecs, partWeightOz } from "../format"
+import { formatMoney, formatPartPrice, formatPartWeight, inlineSpecs } from "../format"
 import type { Loadout, Part } from "../types"
 import { bestDealId } from "../smartBuilds"
 import { AffiliateNotice } from "./AffiliateNotice"
 import { RetailerLink } from "./RetailerLink"
-import { buildAffiliateUrl, partBuyUrl, partRetailerLabel, partStreetPrice, percentOffMsrp, retailerFromUrl, visibleMsrp } from "../utils/links"
+import { buildAffiliateUrl, partBuyUrl, partRetailerLabel, percentOffMsrp, retailerFromUrl, visibleMsrp } from "../utils/links"
 
 type SortKey = "price-asc" | "price-desc" | "weight-asc" | "weight-desc" | "rating-desc" | "brand-asc"
 
@@ -173,7 +173,7 @@ export function PartDrawer({
   }, [onClose])
 
   const inCategory = useMemo(
-    () => parts.filter((part) => part.category === category),
+    () => parts.filter((part) => part.category === category && !part.isOemStock && !part.excludeFromBuilder),
     [parts, category],
   )
   const brands = useMemo(
@@ -378,7 +378,7 @@ export function PartDrawer({
                       </div>
                       <div className="shrink-0 pr-1 text-right">
                         <p className="nums font-mono text-base text-white">
-                          {partStreetPrice(part) == null ? "—" : formatMoney(partStreetPrice(part) ?? 0)}
+                          {formatPartPrice(part)}
                         </p>
                         {percentOffMsrp(part) != null && (
                           <p className="text-[11px] font-semibold text-emerald-300">{percentOffMsrp(part)}% off MSRP</p>
@@ -386,7 +386,7 @@ export function PartDrawer({
                         {visibleMsrp(part) != null && (
                           <p className="nums font-mono text-[11px] text-mute">MSRP {formatMoney(visibleMsrp(part) ?? 0)}</p>
                         )}
-                        <p className="nums font-mono text-xs text-steel">{formatOz(partWeightOz(part))} oz</p>
+                        <p className="nums font-mono text-xs text-steel">{formatPartWeight(part)}</p>
                       </div>
                     </div>
                     <div className="mt-2 flex flex-wrap gap-1.5">

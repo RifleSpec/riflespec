@@ -29,7 +29,7 @@ const CLEARANCE_WARNINGS = new Set(["handguard-length", "gas-block-exposed"])
 export type SmartGoal = "deal" | "budget" | "lightest" | "rated"
 
 export function isBuyable(part: Part): boolean {
-  return part.isOemStock !== true && part.oemOnly !== true
+  return part.isOemStock !== true && part.oemOnly !== true && part.excludeFromBuilder !== true
 }
 
 /** Raw discount used to rank deals. Null unless the card would show MSRP and a percent off. */

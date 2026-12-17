@@ -80,7 +80,7 @@ export function formatBuildList(loadout: Loadout, evaluation: Evaluation): strin
       if (!selection) return []
       const specs = inlineSpecs(selection.part)
       const street = selection.part.price ?? selection.part.lowest_price
-      const price = selection.owned ? "Owned" : street == null ? "No price" : formatMoney(street)
+      const price = selection.owned ? "Owned" : selection.part.priceLabel ?? (street == null ? "Check Price" : formatMoney(street))
       const buyUrl = buildAffiliateUrl(partBuyUrl(selection.part))
       const retailer = buyUrl
         ? `[at ${partRetailerLabel(selection.part)}](${buyUrl})`
@@ -88,7 +88,7 @@ export function formatBuildList(loadout: Loadout, evaluation: Evaluation): strin
       const bits = [
         `**${category}:** ${selection.part.brand} ${selection.part.model}`,
         specs.length ? specs.join(" · ") : "",
-        `${formatOz(partWeightOz(selection.part))} oz`,
+        selection.part.weight_oz == null ? "NEEDS_VERIFY" : `${formatOz(partWeightOz(selection.part))} oz`,
         price,
         retailer ?? "",
       ].filter(Boolean)

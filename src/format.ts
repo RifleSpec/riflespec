@@ -18,6 +18,18 @@ export function formatWeightPair(totalOz: number): string {
   return `${pounds} ${unit} ${trimNumber(ounces)} oz`
 }
 
+export function formatPartWeight(part: Part): string {
+  if (part.weight_oz == null) return "NEEDS_VERIFY"
+  return `${formatOz(part.weight_oz)} oz`
+}
+
+export function formatPartPrice(part: Pick<Part, "price" | "lowest_price" | "priceLabel">): string {
+  if (part.priceLabel) return part.priceLabel
+  const price = part.price ?? part.lowest_price
+  if (price == null) return "Check Price"
+  return formatMoney(price)
+}
+
 export function formatMoney(value: number): string {
   const safe = Number.isFinite(value) ? value : 0
   return safe.toLocaleString("en-US", { style: "currency", currency: "USD" })

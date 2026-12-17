@@ -1214,22 +1214,6 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
   },
-  "lwr-aero-gen2-blk": {
-    "msrp": null,
-    "retailerUrls": [
-      {
-        "retailer": "AR15Discounts",
-        "url": "https://ar15discounts.com/?s=Aero%20Precision%20AR-15%20Gen%202%20Stripped%20Lower&post_type=product"
-      }
-    ],
-    "price": null,
-    "bestRetailer": "AR15Discounts",
-    "buyUrl": "https://ar15discounts.com/?s=Aero%20Precision%20AR-15%20Gen%202%20Stripped%20Lower&post_type=product",
-    "inStock": false,
-    "priceUpdatedAt": "2026-12-16",
-    "photoVerified": true,
-    image: "/parts/lwr-aero-gen2-blk.jpg",
-  },
   "lpk-solgw-blaster": {
     "msrp": null,
     "image": "/parts/renders/lpk.svg",
@@ -1277,102 +1261,6 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": true,
     image: "/parts/lpk-aero-complete.jpg",
-  },
-  "lwr-aero-m4e1-blk": {
-    "msrp": null,
-    "retailerUrls": [
-      {
-        "retailer": "AR15Discounts",
-        "url": "https://ar15discounts.com/?s=Aero%20Precision%20M4E1%20Stripped%20Lower%20Receiver&post_type=product"
-      }
-    ],
-    "price": null,
-    "bestRetailer": "AR15Discounts",
-    "buyUrl": "https://ar15discounts.com/?s=Aero%20Precision%20M4E1%20Stripped%20Lower%20Receiver&post_type=product",
-    "inStock": false,
-    "priceUpdatedAt": "2026-12-16",
-    "photoVerified": true,
-    image: "/parts/lwr-aero-m4e1-blk.jpg",
-  },
-  "lwr-psa-moe-ept-blk": {
-    "msrp": null,
-    "image": "/parts/renders/lower-forged.svg",
-    "retailerUrls": [
-      {
-        "retailer": "Palmetto State Armory",
-        "url": "https://palmettostatearmory.com/catalogsearch/result/?q=Palmetto%20State%20Armory%20PSA%20AR-15%20Complete%20Stealth"
-      }
-    ],
-    "price": null,
-    "bestRetailer": "Palmetto State Armory",
-    "buyUrl": "https://palmettostatearmory.com/catalogsearch/result/?q=Palmetto%20State%20Armory%20PSA%20AR-15%20Complete%20Stealth",
-    "inStock": false,
-    "priceUpdatedAt": "2026-12-16",
-    "photoVerified": false
-  },
-  "lwr-psa-stealth-str": {
-    "msrp": null,
-    "image": "/parts/renders/lower-forged.svg",
-    "retailerUrls": [
-      {
-        "retailer": "Palmetto State Armory",
-        "url": "https://palmettostatearmory.com/catalogsearch/result/?q=Palmetto%20State%20Armory%20PSA%20AR-15%20Stealth%20Stripped"
-      }
-    ],
-    "price": null,
-    "bestRetailer": "Palmetto State Armory",
-    "buyUrl": "https://palmettostatearmory.com/catalogsearch/result/?q=Palmetto%20State%20Armory%20PSA%20AR-15%20Stealth%20Stripped",
-    "inStock": false,
-    "priceUpdatedAt": "2026-12-16",
-    "photoVerified": false
-  },
-  "lwr-bcm-cosmetic-comp": {
-    "msrp": null,
-    "image": "/parts/renders/lower-forged.svg",
-    "retailerUrls": [
-      {
-        "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/search?keywords=Bravo%20Company%20BCM%20Lower%20Receiver%20Group%20w"
-      }
-    ],
-    "price": null,
-    "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/search?keywords=Bravo%20Company%20BCM%20Lower%20Receiver%20Group%20w",
-    "inStock": false,
-    "priceUpdatedAt": "2026-12-16",
-    "photoVerified": false
-  },
-  "lwr-geissele-superduty": {
-    "msrp": null,
-    "image": "/parts/renders/lower-forged.svg",
-    "retailerUrls": [
-      {
-        "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/search?keywords=Geissele%20Super%20Duty%20Stripped%20Lower%20Receiver"
-      }
-    ],
-    "price": null,
-    "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/search?keywords=Geissele%20Super%20Duty%20Stripped%20Lower%20Receiver",
-    "inStock": false,
-    "priceUpdatedAt": "2026-12-16",
-    "photoVerified": false
-  },
-  "lwr-radian-adac15": {
-    "msrp": null,
-    "image": "/parts/renders/lower-billet.svg",
-    "retailerUrls": [
-      {
-        "retailer": "Primary Arms",
-        "url": "https://www.primaryarms.com/search?keywords=Radian%20Weapons%20AX556%20ADAC%20Stripped%20Ambidextrous%20Lower"
-      }
-    ],
-    "price": null,
-    "bestRetailer": "Primary Arms",
-    "buyUrl": "https://www.primaryarms.com/search?keywords=Radian%20Weapons%20AX556%20ADAC%20Stripped%20Ambidextrous%20Lower",
-    "inStock": false,
-    "priceUpdatedAt": "2026-12-16",
-    "photoVerified": false
   },
   "mag-magpul-pmag-m2": {
     "msrp": null,
@@ -1613,22 +1501,6 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "inStock": false,
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": false
-  },
-  "lwr-anderson-am15-str": {
-    "msrp": null,
-    "retailerUrls": [
-      {
-        "retailer": "AR15Discounts",
-        "url": "https://ar15discounts.com/?s=Anderson%20Manufacturing%20AM-15%20Stripped%20Lower%20Receiver&post_type=product"
-      }
-    ],
-    "price": null,
-    "bestRetailer": "AR15Discounts",
-    "buyUrl": "https://ar15discounts.com/?s=Anderson%20Manufacturing%20AM-15%20Stripped%20Lower%20Receiver&post_type=product",
-    "inStock": false,
-    "priceUpdatedAt": "2026-12-16",
-    "photoVerified": true,
-    image: "/parts/lwr-anderson-am15-str.webp",
   },
   "mnt-aero-ultralight-30mm": {
     "msrp": null,

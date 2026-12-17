@@ -2,7 +2,7 @@
 import { applyPartOffer } from "./offers"
 import type { Part } from "../types"
 import { FACTORY_PARTS } from "./factoryParts"
-import { PART_IMAGES } from "./part-images"
+import { VERIFIED_PARTS } from "./verifiedCatalog"
 
 export const MOUNT = {
   socom: "SureFire SOCOM",
@@ -130,11 +130,11 @@ export function applySpecMetadata(part: Part): Part {
   }
   if (next.category === CAT.buffer && !next.bufferWeight) {
     const text = `${next.model} ${next.notes ?? ""}`
-    if (/a5h2/i.test(text)) next.bufferWeight = "A5H2"
-    else if (/\bh3\b/i.test(text)) next.bufferWeight = "H3"
-    else if (/\bh2\b/i.test(text)) next.bufferWeight = "H2"
-    else if (/\bh1\b/i.test(text)) next.bufferWeight = "H1"
-    else if (/carbine/i.test(text)) next.bufferWeight = "Carbine"
+    const labeled = ["H3", "H2", "H1"].filter((weight) => new RegExp(`\\b${weight}\\b`, "i").test(text))
+    if (labeled.length === 1) next.bufferWeight = labeled[0]
+    else if (/a5h2/i.test(text)) next.bufferWeight = "A5H2"
+    else if (/\bh\b/i.test(text) && /buffer/i.test(text)) next.bufferWeight = "H"
+    else if (/carbine/i.test(text) && !/heavy/i.test(text)) next.bufferWeight = "Carbine"
   }
   if (next.category === CAT.cleaning && !(next.weight_oz != null && next.weight_oz > 0)) {
     const weight = CLEANING_WEIGHT_OZ[next.part_id]
@@ -261,85 +261,33 @@ export const RETAILER_URLS: Record<string, string> = {
   "upr-bcm-bcm4-str": "https://bravocompanyusa.com/bcm-m4-upper-receiver-assembly-w-laser-t-markings/",
 }
 
-function searchUrl(query: string): string {
-  return `https://www.primaryarms.com/search?keywords=${encodeURIComponent(query)}`
-}
-
-function listedPart(
-  partId: string,
-  category: string,
-  brand: string,
-  model: string,
-  weightOz: number,
-  price: number,
-  msrp: number,
-  mount: string,
-  query: string,
-  image: string | null = null,
-): Part {
-  return {
-    part_id: partId,
-    category,
-    brand,
-    model,
-    platform: "AR-15",
-    receiver_spec: mount,
-    barrel_length_in: null,
-    gas_length: null,
-    gas_journal_in: null,
-    handguard_length_in: null,
-    thread_pitch: null,
-    buffer_system: null,
-    weight_oz: weightOz,
-    lowest_price: price,
-    msrp,
-    retailer_name: "Primary Arms",
-    retailer_url: searchUrl(query),
-    price_updated_at: null,
-    rating: null,
-    review_count: null,
-    image_url: CATALOG_IMAGES[partId] ?? image ?? PART_IMAGES[partId] ?? null,
-    image: CATALOG_IMAGES[partId] ?? image,
-    railMount: normalizeRail(mount),
-    notes: mount,
-  }
-}
-
-/** Foregrips, cleaning gear, and factory OEM parts merged with the Parts table. */
 export const CATALOG_PARTS: Part[] = [
-  listedPart("fg-mvg", CAT.foregrip, "Magpul", "MVG MOE Vertical Grip", 1.6, 21.95, 26.95, "M-LOK", "Magpul MVG MOE vertical grip M-LOK", "/parts/fg-mvg.jpg"),
-  listedPart("fg-rvg", CAT.foregrip, "Magpul", "RVG Rail Vertical Grip", 2.9, 24.95, 34.95, "Picatinny", "Magpul RVG rail vertical grip", "/parts/fg-rvg.jpg"),
-  listedPart("fg-afg", CAT.foregrip, "Magpul", "AFG-2 Angled Fore Grip", 2.2, 24.95, 34.95, "M-LOK", "Magpul AFG-2 angled fore grip M-LOK", "/parts/fg-afg.jpg"),
-  listedPart("fg-bcm-vg", CAT.foregrip, "Bravo Company", "Gunfighter Vertical Grip Mod 3", 1.9, 19.95, 24.95, "M-LOK", "BCM Gunfighter vertical grip Mod 3 M-LOK", "/parts/fg-bcm-vg.jpg"),
-  listedPart("fg-kag", CAT.foregrip, "Bravo Company", "KAG Kinesthetic Angled Grip", 1.7, 19.95, 24.95, "M-LOK", "BCM KAG angled grip M-LOK", "/parts/fg-kag.jpg"),
-  listedPart("fg-handstop", CAT.foregrip, "Magpul", "M-LOK Hand Stop Kit", 1.2, 18.95, 24.95, "M-LOK", "Magpul M-LOK hand stop kit", "/parts/fg-handstop.jpg"),
-  listedPart("fg-anchor", CAT.foregrip, "RailScales", "Anchor Handstop", 0.6, 35.95, 42, "M-LOK", "RailScales Anchor handstop M-LOK"),
-  listedPart("fg-handbrake", CAT.foregrip, "Emissary Development", "Handbrake M-LOK Handstop", 1.4, 32, 36, "M-LOK", "Emissary Handbrake M-LOK", "/parts/fg-handbrake.jpg"),
-  listedPart("fg-stub", CAT.foregrip, "TangoDown", "BGV-MK46K Stubby Vertical Foregrip", 2.4, 31, 39, "Picatinny", "TangoDown BGV-MK46K stubby vertical grip"),
-  listedPart("fg-link", CAT.foregrip, "Strike Industries", "LINK Angled Foregrip", 2.1, 27.95, 34.95, "M-LOK", "Strike Industries LINK angled foregrip M-LOK", "/parts/fg-link.jpg"),
-  listedPart("cl-boresnake", CAT.cleaning, "Hoppe's", "BoreSnake 5.56/.223", 1.5, 14.99, 17.99, "Bore snake", "Hoppe's BoreSnake 5.56", "/parts/cl-boresnake.jpg"),
-  listedPart("cl-ripcord", CAT.cleaning, "Otis Technology", "Ripcord .223/5.56", 1.2, 16.99, 19.99, "Bore snake", "Otis Ripcord 223 5.56"),
-  listedPart("cl-clp", CAT.cleaning, "Breakthrough Clean", "Battle Born CLP 4 oz", 6, 12.99, 15.95, "CLP", "Breakthrough Clean Battle Born CLP"),
-  listedPart("cl-ewl", CAT.cleaning, "Slip 2000", "EWL Lubricant 4 oz", 6, 11.99, 14.95, "Lubricant", "Slip 2000 EWL 4oz", "/parts/cl-ewl.jpg"),
-  listedPart("cl-gunboss", CAT.cleaning, "Real Avid", "Gun Boss AR-15 Cleaning Kit", 18, 34.99, 39.99, "Cleaning kit", "Real Avid Gun Boss AR-15 cleaning kit", "/parts/cl-gunboss.jpg"),
-  listedPart("cl-otis-kit", CAT.cleaning, "Otis Technology", "Elite AR Cleaning Kit", 24, 49.99, 59.99, "Cleaning kit", "Otis Elite AR cleaning kit"),
-  listedPart("cl-chamber", CAT.cleaning, "Dewey", "AR-15 Chamber Brush", 0.8, 8.99, 11.99, "Chamber brush", "Dewey AR-15 chamber brush"),
-  listedPart("cl-picks", CAT.cleaning, "Real Avid", "Accu-Grip Picks", 1.5, 12.99, 14.99, "Picks", "Real Avid Accu-Grip picks"),
-  listedPart("cl-mat", CAT.cleaning, "Real Avid", "Universal Smart Cleaning Mat", 28, 29.99, 34.99, "Cleaning mat", "Real Avid Universal Smart Mat"),
-  ...FACTORY_PARTS,
-].map((part) => {
-  const photo = CATALOG_IMAGES[part.part_id] ?? part.image ?? null
-  return applyPartOffer(
-    applySpecMetadata(
-      applyRailMetadata(
-        applyMountMetadata({
+  ...VERIFIED_PARTS.map((part) =>
+    applyPartOffer(
+      applySpecMetadata(
+        applyRailMetadata({
           ...part,
-        image: photo,
-        image_url: photo ?? part.image_url,
-        msrp: CATALOG_MSRP[part.part_id] ?? part.msrp,
-        retailer_url: RETAILER_URLS[part.part_id] ?? part.retailer_url,
+          image: null,
+          image_url: null,
+          msrp: null,
         }),
       ),
     ),
-  )
-})
+  ),
+  ...FACTORY_PARTS.map((part) => {
+    const photo = CATALOG_IMAGES[part.part_id] ?? part.image ?? null
+    return applyPartOffer(
+      applySpecMetadata(
+        applyRailMetadata(
+          applyMountMetadata({
+            ...part,
+            image: photo,
+            image_url: photo ?? part.image_url,
+            msrp: CATALOG_MSRP[part.part_id] ?? part.msrp,
+            retailer_url: RETAILER_URLS[part.part_id] ?? part.retailer_url,
+          }),
+        ),
+      ),
+    )
+  }),
+]

@@ -4,7 +4,7 @@ import { ALL_CATEGORIES, CAT, CORE_GROUPS, SECTIONS, extraCategories } from "../
 import { hiddenCategories, isCompleteLower, isDirectThreadSuppressor, muzzleFitsSuppressor } from "../compatibility"
 import { isQdMountSystem } from "../data/parts"
 import { cx } from "../cx"
-import { formatMoney, formatOz, inlineSpecs, partWeightOz } from "../format"
+import { formatMoney, formatPartPrice, formatPartWeight, inlineSpecs } from "../format"
 import type { Issue, Loadout, Part, Severity } from "../types"
 import { AffiliateNotice } from "./AffiliateNotice"
 import { RetailerLink } from "./RetailerLink"
@@ -189,10 +189,10 @@ function SlotRow({
             )}
           </div>
           <div className="flex flex-wrap items-center gap-x-3 gap-y-2 md:justify-end">
-            <div className="nums text-right font-mono text-sm text-steel">{formatOz(partWeightOz(selection.part))} oz</div>
+            <div className="nums text-right font-mono text-sm text-steel">{formatPartWeight(selection.part)}</div>
             <div className="text-right">
               <div className="nums font-mono text-sm text-white">
-                {selection.owned ? "Owned" : partStreetPrice(selection.part) == null ? "—" : formatMoney(partStreetPrice(selection.part) ?? 0)}
+                {selection.owned ? "Owned" : formatPartPrice(selection.part)}
               </div>
               {selection.owned && partStreetPrice(selection.part) != null && (
                 <div className="nums font-mono text-[11px] text-mute line-through">{formatMoney(partStreetPrice(selection.part) ?? 0)}</div>
