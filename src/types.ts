@@ -8,6 +8,8 @@ export interface Part {
   category: string
   brand: string
   model: string
+  /** One sentence taken from the retailer product page. */
+  description?: string | null
   platform: string | null
   /** Bore family stated on the product, such as 5.56, 9mm, or .300 BLK. */
   caliber?: string | null

@@ -191,7 +191,7 @@ export function PartDrawer({
       .filter((part) => brand === "all" || part.brand === brand)
       .filter((part) => {
         if (!needle) return true
-        const haystack = [part.brand, part.model, part.notes, part.part_id, part.thread_pitch, part.mountSystem, part.gas_length, part.buffer_system]
+        const haystack = [part.brand, part.model, part.description, part.notes, part.part_id, part.thread_pitch, part.mountSystem, part.gas_length, part.buffer_system]
           .filter(Boolean)
           .join(" ")
           .toLowerCase()
@@ -402,6 +402,9 @@ export function PartDrawer({
                         </span>
                       ))}
                     </div>
+                    {part.description && (
+                      <p className="mt-2 text-sm leading-relaxed text-slate-300">{part.description}</p>
+                    )}
                     {publicNotes(part.notes) && (
                       <p className="mt-2 text-sm leading-relaxed text-steel">{publicNotes(part.notes)}</p>
                     )}

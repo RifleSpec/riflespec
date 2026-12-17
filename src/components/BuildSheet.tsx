@@ -156,6 +156,9 @@ function SlotRow({
                     </span>
                   )}
                 </p>
+                {selection.part.description && (
+                  <p className="mt-1 text-xs leading-relaxed text-slate-400">{selection.part.description}</p>
+                )}
               </span>
             </button>
             {specs.length > 0 && (

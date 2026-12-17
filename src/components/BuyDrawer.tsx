@@ -161,6 +161,9 @@ function CartCard({
           <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-mute">{item.category}</p>
           <p className="mt-1 text-[11px] uppercase tracking-[0.14em] text-cyan">{item.part.brand}</p>
           <h3 className="text-sm font-medium text-white">{item.part.model}</h3>
+          {item.part.description && (
+            <p className="mt-1 text-xs leading-relaxed text-slate-400">{item.part.description}</p>
+          )}
           {item.part.priceUpdatedAt && retailerFromUrl(partBuyUrl(item.part)) && (
             <p className="mt-1 text-[11px] text-mute">Updated daily • Best price at {partRetailerLabel(item.part)}</p>
           )}
