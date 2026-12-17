@@ -18,9 +18,19 @@ export function formatWeightPair(totalOz: number): string {
   return `${pounds} ${unit} ${trimNumber(ounces)} oz`
 }
 
-export function formatPartWeight(part: Part): string {
-  if (part.weight_oz == null) return "NEEDS_VERIFY"
+export function formatPartWeight(part: Part): string | null {
+  if (part.weight_oz == null) return null
   return `${formatOz(part.weight_oz)} oz`
+}
+
+/** Shopper-facing notes. NEEDS_VERIFY stays in the catalog data and is not shown. */
+export function publicNotes(notes: string | null | undefined): string {
+  if (!notes) return ""
+  return notes
+    .split(/(?<=\.)\s+/)
+    .filter((sentence) => !/NEEDS_VERIFY/i.test(sentence))
+    .join(" ")
+    .trim()
 }
 
 export function formatPartPrice(part: Pick<Part, "price" | "lowest_price" | "priceLabel">): string {
@@ -51,7 +61,7 @@ export function inlineSpecs(part: Part): string[] {
   if (part.tubeType) specs.push(part.tubeType)
   if (part.buffer_system) specs.push(part.buffer_system)
   if (part.receiver_spec && part.receiver_spec !== part.railInterface) specs.push(part.receiver_spec)
-  return specs
+  return specs.filter((spec) => !/NEEDS_VERIFY/i.test(spec))
 }
 
 export function partWeightOz(part: Part): number {

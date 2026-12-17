@@ -399,7 +399,7 @@ for (const chunk of chunks) {
   for (const row of found) {
     const priced = parsePrice(row.preamble)
     const name = priced.rest.replace(/\|/g, " ").replace(/\s+/g, " ").trim()
-    if (!name) continue
+    if (!name || /shim set/i.test(name)) continue
     const key = `${name} ${row.url}`
     if (seen.has(key)) {
       dupes.push(name)

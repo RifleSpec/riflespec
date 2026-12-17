@@ -3,7 +3,7 @@ import { CAT } from "../categories"
 import { checkCompatibility, isDirectThreadSuppressor, mountRelation, type MountRelation } from "../compatibility"
 import { getPartImageSrc } from "../partImage"
 import { cx } from "../cx"
-import { formatMoney, formatPartPrice, formatPartWeight, inlineSpecs } from "../format"
+import { formatMoney, formatPartPrice, formatPartWeight, inlineSpecs, publicNotes } from "../format"
 import type { Loadout, Part } from "../types"
 import { bestDealId } from "../smartBuilds"
 import { AffiliateNotice } from "./AffiliateNotice"
@@ -386,7 +386,9 @@ export function PartDrawer({
                         {visibleMsrp(part) != null && (
                           <p className="nums font-mono text-[11px] text-mute">MSRP {formatMoney(visibleMsrp(part) ?? 0)}</p>
                         )}
-                        <p className="nums font-mono text-xs text-steel">{formatPartWeight(part)}</p>
+                        {formatPartWeight(part) && (
+                          <p className="nums font-mono text-xs text-steel">{formatPartWeight(part)}</p>
+                        )}
                       </div>
                     </div>
                     <div className="mt-2 flex flex-wrap gap-1.5">
@@ -399,7 +401,9 @@ export function PartDrawer({
                         </span>
                       ))}
                     </div>
-                    {part.notes && <p className="mt-2 text-sm leading-relaxed text-steel">{part.notes}</p>}
+                    {publicNotes(part.notes) && (
+                      <p className="mt-2 text-sm leading-relaxed text-steel">{publicNotes(part.notes)}</p>
+                    )}
                     <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
                       <div className="text-xs text-mute">
                         {part.rating != null && (

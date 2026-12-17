@@ -1,5 +1,5 @@
 import { ALL_CATEGORIES, SECTIONS } from "./categories"
-import { formatMoney, formatOz, formatWeightPair, inlineSpecs, partWeightOz } from "./format"
+import { formatMoney, formatOz, formatPartWeight, formatWeightPair, inlineSpecs } from "./format"
 import type { Build, Evaluation, Loadout, SlotSelection } from "./types"
 import { buildAffiliateUrl, partBuyUrl, partRetailerLabel } from "./utils/links"
 
@@ -88,7 +88,7 @@ export function formatBuildList(loadout: Loadout, evaluation: Evaluation): strin
       const bits = [
         `**${category}:** ${selection.part.brand} ${selection.part.model}`,
         specs.length ? specs.join(" · ") : "",
-        selection.part.weight_oz == null ? "NEEDS_VERIFY" : `${formatOz(partWeightOz(selection.part))} oz`,
+        formatPartWeight(selection.part) ?? "",
         price,
         retailer ?? "",
       ].filter(Boolean)

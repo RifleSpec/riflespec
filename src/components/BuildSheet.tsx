@@ -189,7 +189,9 @@ function SlotRow({
             )}
           </div>
           <div className="flex flex-wrap items-center gap-x-3 gap-y-2 md:justify-end">
-            <div className="nums text-right font-mono text-sm text-steel">{formatPartWeight(selection.part)}</div>
+            {formatPartWeight(selection.part) && (
+              <div className="nums text-right font-mono text-sm text-steel">{formatPartWeight(selection.part)}</div>
+            )}
             <div className="text-right">
               <div className="nums font-mono text-sm text-white">
                 {selection.owned ? "Owned" : formatPartPrice(selection.part)}
