@@ -1802,7 +1802,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "bestRetailer": "sportridge",
     "buyUrl": "https://www.sportridge.com/product-page/1-2-point-rifle-sling-qd",
     "inStock": true,
-    "priceUpdatedAt": "2026-12-16",
+    "priceUpdatedAt": "2026-12-18",
     "photoVerified": true,
     "image": "/parts/slg-sportridge-qd.jpg"
   },
@@ -1882,7 +1882,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "bestRetailer": "lockedloaded",
     "buyUrl": "https://www.lockedloaded.com/tacshield-sport-ridge-2-point-rifle-sling-1-wide-hk-snap-hooks-coyote-brown",
     "inStock": true,
-    "priceUpdatedAt": "2026-12-16",
+    "priceUpdatedAt": "2026-12-18",
     "photoVerified": true,
     "image": "/parts/slg-sportridge-hk.jpg"
   },
@@ -1898,7 +1898,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "bestRetailer": "drivenarmsco",
     "buyUrl": "https://drivenarmsco.com/product/vertical-crossover-grip-vcg/",
     "inStock": true,
-    "priceUpdatedAt": "2026-12-16",
+    "priceUpdatedAt": "2026-12-18",
     "photoVerified": true,
     "image": "/parts/grp-driven-vcg.webp"
   },
@@ -2039,10 +2039,10 @@ export const PART_OFFERS: Record<string, PartOffer> = {
       }
     ],
     "price": 849,
-    "bestRetailer": "Silencer Shop",
+    "bestRetailer": "silencershop",
     "buyUrl": "https://www.silencershop.com/dead-air-sandman-s.html",
-    "inStock": false,
-    "priceUpdatedAt": "2026-12-16",
+    "inStock": true,
+    "priceUpdatedAt": "2026-12-18",
     "photoVerified": true,
     "image": "/parts/sup-deadair-sandman-s.webp"
   },
@@ -2055,10 +2055,10 @@ export const PART_OFFERS: Record<string, PartOffer> = {
       }
     ],
     "price": 532,
-    "bestRetailer": "Silencer Shop",
+    "bestRetailer": "silencershop",
     "buyUrl": "https://www.silencershop.com/otter-creek-labs-polonium.html",
-    "inStock": false,
-    "priceUpdatedAt": "2026-12-16",
+    "inStock": true,
+    "priceUpdatedAt": "2026-12-18",
     "photoVerified": true,
     "image": "/parts/sup-ocl-polonium-556.jpg"
   },
@@ -2071,10 +2071,10 @@ export const PART_OFFERS: Record<string, PartOffer> = {
       }
     ],
     "price": 1099,
-    "bestRetailer": "Silencer Shop",
+    "bestRetailer": "silencershop",
     "buyUrl": "https://www.silencershop.com/huxwrx-flow-556k.html",
-    "inStock": false,
-    "priceUpdatedAt": "2026-12-16",
+    "inStock": true,
+    "priceUpdatedAt": "2026-12-18",
     "photoVerified": true,
     "image": "/parts/sup-huxwrx-flow556k.jpg"
   },
@@ -2215,10 +2215,10 @@ export const PART_OFFERS: Record<string, PartOffer> = {
       }
     ],
     "price": 1196,
-    "bestRetailer": "Silencer Shop",
+    "bestRetailer": "silencershop",
     "buyUrl": "https://www.silencershop.com/surefire-socom556-rc2-1.html",
-    "inStock": false,
-    "priceUpdatedAt": "2026-12-16",
+    "inStock": true,
+    "priceUpdatedAt": "2026-12-18",
     "photoVerified": true,
     "image": "/parts/sup-surefire-rc2-556.webp"
   },
@@ -2247,10 +2247,10 @@ export const PART_OFFERS: Record<string, PartOffer> = {
       }
     ],
     "price": 569,
-    "bestRetailer": "Silencer Shop",
+    "bestRetailer": "silencershop",
     "buyUrl": "https://www.silencershop.com/yhm-turbo-t3.html",
-    "inStock": false,
-    "priceUpdatedAt": "2026-12-16",
+    "inStock": true,
+    "priceUpdatedAt": "2026-12-18",
     "photoVerified": true,
     "image": "/parts/sup-yhm-turbo-t3.webp"
   },
