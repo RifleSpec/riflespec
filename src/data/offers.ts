@@ -1802,7 +1802,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "bestRetailer": "sportridge",
     "buyUrl": "https://www.sportridge.com/product-page/1-2-point-rifle-sling-qd",
     "inStock": true,
-    "priceUpdatedAt": "2026-12-24",
+    "priceUpdatedAt": "2026-12-25",
     "photoVerified": true,
     "image": "/parts/slg-sportridge-qd.jpg"
   },
@@ -1861,13 +1861,17 @@ export const PART_OFFERS: Record<string, PartOffer> = {
       {
         "retailer": "Brownells",
         "url": "https://www.brownells.com/search/?search=B5%20Systems%20Bravo%20Stock%20-%20Mil-Spec%20Black"
+      },
+      {
+        "retailer": "Brownells",
+        "url": "https://www.brownells.com/gun-parts/rifle-parts/rifle-stocks-parts/ar-15-bravo-stock-collapsible-mil-spec/"
       }
     ],
-    "price": null,
+    "price": 57.95,
     "bestRetailer": "Brownells",
-    "buyUrl": "https://www.brownells.com/search/?search=B5%20Systems%20Bravo%20Stock%20-%20Mil-Spec%20Black",
-    "inStock": false,
-    "priceUpdatedAt": "2026-12-16",
+    "buyUrl": "https://www.brownells.com/gun-parts/rifle-parts/rifle-stocks-parts/ar-15-bravo-stock-collapsible-mil-spec/",
+    "inStock": true,
+    "priceUpdatedAt": "2026-12-25",
     "photoVerified": false
   },
   "slg-sportridge-hk": {
@@ -1878,11 +1882,11 @@ export const PART_OFFERS: Record<string, PartOffer> = {
         "url": "https://www.lockedloaded.com/tacshield-sport-ridge-2-point-rifle-sling-1-wide-hk-snap-hooks-coyote-brown"
       }
     ],
-    "price": 14.29,
+    "price": 14.31,
     "bestRetailer": "lockedloaded",
     "buyUrl": "https://www.lockedloaded.com/tacshield-sport-ridge-2-point-rifle-sling-1-wide-hk-snap-hooks-coyote-brown",
     "inStock": true,
-    "priceUpdatedAt": "2026-12-24",
+    "priceUpdatedAt": "2026-12-25",
     "photoVerified": true,
     "image": "/parts/slg-sportridge-hk.jpg"
   },
@@ -1898,7 +1902,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "bestRetailer": "drivenarmsco",
     "buyUrl": "https://drivenarmsco.com/product/vertical-crossover-grip-vcg/",
     "inStock": true,
-    "priceUpdatedAt": "2026-12-24",
+    "priceUpdatedAt": "2026-12-25",
     "photoVerified": true,
     "image": "/parts/grp-driven-vcg.webp"
   },
@@ -2042,7 +2046,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "bestRetailer": "silencershop",
     "buyUrl": "https://www.silencershop.com/dead-air-sandman-s.html",
     "inStock": true,
-    "priceUpdatedAt": "2026-12-24",
+    "priceUpdatedAt": "2026-12-25",
     "photoVerified": true,
     "image": "/parts/sup-deadair-sandman-s.webp"
   },
@@ -2074,7 +2078,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "bestRetailer": "silencershop",
     "buyUrl": "https://www.silencershop.com/huxwrx-flow-556k.html",
     "inStock": true,
-    "priceUpdatedAt": "2026-12-24",
+    "priceUpdatedAt": "2026-12-25",
     "photoVerified": true,
     "image": "/parts/sup-huxwrx-flow556k.jpg"
   },
@@ -2250,7 +2254,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "bestRetailer": "silencershop",
     "buyUrl": "https://www.silencershop.com/yhm-turbo-t3.html",
     "inStock": true,
-    "priceUpdatedAt": "2026-12-24",
+    "priceUpdatedAt": "2026-12-25",
     "photoVerified": true,
     "image": "/parts/sup-yhm-turbo-t3.webp"
   },
