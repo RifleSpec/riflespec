@@ -1802,7 +1802,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "bestRetailer": "sportridge",
     "buyUrl": "https://www.sportridge.com/product-page/1-2-point-rifle-sling-qd",
     "inStock": true,
-    "priceUpdatedAt": "2026-12-28",
+    "priceUpdatedAt": "2026-12-29",
     "photoVerified": true,
     "image": "/parts/slg-sportridge-qd.jpg"
   },
@@ -1902,7 +1902,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "bestRetailer": "drivenarmsco",
     "buyUrl": "https://drivenarmsco.com/product/vertical-crossover-grip-vcg/",
     "inStock": true,
-    "priceUpdatedAt": "2026-12-28",
+    "priceUpdatedAt": "2026-12-29",
     "photoVerified": true,
     "image": "/parts/grp-driven-vcg.webp"
   },
@@ -5090,6 +5090,22 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "priceUpdatedAt": "2026-12-16",
     "photoVerified": true,
     "image": "/parts/oem-fn-america-fn-pistol-grip.png"
+  },
+  "lwr-psa-stealth-str": {
+    "msrp": null,
+    "image": null,
+    "photoVerified": false,
+    "retailerUrls": [
+      {
+        "retailer": "Palmetto State Armory",
+        "url": "https://palmettostatearmory.com/psa-stealth-lower.html"
+      }
+    ],
+    "price": 79.99,
+    "bestRetailer": "Palmetto State Armory",
+    "buyUrl": "https://palmettostatearmory.com/psa-stealth-lower.html",
+    "inStock": true,
+    "priceUpdatedAt": "2026-12-29"
   }
 }
 // offers:end
