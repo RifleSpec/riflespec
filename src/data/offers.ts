@@ -1802,7 +1802,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "bestRetailer": "sportridge",
     "buyUrl": "https://www.sportridge.com/product-page/1-2-point-rifle-sling-qd",
     "inStock": true,
-    "priceUpdatedAt": "2026-12-31",
+    "priceUpdatedAt": "2027-01-01",
     "photoVerified": true,
     "image": "/parts/slg-sportridge-qd.jpg"
   },
@@ -1902,7 +1902,7 @@ export const PART_OFFERS: Record<string, PartOffer> = {
     "bestRetailer": "drivenarmsco",
     "buyUrl": "https://drivenarmsco.com/product/vertical-crossover-grip-vcg/",
     "inStock": true,
-    "priceUpdatedAt": "2026-12-31",
+    "priceUpdatedAt": "2027-01-01",
     "photoVerified": true,
     "image": "/parts/grp-driven-vcg.webp"
   },
